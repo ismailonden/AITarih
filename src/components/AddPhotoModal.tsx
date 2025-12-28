@@ -124,8 +124,9 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
                     alert('Fotoğraf kaydedilemedi: ' + dbError.message);
                 } else if (insertedData) {
                     console.log("✅ Photo saved to database:", insertedData.id);
-                    // Navigate to photo detail page
-                    window.location.href = `/photo/${insertedData.id}`;
+                    // Show success message and redirect to home
+                    alert('Fotoğraf başarıyla eklendi! ' + (initialStatus === 'pending' ? 'Admin onayından sonra görünecektir.' : ''));
+                    window.location.href = `/`;
                 }
             } catch (err: any) {
                 console.error("❌ DB sync error:", err);
