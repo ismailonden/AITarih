@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { X, Loader2, MapPin, AlertCircle, FileText } from 'lucide-react';
+import { X, Loader2, MapPin, AlertCircle, FileText, Sparkles, Palette } from 'lucide-react';
 import { HistoryPhoto, User, Language } from '../../types';
 import { ImageUpload } from './ImageUpload';
 import { supabase } from '../../src/services/supabase';
+import { analyzePhotoWithGemini } from '../services/gemini';
+import { colorizePhoto, canColorizeToday } from '../services/deepai';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
@@ -38,10 +40,81 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
     const [hasArticle, setHasArticle] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [aiAnalyzing, setAiAnalyzing] = useState(false);
+    const [aiColorizing, setAiColorizing] = useState(false);
 
     const t = (tr: string, en: string) => lang === Language.TR ? tr : en;
 
     const getFinalYear = () => yearMode === 'exact' ? exactYear : selectedEra;
+
+    // AI Analysis with Gemini
+    const handleAIAnalysis = async () => {
+        if (!data.imageUrl) {
+            alert('Önce bir fotoğraf yükleyin!');
+            return;
+        }
+
+        setAiAnalyzing(true);
+        try {
+            const analysis = await analyzePhotoWithGemini(data.imageUrl);
+
+            if (analysis) {
+                setData({
+                    ...data,
+                    title: analysis.title || data.title,
+                    description: analysis.description || data.description,
+                    tags: analysis.tags.join(', ') || data.tags
+                });
+
+                if (analysis.estimatedYear) {
+                    setExactYear(analysis.estimatedYear);
+                    setYearMode('exact');
+                }
+
+                alert('✨ AI analizi tamamlandı!');
+            } else {
+                alert('AI analizi yapılamadı. Lütfen API anahtarınızı kontrol edin.');
+            }
+        } catch (err) {
+            console.error('AI analysis error:', err);
+            alert('AI analizi sırasında hata oluştu.');
+        } finally {
+            setAiAnalyzing(false);
+        }
+    };
+
+    // AI Colorization with DeepAI
+    const handleColorize = async () => {
+        if (!data.imageUrl) {
+            alert('Önce bir fotoğraf yükleyin!');
+            return;
+        }
+
+        const { allowed, remaining } = canColorizeToday();
+        if (!allowed) {
+            alert(`⏰ Günlük renklendirme kotanız doldu!\n\nYarın tekrar deneyebilirsiniz.\n(Günlük limit: 5)`);
+            return;
+        }
+
+        if (!confirm(`🎨 Fotoğrafı renklendirmek istiyor musunuz?\n\nKalan hakkınız: ${remaining}/5`)) {
+            return;
+        }
+
+        setAiColorizing(true);
+        try {
+            const colorized = await colorizePhoto(data.imageUrl);
+
+            if (colorized) {
+                setData({ ...data, imageUrl: colorized });
+                const { remaining: newRemaining } = canColorizeToday();
+                alert(`✅ Fotoğraf renklendirildi!\n\nKalan hakkınız: ${newRemaining}/5`);
+            }
+        } catch (err) {
+            console.error('Colorization error:', err);
+        } finally {
+            setAiColorizing(false);
+        }
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -156,6 +229,30 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <ImageUpload label={t("RESİM", "IMAGE")} value={data.imageUrl} onChange={v => setData({ ...data, imageUrl: v })} />
+
+                        {/* AI Features */}
+                        {data.imageUrl && (
+                            <div className="flex gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleAIAnalysis}
+                                    disabled={aiAnalyzing}
+                                    className="flex-1 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:from-purple-600 hover:to-pink-600 transition-all disabled:opacity-50 shadow-lg"
+                                >
+                                    {aiAnalyzing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+                                    {aiAnalyzing ? 'Analiz ediliyor...' : 'AI Analiz'}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleColorize}
+                                    disabled={aiColorizing}
+                                    className="flex-1 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:from-blue-600 hover:to-cyan-600 transition-all disabled:opacity-50 shadow-lg"
+                                >
+                                    {aiColorizing ? <Loader2 size={14} className="animate-spin" /> : <Palette size={14} />}
+                                    {aiColorizing ? 'Renklendiriliyor...' : `Renk ❤️ lendir (${canColorizeToday().remaining}/5)`}
+                                </button>
+                            </div>
+                        )}
 
                         {/* Title */}
                         <div>
