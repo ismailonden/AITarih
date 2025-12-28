@@ -1,0 +1,7 @@
+{
+  "name": "History Map Explorer",
+  "description": "An interactive historical map application allowing users to discover old photographs and articles globally, featuring member profiles and AI-powered translations.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
