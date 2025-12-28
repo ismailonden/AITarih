@@ -4,6 +4,7 @@ import { MapPin, Calendar, Edit2, Grid, Heart, LogOut } from 'lucide-react';
 import { supabase } from '../services/supabase';
 import { User, HistoryPhoto } from '../../types';
 import { useAuth } from '../context/AuthContext';
+import { ProfileEditModal } from '../components/ProfileEditModal';
 
 export const Profile: React.FC = () => {
     const { username } = useParams<{ username: string }>(); // This is actually UserId in our route
@@ -11,6 +12,8 @@ export const Profile: React.FC = () => {
     const [profileUser, setProfileUser] = useState<User | null>(null);
     const [userPhotos, setUserPhotos] = useState<HistoryPhoto[]>([]);
     const [loading, setLoading] = useState(true);
+    const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState<'photos' | 'favorites'>('photos');
 
     const isOwnProfile = currentUser && profileUser && currentUser.id === profileUser.id;
 
@@ -86,7 +89,10 @@ export const Profile: React.FC = () => {
                     </div>
                     {isOwnProfile && (
                         <div className="mb-4 flex gap-2">
-                            <button className="bg-white text-slate-900 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-slate-100 shadow-xl">
+                            <button
+                                onClick={() => setIsEditModalOpen(true)}
+                                className="bg-white text-slate-900 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-slate-100 shadow-xl"
+                            >
                                 <Edit2 size={16} /> Edit Profile
                             </button>
                             <button onClick={logout} className="bg-red-500 text-white px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-red-600 shadow-xl">
@@ -108,7 +114,10 @@ export const Profile: React.FC = () => {
                                 {profileUser.bio || "Henüz bir tanıtım yazılmamış."}
                             </p>
                             {isOwnProfile && (
-                                <button className="mt-4 text-xs text-amber-600 hover:text-amber-800 font-semibold flex items-center gap-1">
+                                <button
+                                    onClick={() => setIsEditModalOpen(true)}
+                                    className="mt-4 text-xs text-amber-600 hover:text-amber-800 font-semibold flex items-center gap-1"
+                                >
                                     <Edit2 size={12} /> Düzenle
                                 </button>
                             )}
@@ -144,54 +153,86 @@ export const Profile: React.FC = () => {
                     {/* Right Photos */}
                     <div className="md:col-span-3">
                         <div className="flex items-center gap-4 mb-6 border-b border-slate-200 pb-4">
-                            <button className="flex items-center gap-2 font-bold text-amber-600 border-b-2 border-amber-600 pb-4 -mb-4.5 px-2">
+                            <button
+                                onClick={() => setActiveTab('photos')}
+                                className={`flex items-center gap-2 font-bold pb-4 -mb-4.5 px-2 ${activeTab === 'photos' ? 'text-amber-600 border-b-2 border-amber-600' : 'text-slate-400 hover:text-slate-600'}`}
+                            >
                                 <Grid size={18} /> Photos
                             </button>
-                            <button className="flex items-center gap-2 font-bold text-slate-400 pb-4 px-2 hover:text-slate-600">
+                            <button
+                                onClick={() => setActiveTab('favorites')}
+                                className={`flex items-center gap-2 font-bold pb-4 -mb-4.5 px-2 ${activeTab === 'favorites' ? 'text-amber-600 border-b-2 border-amber-600' : 'text-slate-400 hover:text-slate-600'}`}
+                            >
                                 <Heart size={18} /> Favorites
                             </button>
                         </div>
 
-                        {userPhotos.length === 0 ? (
-                            <div className="py-20 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-3xl">
-                                <p className="font-bold">No photos yet.</p>
-                            </div>
-                        ) : (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {userPhotos.map(photo => (
-                                    <Link to={`/photo/${photo.id}`} key={photo.id} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 block">
-                                        <div className="h-48 overflow-hidden relative">
-                                            <img src={photo.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                                            {photo.status === 'pending' && <span className="absolute top-2 right-2 bg-amber-400 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">PENDING</span>}
-                                        </div>
-                                        <div className="p-4">
-                                            <h3 className="font-bold text-slate-900 truncate">{photo.title}</h3>
-                                            <div className="flex justify-between items-center mt-2 text-xs text-slate-400 font-bold uppercase tracking-wider">
-                                                <span>{photo.year}</span>
-                                                <div className="flex items-center gap-2">
-                                                    <span className="flex items-center gap-1"><MapPin size={10} /> View</span>
-                                                    {isOwnProfile && (
-                                                        <button onClick={(e) => {
-                                                            e.preventDefault();
-                                                            // In real app: confirm and delete from DB
-                                                            if (confirm('Delete this photo?')) {
-                                                                // delete logic would be here
-                                                                alert('Photo deleted (demo)');
-                                                            }
-                                                        }} className="text-red-500 hover:text-red-700 p-1">
-                                                            <LogOut size={12} className="rotate-180" />
-                                                        </button>
-                                                    )}
+                        {activeTab === 'photos' ? (
+                            userPhotos.length === 0 ? (
+                                <div className="py-20 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-3xl">
+                                    <p className="font-bold">No photos yet.</p>
+                                </div>
+                            ) : (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {userPhotos.map(photo => (
+                                        <Link to={`/photo/${photo.id}`} key={photo.id} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 block">
+                                            <div className="h-48 overflow-hidden relative">
+                                                <img src={photo.imageUrl} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                                {photo.status === 'pending' && <span className="absolute top-2 right-2 bg-amber-400 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">PENDING</span>}
+                                            </div>
+                                            <div className="p-4">
+                                                <h3 className="font-bold text-slate-900 truncate">{photo.title}</h3>
+                                                <div className="flex justify-between items-center mt-2 text-xs text-slate-400 font-bold uppercase tracking-wider">
+                                                    <span>{photo.year}</span>
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="flex items-center gap-1"><MapPin size={10} /> View</span>
+                                                        {isOwnProfile && (
+                                                            <button onClick={(e) => {
+                                                                e.preventDefault();
+                                                                // In real app: confirm and delete from DB
+                                                                if (confirm('Delete this photo?')) {
+                                                                    // delete logic would be here
+                                                                    alert('Photo deleted (demo)');
+                                                                }
+                                                            }} className="text-red-500 hover:text-red-700 p-1">
+                                                                <LogOut size={12} className="rotate-180" />
+                                                            </button>
+                                                        )}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </Link>
-                                ))}
+                                        </Link>
+                                    ))}
+                                </div>
+                            )
+                        ) : (
+                            <div className="py-20 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-3xl">
+                                <Heart size={48} className="mx-auto mb-4" />
+                                <p className="font-bold text-lg mb-2">Favorileriniz</p>
+                                <p className="text-sm">Favori özelliği yakında gelecek!</p>
                             </div>
                         )}
                     </div>
                 </div>
             </div>
+
+            {/* Profile Edit Modal */}
+            {isOwnProfile && profileUser && (
+                <ProfileEditModal
+                    isOpen={isEditModalOpen}
+                    onClose={() => setIsEditModalOpen(false)}
+                    currentUser={{
+                        id: profileUser.id,
+                        name: profileUser.name,
+                        bio: profileUser.bio,
+                        avatar: profileUser.avatar
+                    }}
+                    onSave={() => {
+                        // Reload profile data
+                        window.location.reload();
+                    }}
+                />
+            )}
         </div>
     );
 };
