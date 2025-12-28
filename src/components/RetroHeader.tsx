@@ -50,6 +50,7 @@ export const RetroHeader: React.FC<RetroHeaderProps> = ({
     const dropdownRef = useRef<HTMLDivElement>(null);
     const usersMenuRef = useRef<HTMLDivElement>(null);
     const debounceRef = useRef<NodeJS.Timeout | null>(null);
+    const usersMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
     // Close dropdown when clicking outside
     useEffect(() => {
@@ -143,15 +144,38 @@ export const RetroHeader: React.FC<RetroHeaderProps> = ({
                     <div
                         className="relative"
                         ref={usersMenuRef}
-                        onMouseEnter={() => setShowUsersMenu(true)}
-                        onMouseLeave={() => setShowUsersMenu(false)}
+                        onMouseEnter={() => {
+                            // Clear any pending close timeout
+                            if (usersMenuTimeoutRef.current) {
+                                clearTimeout(usersMenuTimeoutRef.current);
+                            }
+                            setShowUsersMenu(true);
+                        }}
+                        onMouseLeave={() => {
+                            // Delay closing to allow mouse movement to dropdown
+                            usersMenuTimeoutRef.current = setTimeout(() => {
+                                setShowUsersMenu(false);
+                            }, 300); // 300ms delay
+                        }}
                     >
                         <button className="text-[var(--retro-brown)] hover:text-[var(--retro-dark-brown)] font-semibold text-sm transition-colors px-3 py-2 rounded-lg hover:bg-[var(--retro-tan)]/50">
                             {t("Kimiz?", "Who are we?")}
                         </button>
 
                         {showUsersMenu && users.length > 0 && (
-                            <div className="absolute top-full left-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden min-w-[200px] z-50">
+                            <div
+                                className="absolute top-full left-0 mt-1 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden min-w-[200px] z-50"
+                                onMouseEnter={() => {
+                                    // Keep menu open when hovering dropdown
+                                    if (usersMenuTimeoutRef.current) {
+                                        clearTimeout(usersMenuTimeoutRef.current);
+                                    }
+                                }}
+                                onMouseLeave={() => {
+                                    // Close menu when leaving dropdown
+                                    setShowUsersMenu(false);
+                                }}
+                            >
                                 <div className="p-2 border-b bg-slate-50">
                                     <span className="text-xs font-bold text-slate-500 uppercase">{t("Katkıda Bulunanlar", "Contributors")}</span>
                                 </div>
