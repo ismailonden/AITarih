@@ -59,24 +59,27 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({ value, onChange, label
       return;
     }
 
-    // Check file size - if over 500KB, compress
-    const shouldCompress = file.size > 500 * 1024;
-
     setIsCompressing(true);
     try {
       let base64: string;
+      let quality = 0.7;
+      const targetSize = 800 * 1024; // 800KB in bytes (base64 is ~1.37x larger)
 
-      if (shouldCompress) {
-        // Compress large images
-        base64 = await compressImage(file, 1200, 0.75);
-      } else {
-        // Small images - just convert to base64
-        base64 = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => resolve(e.target?.result as string);
-          reader.onerror = () => reject(new Error('Failed to read file'));
-          reader.readAsDataURL(file);
-        });
+      // Always compress images
+      base64 = await compressImage(file, 1200, quality);
+
+      // If still too large, reduce quality iteratively
+      while (base64.length * 0.75 > targetSize && quality > 0.3) {
+        quality -= 0.1;
+        console.log(`Re-compressing with quality: ${quality.toFixed(1)}`);
+        base64 = await compressImage(file, 1200, quality);
+      }
+
+      const finalSizeKB = (base64.length * 0.75 / 1024).toFixed(0);
+      console.log(`Final image size: ${finalSizeKB}KB (quality: ${quality.toFixed(1)})`);
+
+      if (base64.length * 0.75 > targetSize) {
+        alert(`Uyarı: Resim ${finalSizeKB}KB (hedef: 800KB). Daha küçük bir resim seçmeyi deneyin.`);
       }
 
       onChange(base64);

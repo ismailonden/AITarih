@@ -29,7 +29,15 @@ export const Admin: React.FC = () => {
     const toast = useToast();
 
     // Stats
-    const [stats, setStats] = useState({ users: 0, photos: 0, views: 0, pendingUsers: 0, pendingPhotos: 0 });
+    const [stats, setStats] = useState({
+        users: 0,
+        photos: 0,
+        views: 0,
+        pendingUsers: 0,
+        pendingPhotos: 0,
+        storageUsed: 0, // in MB
+        storageLimit: 500 // Supabase free tier: 500MB
+    });
 
     // Data
     const [pendingPhotos, setPendingPhotos] = useState<PhotoWithDetails[]>([]);
