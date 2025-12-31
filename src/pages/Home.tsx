@@ -487,7 +487,7 @@ export const Home: React.FC = () => {
 
                 {/* Retro Sidebar Removed */}
 
-                {/* Add Photo FAB - Retro styled */}
+                {/* Add Photo FAB - Retro styled - Mobile Responsive */}
                 <button
                     onClick={() => {
                         if (!currentUser) setIsAuthModalOpen(true);
@@ -497,30 +497,31 @@ export const Home: React.FC = () => {
                             setIsSelectingLocation(!isSelectingLocation);
                         }
                     }}
-                    className={`absolute left-6 z-[1000] p-3 rounded-full shadow-xl transition-all flex items-center gap-2 font-bold text-sm ${isSelectingLocation
+                    className={`absolute left-2 sm:left-6 z-[1000] p-2 sm:p-3 rounded-full shadow-xl transition-all flex items-center gap-1 sm:gap-2 font-bold text-xs sm:text-sm ${isSelectingLocation
                         ? 'bg-[var(--retro-dark-brown)] text-white scale-110'
                         : 'bg-[var(--retro-orange)] text-white hover:bg-[var(--retro-red)] hover:scale-110'
                         }`}
                     style={{
-                        border: '3px solid var(--retro-brown)',
+                        border: '2px sm:3px solid var(--retro-brown)',
                         boxShadow: '0 4px 0 var(--retro-dark-brown), 0 8px 20px rgba(0,0,0,0.3)',
                         fontFamily: "'Special Elite', cursive",
                         bottom: showTimeline ? '144px' : '8px'
                     }}
                 >
-                    <Plus size={20} className={isSelectingLocation ? 'rotate-45 transition-transform' : ''} />
-                    <span className="pr-1">{isSelectingLocation ? t("İptal", "Cancel") : t("Fotoğraf Ekle", "Add Photo")}</span>
+                    <Plus size={18} className={`sm:w-5 sm:h-5 ${isSelectingLocation ? 'rotate-45 transition-transform' : ''}`} />
+                    <span className="pr-1 hidden sm:inline">{isSelectingLocation ? t("İptal", "Cancel") : t("Fotoğraf Ekle", "Add Photo")}</span>
+                    <span className="pr-1 inline sm:hidden">+</span>
                 </button>
 
-                {/* Photo Visibility Toggle Button */}
+                {/* Photo Visibility Toggle Button - Mobile Responsive */}
                 <button
                     onClick={() => setHidePhotos(!hidePhotos)}
-                    className={`absolute left-48 z-[1000] p-3 rounded-full shadow-xl transition-all flex items-center gap-2 font-bold text-sm ${hidePhotos
+                    className={`absolute left-14 sm:left-48 z-[1000] p-2 sm:p-3 rounded-full shadow-xl transition-all flex items-center gap-1 sm:gap-2 font-bold text-xs sm:text-sm ${hidePhotos
                         ? 'bg-[var(--retro-teal)] text-white'
                         : 'bg-white text-[var(--retro-brown)] hover:bg-[var(--retro-cream)]'
                         }`}
                     style={{
-                        border: '3px solid var(--retro-brown)',
+                        border: '2px sm:3px solid var(--retro-brown)',
                         boxShadow: '0 4px 0 var(--retro-dark-brown), 0 8px 20px rgba(0,0,0,0.3)',
                         fontFamily: "'Special Elite', cursive",
                         bottom: showTimeline ? '144px' : '8px'
@@ -528,20 +529,20 @@ export const Home: React.FC = () => {
                 >
                     {hidePhotos ? (
                         <>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                            <span className="pr-1">{t("Fotoları Göster", "Show Photos")}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <span className="pr-1 hidden sm:inline">{t("Fotoları Göster", "Show Photos")}</span>
                         </>
                     ) : (
                         <>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
-                            <span className="pr-1">{t("Fotoları Gizle", "Hide Photos")}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            <span className="pr-1 hidden sm:inline">{t("Fotoları Gizle", "Hide Photos")}</span>
                         </>
                     )}
                 </button>
                 {selectedPhoto && (
                     <div
-                        className="absolute top-20 left-1/2 -translate-x-1/2 z-[2000] animate-in zoom-in-95 duration-300"
-                        style={{ maxWidth: '380px' }}
+                        className="absolute top-16 sm:top-20 left-2 right-2 sm:left-1/2 sm:-translate-x-1/2 z-[2000] animate-in zoom-in-95 duration-300"
+                        style={{ maxWidth: '95%', margin: '0 auto' }}
                     >
                         <div className="polaroid-card bg-white p-3 pb-6" style={{ transform: 'rotate(-1deg)' }}>
                             <button
@@ -605,16 +606,17 @@ export const Home: React.FC = () => {
                 />
             )}
 
-            {/* Timeline Toggle Button - Bottom Right */}
+            {/* Timeline Toggle Button - Bottom Right - Mobile Responsive */}
             <button
                 onClick={() => setShowTimeline(!showTimeline)}
-                className="fixed bottom-2 right-4 z-[1000] px-3 py-2 bg-[#3d3529] text-[#f5f0e1] rounded-full shadow-lg hover:bg-[#2a251c] transition-all font-bold text-xs"
+                className="fixed bottom-2 right-2 sm:right-4 z-[1000] p-2 sm:px-3 sm:py-2 bg-[#3d3529] text-[#f5f0e1] rounded-full shadow-lg hover:bg-[#2a251c] transition-all font-bold text-xs min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0"
                 style={{
                     fontFamily: "'Special Elite', cursive",
                     marginBottom: showTimeline ? '160px' : '0'
                 }}
             >
-                {showTimeline ? '⬇ KAPAT' : '⬆ AÇ'}
+                <span className="hidden sm:inline">{showTimeline ? '⬇ KAPAT' : '⬆ AÇ'}</span>
+                <span className="inline sm:hidden">{showTimeline ? '⬇' : '⬆'}</span>
             </button>
         </div>
     );

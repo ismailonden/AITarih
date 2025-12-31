@@ -243,37 +243,37 @@ export const PhotoDetail: React.FC = () => {
             {/* Top Bar with Login/Profile/Notifications */}
             <TopBar />
 
-            {/* Back Navigation - Below TopBar */}
-            <nav className="pt-14 px-4 pb-2 flex items-center justify-between" style={{ fontFamily: "'Special Elite', cursive" }}>
+            {/* Back Navigation - Below TopBar - Mobile Responsive */}
+            <nav className="pt-14 px-2 sm:px-4 pb-2 flex items-center justify-between" style={{ fontFamily: "'Special Elite', cursive" }}>
                 <Link
                     to="/"
-                    className="flex items-center gap-2 bg-[#3d3529] text-[#d4c4a8] px-4 py-2 rounded shadow-lg hover:bg-[#2a251c] transition-all text-sm tracking-wider"
+                    className="flex items-center gap-1 sm:gap-2 bg-[#3d3529] text-[#d4c4a8] px-2 sm:px-4 py-2 rounded shadow-lg hover:bg-[#2a251c] transition-all text-xs sm:text-sm tracking-wider"
                     style={{ boxShadow: '3px 3px 0 rgba(0,0,0,0.3)' }}
                 >
-                    <ArrowLeft size={16} /> BACK TO MAP
+                    <ArrowLeft size={14} className="sm:w-4 sm:h-4" /> <span className="hidden sm:inline">BACK TO MAP</span><span className="inline sm:hidden">BACK</span>
                 </Link>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                     {canEdit && (
                         <Link
                             to={`/edit/${id}`}
-                            className="flex items-center gap-1 bg-[#8b7355] text-white px-3 py-2 rounded text-xs hover:bg-[#6d5a44] transition-colors"
+                            className="flex items-center gap-1 bg-[#8b7355] text-white px-2 sm:px-3 py-2 rounded text-xs hover:bg-[#6d5a44] transition-colors"
                         >
-                            <Edit size={14} /> EDIT
+                            <Edit size={12} className="sm:w-3.5 sm:h-3.5" /> <span className="hidden sm:inline">EDIT</span>
                         </Link>
                     )}
                     <button
                         className="p-2 bg-[#5c4f3d] text-[#d4c4a8] rounded hover:bg-[#4a3f32]"
                         onClick={() => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(photo.title)}&url=${encodeURIComponent(shareUrl)}`, '_blank')}
                     >
-                        <Share2 size={18} />
+                        <Share2 size={16} className="sm:w-[18px] sm:h-[18px]" />
                     </button>
                 </div>
             </nav>
 
-            {/* Main Content - Scrapbook Page */}
-            <main className="max-w-6xl mx-auto px-4 py-8">
+            {/* Main Content - Scrapbook Page - Mobile Responsive */}
+            <main className="max-w-6xl mx-auto px-2 sm:px-4 py-4 sm:py-8">
                 <div
-                    className="relative p-8 md:p-12 rounded-lg"
+                    className="relative p-4 sm:p-8 md:p-12 rounded-lg"
                     style={{
                         background: 'linear-gradient(145deg, #f5f0e1 0%, #e8dcc8 50%, #d9cbb4 100%)',
                         boxShadow: '0 20px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.5)',
@@ -285,22 +285,22 @@ export const PhotoDetail: React.FC = () => {
                         backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`
                     }} />
 
-                    {/* Title - Newspaper Headline Style */}
-                    <header className="mb-8 relative z-10">
+                    {/* Title - Newspaper Headline Style - Mobile Responsive */}
+                    <header className="mb-4 sm:mb-8 relative z-10">
                         <h1
-                            className="text-3xl md:text-5xl font-black uppercase mb-4 leading-tight"
+                            className="text-xl sm:text-3xl md:text-5xl font-black uppercase mb-2 sm:mb-4 leading-tight break-words"
                             style={{
                                 fontFamily: "'Special Elite', cursive",
                                 color: '#2d2519',
                                 textShadow: '1px 1px 0 rgba(255,255,255,0.3)'
                             }}
                         >
-                            TARİHİ ARKAPLAN:<br />{photo.title}
+                            <span className="hidden sm:inline">TARİHİ ARKAPLAN:<br /></span>{photo.title}
                         </h1>
                     </header>
 
-                    {/* Content Grid - Photo Left, Text Right */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
+                    {/* Content Grid - Photo Left, Text Right - Mobile Responsive */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8 relative z-10">
 
                         {/* Left Column - Description */}
                         <div>
@@ -387,30 +387,30 @@ export const PhotoDetail: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Engagement Bar - Vintage Style */}
+                    {/* Engagement Bar - Vintage Style - Mobile Responsive */}
                     <div
-                        className="mt-8 p-4 rounded flex items-center justify-between relative z-10"
+                        className="mt-4 sm:mt-8 p-3 sm:p-4 rounded flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0 relative z-10"
                         style={{
                             background: 'linear-gradient(to right, #4a3f32, #5c4f3d, #4a3f32)',
                             fontFamily: "'Special Elite', cursive"
                         }}
                     >
-                        <div className="flex gap-6 text-[#d4c4a8]">
-                            <span className="flex items-center gap-2">
-                                <Eye size={18} /> Views: {photo.views}
+                        <div className="flex flex-wrap gap-3 sm:gap-6 text-[#d4c4a8] text-sm sm:text-base">
+                            <span className="flex items-center gap-1 sm:gap-2">
+                                <Eye size={16} className="sm:w-[18px] sm:h-[18px]" /> <span className="hidden sm:inline">Views:</span> {photo.views}
                             </span>
-                            <span className="flex items-center gap-2">
-                                <MessageCircle size={18} /> Yorumlar: {comments.length}
+                            <span className="flex items-center gap-1 sm:gap-2">
+                                <MessageCircle size={16} className="sm:w-[18px] sm:h-[18px]" /> <span className="hidden sm:inline">Yorumlar:</span> {comments.length}
                             </span>
                         </div>
                         <button
                             onClick={handleLike}
-                            className={`flex items-center gap-2 px-4 py-2 rounded transition-all ${isLiked
+                            className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded transition-all min-h-[44px] ${isLiked
                                 ? 'bg-red-600 text-white'
                                 : 'bg-[#8b7355] text-[#f5f0e1] hover:bg-red-600'
                                 }`}
                         >
-                            <Heart size={18} fill={isLiked ? 'currentColor' : 'none'} />
+                            <Heart size={16} className="sm:w-[18px] sm:h-[18px]" fill={isLiked ? 'currentColor' : 'none'} />
                             {likeCount}
                         </button>
                     </div>
@@ -439,15 +439,15 @@ export const PhotoDetail: React.FC = () => {
                             YORUMLAR ({comments.length})
                         </h3>
 
-                        {/* Comment Form */}
+                        {/* Comment Form - Mobile Responsive */}
                         {currentUser ? (
                             <form onSubmit={handleCommentSubmit} className="mb-6">
-                                <div className="flex gap-3">
+                                <div className="flex flex-col sm:flex-row gap-3">
                                     <textarea
                                         value={newComment}
                                         onChange={(e) => setNewComment(e.target.value)}
                                         placeholder="Yorumunuzu yazın..."
-                                        className="flex-1 p-3 rounded border-2 border-[#8b7355] focus:border-[#6d5a44] outline-none resize-none"
+                                        className="flex-1 p-2 sm:p-3 rounded border-2 border-[#8b7355] focus:border-[#6d5a44] outline-none resize-none text-sm sm:text-base"
                                         rows={3}
                                         style={{
                                             fontFamily: "'IM Fell English', serif",
@@ -457,10 +457,10 @@ export const PhotoDetail: React.FC = () => {
                                     <button
                                         type="submit"
                                         disabled={commentLoading || !newComment.trim()}
-                                        className="px-6 py-2 bg-[#3d3529] text-[#f5f0e1] rounded hover:bg-[#2a251c] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2 h-fit"
+                                        className="px-4 sm:px-6 py-3 sm:py-2 bg-[#3d3529] text-[#f5f0e1] rounded hover:bg-[#2a251c] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 h-fit min-h-[44px] sm:min-h-0 text-sm sm:text-base"
                                         style={{ fontFamily: "'Special Elite', cursive" }}
                                     >
-                                        <Send size={18} />
+                                        <Send size={16} className="sm:w-[18px] sm:h-[18px]" />
                                         {commentLoading ? 'Gönderiliyor...' : 'GÖNDER'}
                                     </button>
                                 </div>

@@ -86,20 +86,20 @@ export const RetroTimeline: React.FC<RetroTimelineProps> = ({
 
     return (
         <div className="fixed bottom-0 left-0 right-0 z-[900]">
-            <div className="bg-gradient-to-b from-[#2A2A2A] to-[#1A1A1A] border-t-2 border-gray-600 px-4 py-2">
-                <div className="max-w-[1600px] mx-auto flex items-center gap-3">
+            <div className="bg-gradient-to-b from-[#2A2A2A] to-[#1A1A1A] border-t-2 border-gray-600 px-2 sm:px-4 py-2">
+                <div className="max-w-[1600px] mx-auto flex items-center gap-2 sm:gap-3">
 
-                    {/* Left Era Photos */}
-                    <div className="flex items-end gap-2 flex-1">
+                    {/* Left Era Photos - Hidden on mobile */}
+                    <div className="hidden md:flex items-end gap-2 flex-1">
                         {ERAS.slice(0, 4).map(renderEraPhoto)}
                     </div>
 
-                    {/* Center - Range Slider */}
-                    <div className="flex-shrink-0 w-[220px] bg-gradient-to-b from-[#E8DCC4] to-[#D4C4A8] rounded-lg border border-gray-500 px-3 py-2">
+                    {/* Center - Range Slider - More compact on mobile */}
+                    <div className="flex-shrink-0 w-full sm:w-[220px] bg-gradient-to-b from-[#E8DCC4] to-[#D4C4A8] rounded-lg border border-gray-500 px-2 sm:px-3 py-2">
                         <div className="flex justify-between items-center mb-1">
-                            <span className="text-[var(--retro-dark-brown)] text-sm font-bold">{yearRange[0]}</span>
+                            <span className="text-[var(--retro-dark-brown)] text-xs sm:text-sm font-bold">{yearRange[0]}</span>
                             <span className="text-[var(--retro-brown)] text-[8px] font-semibold uppercase">ARALIK</span>
-                            <span className="text-[var(--retro-dark-brown)] text-sm font-bold">{yearRange[1]}</span>
+                            <span className="text-[var(--retro-dark-brown)] text-xs sm:text-sm font-bold">{yearRange[1]}</span>
                         </div>
                         <div className="relative h-2 bg-[#8B7355] rounded-full mb-1">
                             <div
@@ -113,8 +113,8 @@ export const RetroTimeline: React.FC<RetroTimelineProps> = ({
                         </div>
                     </div>
 
-                    {/* Right Era Photos */}
-                    <div className="flex items-end gap-2 flex-1">
+                    {/* Right Era Photos - Hidden on mobile */}
+                    <div className="hidden md:flex items-end gap-2 flex-1">
                         {ERAS.slice(4).map(renderEraPhoto)}
                     </div>
                 </div>
