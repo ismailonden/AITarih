@@ -11,8 +11,10 @@ export interface PhotoAnalysis {
 }
 
 export const analyzePhotoWithGemini = async (base64Image: string): Promise<PhotoAnalysis | null> => {
+    // Check if API key is configured
     if (!GEMINI_API_KEY || GEMINI_API_KEY === 'your_gemini_api_key_here') {
-        console.warn('Gemini API key not configured');
+        console.error('❌ Gemini API key not configured');
+        alert('🔑 Gemini API anahtarı yapılandırılmadı!\n\nLütfen .env dosyasına VITE_GEMINI_API_KEY ekleyin.\n\n📝 API anahtarını buradan alabilirsiniz:\nhttps://aistudio.google.com/app/apikey');
         return null;
     }
 
@@ -54,7 +56,23 @@ YIL: [yıl]`
         });
 
         if (!response.ok) {
-            throw new Error(`Gemini API error: ${response.status}`);
+            const errorData = await response.json().catch(() => ({}));
+            console.error('Gemini API error:', response.status, errorData);
+
+            // Show user-friendly error messages
+            if (response.status === 400) {
+                alert('❌ Geçersiz istek!\n\nFotoğraf formatı veya boyutu uygun değil.');
+            } else if (response.status === 403 || response.status === 401) {
+                alert('🔑 API anahtarı geçersiz!\n\nLütfen Gemini API anahtarınızı kontrol edin.\n\n📝 Yeni API anahtarı almak için:\nhttps://aistudio.google.com/app/apikey');
+            } else if (response.status === 429) {
+                alert('⏰ API kullanım limitiniz doldu!\n\nLütfen daha sonra tekrar deneyin.');
+            } else if (response.status === 404) {
+                alert('❌ API endpoint bulunamadı!\n\nAPI anahtarınız yanlış olabilir veya API endpoint değişmiş olabilir.\n\n📝 API anahtarınızı kontrol edin:\nhttps://aistudio.google.com/app/apikey');
+            } else {
+                alert(`❌ AI analizi yapılamadı!\n\nHata kodu: ${response.status}\n\nLütfen tekrar deneyin.`);
+            }
+
+            return null;
         }
 
         const data = await response.json();
@@ -75,6 +93,13 @@ YIL: [yıl]`
 
     } catch (error) {
         console.error('Gemini analysis error:', error);
+
+        if (error instanceof TypeError && error.message.includes('fetch')) {
+            alert('🌐 İnternet bağlantısı hatası!\n\nLütfen internet bağlantınızı kontrol edin.');
+        } else {
+            alert('❌ AI analizi sırasında beklenmeyen bir hata oluştu!\n\nLütfen tekrar deneyin.');
+        }
+
         return null;
     }
 };

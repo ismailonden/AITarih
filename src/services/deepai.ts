@@ -53,9 +53,10 @@ export const canColorizeToday = (): { allowed: boolean; remaining: number } => {
 };
 
 export const colorizePhoto = async (base64Image: string): Promise<string | null> => {
+    // Check if API key is configured
     if (!DEEPAI_API_KEY || DEEPAI_API_KEY === 'your_deepai_api_key_here') {
-        console.warn('DeepAI API key not configured');
-        alert('❌ DeepAI API anahtarı yapılandırılmadı. Lütfen .env dosyasına VITE_DEEPAI_API_KEY ekleyin.');
+        console.error('❌ DeepAI API key not configured');
+        alert('🔑 DeepAI API anahtarı yapılandırılmadı!\n\nLütfen .env dosyasına VITE_DEEPAI_API_KEY ekleyin.\n\n📝 API anahtarını buradan alabilirsiniz:\nhttps://deepai.org/dashboard');
         return null;
     }
 
@@ -82,7 +83,23 @@ export const colorizePhoto = async (base64Image: string): Promise<string | null>
         });
 
         if (!response.ok) {
-            throw new Error(`DeepAI API error: ${response.status}`);
+            const errorData = await response.json().catch(() => ({}));
+            console.error('DeepAI API error:', response.status, errorData);
+
+            // Show user-friendly error messages
+            if (response.status === 402) {
+                alert('💳 DeepAI ücretsiz kullanım limitiniz doldu!\n\n✅ Çözümler:\n1. Yarın tekrar deneyin (limit yenilenir)\n2. DeepAI hesabınızı kontrol edin\n3. Farklı bir API anahtarı kullanın\n\n📝 DeepAI ücretsiz plan günde sınırlı sayıda istek kabul eder.');
+            } else if (response.status === 400) {
+                alert('❌ Geçersiz istek!\n\nFotoğraf formatı veya boyutu uygun değil.');
+            } else if (response.status === 403 || response.status === 401) {
+                alert('🔑 DeepAI API anahtarı geçersiz!\n\nLütfen API anahtarınızı kontrol edin.\n\n📝 Yeni API anahtarı almak için:\nhttps://deepai.org/dashboard');
+            } else if (response.status === 429) {
+                alert('⏰ DeepAI API kullanım limitiniz doldu!\n\nLütfen daha sonra tekrar deneyin.');
+            } else {
+                alert(`❌ Renklendirme sırasında hata oluştu!\n\nHata kodu: ${response.status}\n\nLütfen tekrar deneyin.`);
+            }
+
+            return null;
         }
 
         const data = await response.json();
@@ -105,7 +122,13 @@ export const colorizePhoto = async (base64Image: string): Promise<string | null>
         return null;
     } catch (error) {
         console.error('DeepAI colorization error:', error);
-        alert('❌ Renklendirme sırasında hata oluştu. Lütfen tekrar deneyin.');
+
+        if (error instanceof TypeError && error.message.includes('fetch')) {
+            alert('🌐 İnternet bağlantısı hatası!\n\nLütfen internet bağlantınızı kontrol edin.');
+        } else {
+            alert('❌ Renklendirme sırasında beklenmeyen bir hata oluştu!\n\nLütfen tekrar deneyin.');
+        }
+
         return null;
     }
 };
