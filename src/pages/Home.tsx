@@ -187,9 +187,9 @@ export const Home: React.FC = () => {
     const [selectedPhoto, setSelectedPhoto] = useState<HistoryPhoto | null>(null);
 
     // Map & Filters
-    const [mapCenter, setMapCenter] = useState<[number, number]>([39.0, 35.0]);
-    const [mapZoom, setMapZoom] = useState(6);
-    const [zoomLevel, setZoomLevel] = useState(6);
+    const [mapCenter, setMapCenter] = useState<[number, number]>([41.0082, 28.9784]); // Istanbul center
+    const [mapZoom, setMapZoom] = useState(11); // Zoomed in to show Istanbul area
+    const [zoomLevel, setZoomLevel] = useState(11);
     const [selectedTag, setSelectedTag] = useState<string | null>(searchParams.get('tag'));
     const [searchTerm, setSearchTerm] = useState('');
     const [yearRange, setYearRange] = useState<[number, number]>([1850, 2024]);
