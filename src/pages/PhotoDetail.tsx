@@ -18,6 +18,7 @@ export const PhotoDetail: React.FC = () => {
     const [isLiked, setIsLiked] = useState(false);
     const [likeCount, setLikeCount] = useState(0);
     const [commentLoading, setCommentLoading] = useState(false);
+    const [isZoomed, setIsZoomed] = useState(false); // For photo zoom modal
 
     useEffect(() => {
         const fetchPhoto = async () => {
@@ -357,8 +358,9 @@ export const PhotoDetail: React.FC = () => {
                                     <img
                                         src={photo.imageUrl}
                                         alt={photo.title}
-                                        className="w-full max-w-md object-cover"
+                                        className="w-full max-w-md object-cover cursor-zoom-in"
                                         style={{ filter: 'sepia(10%) contrast(105%)' }}
+                                        onClick={() => setIsZoomed(true)}
                                     />
                                 )}
 
@@ -379,7 +381,7 @@ export const PhotoDetail: React.FC = () => {
                                 className="mt-8 text-center"
                                 style={{ fontFamily: "'Special Elite', cursive" }}
                             >
-                                <p className="text-lg font-bold text-[#3d3529] uppercase">{photo.title.split(' ').slice(0, 2).join(' ')}</p>
+                                <p className="text-2xl font-bold text-[#3d3529] uppercase">{photo.title.split(' ').slice(0, 2).join(' ')}</p>
                                 <p className="text-sm text-[#6d5a44] mt-1">Uploader: {photo.uploaderId.slice(0, 8)}  •  Views: {photo.views}</p>
                             </div>
                         </div>
@@ -523,6 +525,35 @@ export const PhotoDetail: React.FC = () => {
                     </div>
                 </div>
             </main>
+
+            {/* Photo Zoom Modal */}
+            {isZoomed && (
+                <div
+                    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
+                    onClick={() => setIsZoomed(false)}
+                >
+                    <button
+                        onClick={() => setIsZoomed(false)}
+                        className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white rounded-full p-3 backdrop-blur-sm transition-all"
+                        style={{ zIndex: 10000 }}
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                    <img
+                        src={photo.imageUrl}
+                        alt={photo.title}
+                        className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl cursor-zoom-out"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setIsZoomed(false);
+                        }}
+                        style={{ filter: 'sepia(5%) contrast(105%)' }}
+                    />
+                </div>
+            )}
         </div>
     );
 };
