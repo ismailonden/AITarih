@@ -42,7 +42,8 @@ export const PhotoDetail: React.FC = () => {
                 }
 
                 if (data) {
-                    // Views increment disabled (no rpc function)
+                    // Increment views using RPC function (bypasses RLS)
+                    await supabase.rpc('increment_views', { photo_id: id });
 
                     setPhoto({
                         id: data.id,
