@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Loader2, MapPin, AlertCircle, FileText, Sparkles, Palette } from 'lucide-react';
 import { HistoryPhoto, User, Language } from '../../types';
-import { ImageUpload } from './ImageUpload';
+import { MultiImageUpload } from './MultiImageUpload';
 import { supabase } from '../../src/services/supabase';
 import { analyzePhotoWithGemini } from '../services/gemini';
 import { colorizePhoto, canColorizeToday } from '../services/deepai';
@@ -32,7 +32,8 @@ const ERAS = [
 export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
     isOpen, onClose, lang, currentUser, lat, lng, onPhotoAdded
 }) => {
-    const [data, setData] = useState({ title: '', description: '', tags: '', imageUrl: '' });
+    const [imageUrls, setImageUrls] = useState<string[]>([]);
+    const [data, setData] = useState({ title: '', description: '', tags: '' });
     const [yearMode, setYearMode] = useState<'era' | 'exact'>('era');
     const [selectedEra, setSelectedEra] = useState(1910);
     const [exactYear, setExactYear] = useState(1920);
@@ -47,16 +48,18 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
 
     const getFinalYear = () => yearMode === 'exact' ? exactYear : selectedEra;
 
-    // AI Analysis with Gemini
+    // AI Analysis with Gemini (Only for the first image)
     const handleAIAnalysis = async () => {
-        if (!data.imageUrl) {
+        if (imageUrls.length === 0) {
             alert('Önce bir fotoğraf yükleyin!');
             return;
         }
 
+        const targetImage = imageUrls[0];
+
         setAiAnalyzing(true);
         try {
-            const analysis = await analyzePhotoWithGemini(data.imageUrl);
+            const analysis = await analyzePhotoWithGemini(targetImage);
 
             if (analysis) {
                 setData({
@@ -71,7 +74,7 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
                     setYearMode('exact');
                 }
 
-                alert('✨ AI analizi tamamlandı!');
+                alert('✨ AI analizi tamamlandı! (İlk fotoğrafa göre)');
             } else {
                 alert('AI analizi yapılamadı. Lütfen API anahtarınızı kontrol edin.');
             }
@@ -83,9 +86,9 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
         }
     };
 
-    // AI Colorization with DeepAI
+    // AI Colorization with DeepAI (Only for the first image)
     const handleColorize = async () => {
-        if (!data.imageUrl) {
+        if (imageUrls.length === 0) {
             alert('Önce bir fotoğraf yükleyin!');
             return;
         }
@@ -96,16 +99,20 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
             return;
         }
 
-        if (!confirm(`🎨 Fotoğrafı renklendirmek istiyor musunuz?\n\nKalan hakkınız: ${remaining}/5`)) {
+        if (!confirm(`🎨 İlk fotoğrafı renklendirmek istiyor musunuz?\n\nKalan hakkınız: ${remaining}/5`)) {
             return;
         }
 
         setAiColorizing(true);
         try {
-            const colorized = await colorizePhoto(data.imageUrl);
+            const colorized = await colorizePhoto(imageUrls[0]);
 
             if (colorized) {
-                setData({ ...data, imageUrl: colorized });
+                // Update the first image in the array
+                const newUrls = [...imageUrls];
+                newUrls[0] = colorized;
+                setImageUrls(newUrls);
+
                 const { remaining: newRemaining } = canColorizeToday();
                 alert(`✅ Fotoğraf renklendirildi!\n\nKalan hakkınız: ${newRemaining}/5`);
             }
@@ -124,8 +131,8 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
             setError(t("Üyeliğiniz onaylanmadı.", "Membership pending."));
             return;
         }
-        if (!data.imageUrl) {
-            setError(t("Resim gerekli.", "Image required."));
+        if (imageUrls.length === 0) {
+            setError(t("En az bir resim gerekli.", "At least one image required."));
             return;
         }
         if (!data.title.trim()) {
@@ -136,79 +143,84 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
         setLoading(true);
 
         const tagsArray = data.tags.split(',').map(t => t.trim()).filter(t => t);
-        const newId = `p${Date.now()}`;
         const dbDate = new Date().toISOString();
         const initialStatus = currentUser.role === 'admin' ? 'approved' : 'pending';
         const finalArticle = hasArticle ? articleContent : data.description;
         const finalYear = getFinalYear();
 
-        const newPhoto: HistoryPhoto = {
-            id: newId,
-            title: data.title,
-            description: data.description,
-            article: finalArticle,
-            imageUrl: data.imageUrl,
-            year: finalYear,
-            lat,
-            lng,
-            tags: tagsArray,
-            uploaderId: currentUser.id,
-            date: dbDate.split('T')[0],
-            views: 0,
-            status: initialStatus,
-            comments: []
-        };
+        try {
+            // Loop through all images and upload/save them
+            for (let i = 0; i < imageUrls.length; i++) {
+                const imageUrl = imageUrls[i];
+                // Add suffix to title if multiple images
+                const currentTitle = imageUrls.length > 1 ? `${data.title} (${i + 1}/${imageUrls.length})` : data.title;
+                const newId = `p${Date.now()}-${i}`; // Ensure unique ID
 
-        // Add to UI immediately
-        onPhotoAdded(newPhoto);
-        onClose();
+                const newPhoto: HistoryPhoto = {
+                    id: newId,
+                    title: currentTitle,
+                    description: data.description,
+                    article: finalArticle,
+                    imageUrl: imageUrl,
+                    year: finalYear,
+                    lat,
+                    lng,
+                    tags: tagsArray,
+                    uploaderId: currentUser.id,
+                    date: dbDate.split('T')[0],
+                    views: 0,
+                    status: initialStatus,
+                    comments: []
+                };
 
-        // Reset form
-        setData({ title: '', description: '', tags: '', imageUrl: '' });
-        setArticleContent('');
-        setHasArticle(false);
-        setYearMode('era');
-        setSelectedEra(1910);
-        setExactYear(1920);
-        setLoading(false);
+                // Sync to Supabase
+                if (import.meta.env.VITE_SUPABASE_URL) {
+                    const { error: dbError } = await supabase
+                        .from('photos')
+                        .insert({
+                            title: currentTitle,
+                            description: data.description,
+                            article: finalArticle,
+                            image_url: imageUrl,
+                            year: finalYear,
+                            lat,
+                            lng,
+                            tags: tagsArray,
+                            uploader_id: currentUser.id,
+                            status: initialStatus
+                        });
 
-        // Sync to Supabase
-        if (import.meta.env.VITE_SUPABASE_URL) {
-            try {
-                const { data: insertedData, error: dbError } = await supabase
-                    .from('photos')
-                    .insert({
-                        title: data.title,
-                        description: data.description,
-                        article: finalArticle,
-                        image_url: data.imageUrl,
-                        year: finalYear,
-                        lat,
-                        lng,
-                        tags: tagsArray,
-                        uploader_id: currentUser.id,
-                        status: initialStatus
-                    })
-                    .select()
-                    .single();
-
-                if (dbError) {
-                    console.error("❌ DB insert failed:", dbError.message);
-                    alert('Fotoğraf kaydedilemedi: ' + dbError.message);
-                } else if (insertedData) {
-                    console.log("✅ Photo saved to database:", insertedData.id);
-                    // Show success message and redirect to home
-                    alert('Fotoğraf başarıyla eklendi! ' + (initialStatus === 'pending' ? 'Admin onayından sonra görünecektir.' : ''));
-                    window.location.href = `/`;
+                    if (dbError) {
+                        console.error(`❌ DB insert failed for image ${i + 1}:`, dbError.message);
+                        throw new Error(`Fotoğraf ${i + 1} kaydedilemedi: ${dbError.message}`);
+                    }
                 }
-            } catch (err: any) {
-                console.error("❌ DB sync error:", err);
-                alert('Bir hata oluştu: ' + err.message);
+
+                // Add to UI immediately (for the first one or all? Maybe just call onPhotoAdded for each)
+                onPhotoAdded(newPhoto);
             }
-        } else {
-            // No Supabase, just close modal
+
+            console.log("✅ All photos saved successfully");
+            alert(`${imageUrls.length} fotoğraf başarıyla eklendi! ` + (initialStatus === 'pending' ? 'Admin onayından sonra görünecektir.' : ''));
+
+            // Close modal and reset
             onClose();
-            if (onPhotoAdded) onPhotoAdded(newPhoto);
+            setImageUrls([]);
+            setData({ title: '', description: '', tags: '' });
+            setArticleContent('');
+            setHasArticle(false);
+            setYearMode('era');
+            setSelectedEra(1910);
+            setExactYear(1920);
+
+            // Redirect or refresh
+            window.location.href = `/`;
+
+        } catch (err: any) {
+            console.error("❌ Process error:", err);
+            setError('Bir hata oluştu: ' + err.message);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -228,10 +240,14 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
                     {error && <div className="bg-red-50 text-red-600 p-3 rounded-xl mb-4 text-xs font-bold flex items-center gap-2"><AlertCircle size={14} /> {error}</div>}
 
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        <ImageUpload label={t("RESİM", "IMAGE")} value={data.imageUrl} onChange={v => setData({ ...data, imageUrl: v })} />
+                        <MultiImageUpload
+                            label={t("RESİMLER", "IMAGES")}
+                            value={imageUrls}
+                            onChange={setImageUrls}
+                        />
 
                         {/* AI Features */}
-                        {data.imageUrl && (
+                        {imageUrls.length > 0 && (
                             <div className="flex gap-2">
                                 <button
                                     type="button"
@@ -240,7 +256,7 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
                                     className="flex-1 px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:from-purple-600 hover:to-pink-600 transition-all disabled:opacity-50 shadow-lg"
                                 >
                                     {aiAnalyzing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                                    {aiAnalyzing ? 'Analiz ediliyor...' : 'AI Analiz'}
+                                    {aiAnalyzing ? 'Analiz ediliyor...' : 'AI Analiz (İlk Resim)'}
                                 </button>
                                 <button
                                     type="button"
@@ -249,7 +265,7 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
                                     className="flex-1 px-4 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:from-blue-600 hover:to-cyan-600 transition-all disabled:opacity-50 shadow-lg"
                                 >
                                     {aiColorizing ? <Loader2 size={14} className="animate-spin" /> : <Palette size={14} />}
-                                    {aiColorizing ? 'Renklendiriliyor...' : `Renk ❤️ lendir (${canColorizeToday().remaining}/5)`}
+                                    {aiColorizing ? 'Renklendir...' : `Renk ❤️ lendir (${canColorizeToday().remaining}/5)`}
                                 </button>
                             </div>
                         )}
@@ -258,6 +274,9 @@ export const AddPhotoModal: React.FC<AddPhotoModalProps> = ({
                         <div>
                             <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">{t("BAŞLIK", "TITLE")}</label>
                             <input required className="w-full p-3 bg-slate-50 border rounded-xl" value={data.title} onChange={e => setData({ ...data, title: e.target.value })} />
+                            {imageUrls.length > 1 && (
+                                <p className="text-[10px] text-slate-400 mt-1 ml-1">* Otomatik olarak "Başlık (1/N)" formatında kaydedilecektir.</p>
+                            )}
                         </div>
 
                         {/* Year Mode Toggle */}
