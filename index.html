@@ -4,8 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Tarih - Tarihi fotoğrafları harita üzerinde keşfedin. Bir tıkla geçmişe yolculuk yapın.">
+  <meta name="description"
+    content="AI Tarih - Tarihi fotoğrafları harita üzerinde keşfedin. Bir tıkla geçmişe yolculuk yapın.">
   <title>AI Tarih - Bir tıkla geçmiş!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Preconnect for faster font loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,25 +27,64 @@
       background: #f0f0f0;
     }
 
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f1f1; }
-    ::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #555; }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
 
-    .custom-scrollbar::-webkit-scrollbar { width: 8px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 10px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
 
     @keyframes slideIn {
-      from { transform: translateX(400px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
-    .animate-slide-in { animation: slideIn 0.3s ease-out; }
 
-    .custom-marker-cluster { background: transparent; }
+    .animate-slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
 
-    html, body, #root {
+    .custom-marker-cluster {
+      background: transparent;
+    }
+
+    html,
+    body,
+    #root {
       height: 100%;
       margin: 0;
       padding: 0;
@@ -61,13 +102,19 @@
       z-index: 9999;
       transition: opacity 0.3s ease;
     }
-    #app-loader.hidden { opacity: 0; pointer-events: none; }
+
+    #app-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     #app-loader h1 {
       font-family: 'Playfair Display', serif;
       font-size: 2.5rem;
       color: #5C4A32;
       margin-bottom: 0.5rem;
     }
+
     #app-loader p {
       font-family: 'Josefin Sans', sans-serif;
       letter-spacing: 0.3em;
@@ -75,15 +122,22 @@
       color: #8B7355;
       font-size: 0.7rem;
     }
+
     .loader-spinner {
-      width: 40px; height: 40px;
+      width: 40px;
+      height: 40px;
       border: 4px solid #D4C4A8;
       border-top: 4px solid #D4764E;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin-top: 1.5rem;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
   </style>
 </head>
 
