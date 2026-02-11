@@ -92,7 +92,7 @@ export const Admin: React.FC = () => {
     const loadUsers = async () => {
         if (allUsers.length > 0) return; // Already loaded
         console.log('🔧 Admin: Loading users...');
-        const { data } = await supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(50);
+        const { data } = await supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(1000);
         if (data) {
             const users = data.map((u: any) => ({
                 id: u.id,
@@ -117,7 +117,7 @@ export const Admin: React.FC = () => {
     const loadPhotos = async () => {
         if (allPhotos.length > 0) return; // Already loaded
         console.log('🔧 Admin: Loading photos...');
-        const { data } = await supabase.from('photos').select('*').order('created_at', { ascending: false }).limit(50);
+        const { data } = await supabase.from('photos').select('*').order('created_at', { ascending: false }).limit(1000);
         if (data) {
             const photos = data.map((p: any) => ({
                 id: p.id,
