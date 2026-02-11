@@ -1,7 +1,5 @@
 /* 1950s Retro-Modern Theme for History Map */
-
-/* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Josefin+Sans:wght@300;400;500;600;700&display=swap');
+/* Fonts loaded in index.html via Google Fonts link tag */
 
 /* CSS Variables - Retro Color Palette */
 :root {
@@ -480,11 +478,3 @@ input[type="range"]::-moz-range-thumb {
   filter: sepia(25%) saturate(85%) brightness(95%) contrast(95%);
 }
 
-/* Leaflet container styling */
-.leaflet-container {
-  background: var(--map-sea) !important;
-}
-
-.leaflet-tile-pane {
-  filter: sepia(20%) saturate(90%);
-}

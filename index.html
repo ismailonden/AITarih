@@ -1,113 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Tarih - Tarihi fotoğrafları harita üzerinde keşfedin. Bir tıkla geçmişe yolculuk yapın.">
   <title>AI Tarih - Bir tıkla geçmiş!</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Retro Fonts -->
+
+  <!-- Preconnect for faster font loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Josefin+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
+
+  <!-- Leaflet CSS (local) -->
   <link rel="stylesheet" href="/css/leaflet.css" />
-  <!-- Leaflet Marker Cluster Styles -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+
   <style>
+    /* Critical inline styles only */
     .leaflet-container {
       width: 100%;
       height: 100%;
       background: #f0f0f0;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-    ::-webkit-scrollbar-track {
-      background: #f1f1f1;
-    }
+    .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    ::-webkit-scrollbar-thumb {
-      background: #888;
-      border-radius: 10px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #555;
-    }
-
-    /* Custom scrollbar for admin panel */
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f8fafc;
-      border-radius: 10px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 10px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-
-    /* Toast animation */
     @keyframes slideIn {
-      from {
-        transform: translateX(400px);
-        opacity: 0;
-      }
-
-      to {
-        transform: translateX(0);
-        opacity: 1;
-      }
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
     }
+    .animate-slide-in { animation: slideIn 0.3s ease-out; }
 
-    .animate-slide-in {
-      animation: slideIn 0.3s ease-out;
-    }
+    .custom-marker-cluster { background: transparent; }
 
-    /* Custom style for our amber clusters */
-    .custom-marker-cluster {
-      background: transparent;
-    }
-
-    html,
-    body,
-    #root {
+    html, body, #root {
       height: 100%;
       margin: 0;
       padding: 0;
     }
+
+    /* Loading screen */
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      background: #F5F0E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+    #app-loader.hidden { opacity: 0; pointer-events: none; }
+    #app-loader h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #5C4A32;
+      margin-bottom: 0.5rem;
+    }
+    #app-loader p {
+      font-family: 'Josefin Sans', sans-serif;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8B7355;
+      font-size: 0.7rem;
+    }
+    .loader-spinner {
+      width: 40px; height: 40px;
+      border: 4px solid #D4C4A8;
+      border-top: 4px solid #D4764E;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-top: 1.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
-  <script type="importmap">
-{
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-    "leaflet": "https://esm.sh/leaflet@^1.9.4",
-    "react-leaflet": "https://esm.sh/react-leaflet@^4.2.1",
-    "react-leaflet-cluster": "https://esm.sh/react-leaflet-cluster@2.1.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
-  }
-}
-</script>
 </head>
 
-<body class="bg-slate-50">
+<body>
+  <!-- Loading screen shown while JS loads -->
+  <div id="app-loader">
+    <h1>AI Tarih</h1>
+    <p>Bir tıkla geçmiş!</p>
+    <div class="loader-spinner"></div>
+  </div>
+
   <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
+  <script>
+    // Hide loader when app is ready
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('app-loader');
+        if (loader) { loader.classList.add('hidden'); setTimeout(() => loader.remove(), 300); }
+      }, 300);
+    });
+  </script>
 </body>
 
 </html>

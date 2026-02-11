@@ -20,8 +20,10 @@ import { RetroHeader } from '../components/RetroHeader';
 import { RetroTimeline } from '../components/RetroTimeline';
 import { createRetroClusterIcon } from '../components/PolaroidMarker';
 
-// Import retro theme CSS
+// Styles
 import '../styles/retro-theme.css';
+import 'react-leaflet-cluster/lib/assets/MarkerCluster.css';
+import 'react-leaflet-cluster/lib/assets/MarkerCluster.Default.css';
 
 // Leaflet fix
 const DefaultIcon = L.icon({
@@ -216,11 +218,7 @@ export const Home: React.FC = () => {
         let isMounted = true;
 
         const fetchData = async () => {
-            // Wait for auth to finish loading
-            if (authLoading) {
-                console.log('⏳ Waiting for auth to complete...');
-                return;
-            }
+            if (authLoading) return;
 
             try {
                 if (!import.meta.env.VITE_SUPABASE_URL) {
@@ -232,10 +230,6 @@ export const Home: React.FC = () => {
                 }
 
                 const userIsAdmin = currentUser?.role === 'admin';
-                console.log('🔄 Fetching data... User:', currentUser?.name, 'isAdmin:', userIsAdmin);
-
-                // --- 1. Fetch Photos ---
-                console.log('⏳ Fetching photos...');
                 const photoPromise = (async () => {
                     let query = supabase
                         .from('photos')
@@ -249,7 +243,7 @@ export const Home: React.FC = () => {
                     return query;
                 })();
 
-                const photoTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Photos fetch timeout')), 10000));
+                const photoTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Photos fetch timeout')), 15000));
 
                 try {
                     const photosResult = await Promise.race([photoPromise, photoTimeout]) as any;
@@ -258,7 +252,7 @@ export const Home: React.FC = () => {
 
                     if (photosResult.error) throw photosResult.error;
 
-                    console.log('📸 Photos fetched:', photosResult.data?.length);
+
                     if (photosResult.data) {
                         const mappedPhotos: HistoryPhoto[] = photosResult.data.map((p: any) => ({
                             id: p.id,
@@ -289,8 +283,6 @@ export const Home: React.FC = () => {
                     }
                 }
 
-                // --- 2. Fetch Users (Non-blocking for photos) ---
-                console.log('⏳ Fetching users...');
                 const userPromise = supabase.from('profiles').select('*').limit(100);
                 const userTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Users fetch timeout')), 8000));
 
@@ -314,7 +306,7 @@ export const Home: React.FC = () => {
                             favorites: []
                         }));
                         setUsers(mappedUsers);
-                        console.log('✅ Users fetched:', mappedUsers.length);
+
                     }
                 } catch (userErr) {
                     console.error('❌ Users fetch error (non-critical):', userErr);
@@ -353,7 +345,6 @@ export const Home: React.FC = () => {
 
             return matchSearch && matchTag && matchYear && matchUser && isVisible;
         });
-        console.log('🔍 filteredPhotos:', result.length, 'from', photos.length, 'total. User:', currentUser?.name || 'guest');
         return result;
     }, [photos, searchTerm, selectedTag, yearRange, mapFilterUserId, currentUser, isAdmin]);
 

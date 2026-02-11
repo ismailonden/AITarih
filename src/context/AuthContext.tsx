@@ -60,17 +60,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
                 const { data: { session }, error } = await Promise.race([sessionPromise, timeoutPromise]) as any;
 
-                console.log('initAuth: Session result:', { session: !!session, error });
+
 
                 if (error) {
                     console.warn('initAuth: Session error (non-critical):', error);
                     // Don't sign out - just skip validation if there's an error
                     // User might still have a valid session in Supabase
                 } else if (session?.user) {
-                    console.log('initAuth: User found, will be handled by onAuthStateChange');
                     // Don't fetch profile here - let onAuthStateChange handle it
                 } else {
-                    console.log('initAuth: No session found');
                     setCurrentUser(null);
                 }
             } catch (err) {
@@ -78,7 +76,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 // Don't force logout on timeout - Supabase might just be slow
                 // If session is truly invalid, onAuthStateChange will handle it
             } finally {
-                console.log('initAuth: Setting loading to false');
                 setLoading(false);
                 isInitializing = false;
             }
@@ -87,22 +84,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         initAuth();
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-            console.log('Auth state changed:', event);
 
             // Skip if still initializing to avoid race condition
             if (isInitializing && event === 'INITIAL_SESSION') {
-                console.log('Skipping INITIAL_SESSION during init');
                 return;
             }
 
             if (event === 'SIGNED_IN' && session?.user) {
-                console.log('User signed in, fetching profile...');
                 await fetchProfile(session.user.id, session);
             } else if (event === 'SIGNED_OUT') {
-                console.log('User signed out');
                 setCurrentUser(null);
             } else if (event === 'TOKEN_REFRESHED' && session?.user) {
-                console.log('Token refreshed, updating profile...');
                 await fetchProfile(session.user.id, session);
             }
         });
@@ -228,7 +220,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         try {
-            console.log('Attempting login with:', emailOrUsername);
+            console.log('Attempting login:', emailOrUsername);
 
             // Check if input is email or username
             const isEmail = emailOrUsername.includes('@');
@@ -236,7 +228,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
             // If it's a username, look up the email from profiles
             if (!isEmail) {
-                console.log('Input appears to be username, looking up email...');
+
                 const { data: profiles, error: profileError } = await supabase
                     .from('profiles')
                     .select('email')
@@ -251,7 +243,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 }
 
                 actualEmail = profiles[0].email;
-                console.log('Found email for username:', actualEmail);
             }
 
             // Now login with email
@@ -260,7 +251,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
                 password
             });
 
-            console.log('Supabase response:', { data, error });
+
 
             if (error) {
                 console.error('Supabase auth error:', error);
@@ -268,7 +259,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             }
 
             if (data?.user) {
-                console.log('Login successful:', data.user.email);
                 return {};
             }
 

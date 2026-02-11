@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { EditPhotoModal } from '../components/EditPhotoModal';
 import { ToastContainer, useToast } from '../components/Toast';
-import { NotificationBell } from '../components/NotificationBell';
 
 type AdminView = 'dashboard' | 'users' | 'photos' | 'analytics' | 'settings';
 
