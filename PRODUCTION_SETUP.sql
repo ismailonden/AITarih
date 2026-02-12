@@ -3,12 +3,9 @@
 -- History Map Explorer - Final Configuration
 -- ==============================================
 
--- 1. DISABLE RLS FOR PRODUCTION (Temporary - until proper policies are set)
-ALTER TABLE profiles DISABLE ROW LEVEL SECURITY;
-ALTER TABLE photos DISABLE ROW LEVEL SECURITY;
-ALTER TABLE comments DISABLE ROW LEVEL SECURITY;
-ALTER TABLE likes DISABLE ROW LEVEL SECURITY;
-ALTER TABLE notifications DISABLE ROW LEVEL SECURITY;
+-- 1. SECURITY: RLS is now managed by SECURITY_FIX_FINAL.sql
+-- DO NOT disable RLS! Run SECURITY_FIX_FINAL.sql instead.
+-- ❌ REMOVED: ALTER TABLE ... DISABLE ROW LEVEL SECURITY (was insecure)
 
 -- 2. FIX INCREMENT_VIEWS FUNCTION
 CREATE OR REPLACE FUNCTION public.increment_views(photo_id uuid)

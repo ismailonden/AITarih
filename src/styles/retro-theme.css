@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* 1950s Retro-Modern Theme for History Map */
 /* Fonts loaded in index.html via Google Fonts link tag */
 
@@ -477,4 +479,3 @@ input[type="range"]::-moz-range-thumb {
 .vintage-map-tiles {
   filter: sepia(25%) saturate(85%) brightness(95%) contrast(95%);
 }
-
