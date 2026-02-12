@@ -95,14 +95,14 @@ const createSimpleDotIcon = () => {
     });
 };
 
-// Create Polaroid marker icon
+// Create marker icon - NO images loaded by default for performance
 const createPolaroidIcon = (photo: HistoryPhoto, zoom: number) => {
-    const rotations = [-8, -5, -3, 0, 3, 5, 8];
-    const rotation = rotations[Math.floor(Math.random() * rotations.length)];
     const isPending = photo.status === 'pending';
 
-    // High zoom: Small polaroid
-    if (zoom >= 13) {
+    // Very high zoom (>= 14): Small thumbnail polaroid - ONLY here we load images
+    if (zoom >= 14) {
+        const rotations = [-5, -3, 0, 3, 5];
+        const rotation = rotations[photo.id.charCodeAt(0) % rotations.length]; // deterministic rotation
         return L.divIcon({
             className: 'polaroid-marker-wrapper',
             iconSize: [50, 65],
@@ -113,6 +113,7 @@ const createPolaroidIcon = (photo: HistoryPhoto, zoom: number) => {
                         <img 
                             src="${photo.imageUrl}" 
                             alt="Photo"
+                            loading="lazy"
                             style="width: 68px; height: 55px; object-fit: cover; filter: sepia(15%);"
                             onerror="this.src='/images/placeholder.jpg'"
                         />
@@ -123,36 +124,8 @@ const createPolaroidIcon = (photo: HistoryPhoto, zoom: number) => {
             `
         });
     }
-    // Medium zoom: Thumbnail only
+    // Medium zoom (10-13): Colored pin with border (NO image)
     else if (zoom >= 10) {
-        return L.divIcon({
-            className: 'thumbnail-marker',
-            iconSize: [32, 32],
-            iconAnchor: [16, 32],
-            html: `
-                <div style="
-                    width: 30px;
-                    height: 30px;
-                    border: 2px solid white;
-                    border-radius: 4px;
-                    overflow: hidden;
-                    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-                    background: white;
-                    ${isPending ? 'opacity: 0.7;' : ''}
-                ">
-                    <img 
-                        src="${photo.imageUrl}" 
-                        alt="Photo"
-                        style="width: 100%; height: 100%; object-fit: cover; filter: sepia(10%);"
-                        onerror="this.src='/images/placeholder.jpg'"
-                    />
-                </div>
-                ${isPending ? '<div style="position:absolute;top:-6px;right:-6px;background:#D4764E;color:white;font-size:6px;padding:1px 3px;border-radius:6px;font-weight:bold;z-index:1000;">!</div>' : ''}
-            `
-        });
-    }
-    // Low zoom: Simple pin
-    else {
         return L.divIcon({
             className: 'small-pin-marker',
             iconSize: [20, 28],
@@ -161,11 +134,29 @@ const createPolaroidIcon = (photo: HistoryPhoto, zoom: number) => {
                 <div style="
                     width: 16px;
                     height: 16px;
-                    background: radial-gradient(circle, #D4764E 0%, #C45A3A 100%);
+                    background: radial-gradient(circle, ${isPending ? '#999' : '#D4764E'} 0%, ${isPending ? '#777' : '#C45A3A'} 100%);
                     border: 2px solid #8B7355;
                     border-radius: 50% 50% 50% 0;
                     transform: rotate(-45deg);
                     box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                "></div>
+            `
+        });
+    }
+    // Low zoom (< 10): Simple small dot (NO image)
+    else {
+        return L.divIcon({
+            className: 'simple-dot-marker',
+            iconSize: [14, 14],
+            iconAnchor: [7, 7],
+            html: `
+                <div style="
+                    width: 10px;
+                    height: 10px;
+                    background: radial-gradient(circle, #D4764E 0%, #C45A3A 100%);
+                    border: 2px solid white;
+                    border-radius: 50%;
+                    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
                 "></div>
             `
         });
@@ -233,7 +224,7 @@ export const Home: React.FC = () => {
                 const photoPromise = (async () => {
                     let query = supabase
                         .from('photos')
-                        .select('*')
+                        .select('id,title,description,image_url,year,lat,lng,tags,uploader_id,created_at,views,status')
                         .order('created_at', { ascending: false })
                         .limit(200);
 
@@ -546,6 +537,7 @@ export const Home: React.FC = () => {
                             <div className="relative overflow-hidden rounded-sm">
                                 <img
                                     src={selectedPhoto.imageUrl}
+                                    loading="lazy"
                                     className="w-full h-52 object-cover filter sepia-[.1]"
                                     alt={selectedPhoto.title}
                                 />

@@ -278,7 +278,7 @@ export const RetroHeader: React.FC<RetroHeaderProps> = ({
                                             onClick={() => handlePhotoClick(photo)}
                                             className="w-full px-4 py-2 text-left hover:bg-blue-50 transition-colors flex items-center gap-3"
                                         >
-                                            <img src={photo.imageUrl} alt="" className="w-10 h-10 rounded object-cover" />
+                                            <img src={photo.imageUrl} alt="" loading="lazy" className="w-10 h-10 rounded object-cover" />
                                             <div>
                                                 <p className="text-sm font-semibold text-slate-700">{photo.title}</p>
                                                 <p className="text-xs text-slate-400">{photo.year}</p>

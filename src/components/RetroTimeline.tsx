@@ -73,7 +73,7 @@ export const RetroTimeline: React.FC<RetroTimelineProps> = ({
                         onClick={() => onPhotoSelect(photo)}
                         title={`${photo.title} (${photo.year})`}
                     >
-                        <img src={photo.imageUrl} alt={photo.title} className="w-full h-full object-cover" />
+                        <img src={photo.imageUrl} alt={photo.title} loading="lazy" className="w-full h-full object-cover" />
                     </div>
                 ) : (
                     <div className="w-full max-w-[80px] h-14 bg-gray-800/40 border border-gray-700 rounded-lg flex items-center justify-center">
