@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="1900'lerin başındaki İstanbul'un üç boyutlu modeli üzerinde, zeplinden çekilen 1918 hava fotoğraflarından Abdülhamid albümlerine 50 kamu malı tarihi fotoğraf ve hikayeleri.">
+<meta property="og:title" content="AI Tarih · Dersaadet 1900'ler">
+<meta property="og:description" content="1900'lerin başındaki İstanbul'un üç boyutlu modeli üzerinde, zeplinden çekilen 1918 hava fotoğraflarından Abdülhamid albümlerine 50 kamu malı tarihi fotoğraf ve hikayeleri.">
+<meta name="theme-color" content="#10151c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310151c'/%3E%3Cpath d='M6 23h20M9 23v-7a7 7 0 0 1 14 0v7M5 23V9M27 23V9M16 9V6' stroke='%23efe6d2' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='5' r='1.5' fill='%23c8553d'/%3E%3C/svg%3E">
+<title>AI Tarih · Dersaadet 1900'ler</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>body{margin:0;font:14px system-ui}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+/* Düzen: tam ekran sahne; sol üstte plan kartuşu, altta tek kumanda şeridi, sağda açılır kaynak defteri. Tek (koyu) görünüm bilinçli tercih. */
+:root{
+  color-scheme:dark;
+  --ink:#10151c;            /* gece mürekkebi: panellerin zemini */
+  --ink-2:#1b232d;
+  --paper:#efe6d2;          /* eski plan kağıdı: yazı */
+  --paper-dim:#b9b09c;
+  --rouge:#c8553d;          /* 1922 "Plan Rouge" kırmızısı: vurgu */
+  --lead:#8fa1a8;           /* kurşun kubbe grisi: ikincil çizgi */
+  --line:rgba(239,230,210,.18);
+  --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
+  --ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--ui);overflow:hidden;position:relative}
+#stage{position:absolute;inset:0;overflow:hidden}
+#gl{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab;transition:filter .6s}
+#gl:active{cursor:grabbing}
+#gl:focus-visible{box-shadow:inset 0 0 0 2px var(--rouge)}
+.sepia #gl{filter:sepia(.92) contrast(1.14) brightness(.94) saturate(.85)}
+#fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(20,12,4,.62) 100%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.35'/></svg>")}
+.sepia #fx{opacity:1}
+#lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font:500 12px/1.2 var(--ui);letter-spacing:.02em;color:var(--paper);
+  text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.7);transition:opacity .25s;opacity:0;will-change:transform;padding-bottom:9px}
+.lb::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:8px;background:var(--paper);opacity:.7}
+.lb.p3{font:italic 500 15px/1.2 var(--display);letter-spacing:.01em}
+.lb.p1{color:var(--paper-dim);font-size:11px}
+
+#cart{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));max-width:min(340px,calc(100% - 110px));pointer-events:none;
+  text-shadow:0 1px 14px rgba(0,0,0,.55)}
+#cart .eyebrow{font:600 10.5px/1 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--paper);opacity:.85}
+#cart h1{margin:6px 0 4px;font:700 clamp(30px,5.2vw,50px)/.95 var(--display);letter-spacing:-.01em;text-wrap:balance}
+#cart h1 i{font-weight:500;color:var(--paper)}
+#cart p{margin:0;font-size:12.5px;line-height:1.45;color:var(--paper);opacity:.9;max-width:34ch}
+#cart .rule{width:56px;height:2px;background:var(--rouge);margin:9px 0}
+
+#rose{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:50%;
+  background:rgba(16,21,28,.55);border:1px solid var(--line);backdrop-filter:blur(6px);display:grid;place-items:center;pointer-events:none}
+#needle{width:100%;height:100%;position:relative}
+#needle::before{content:"";position:absolute;left:50%;top:7px;margin-left:-5px;border:5px solid transparent;border-bottom:17px solid var(--rouge);border-top:0}
+#needle::after{content:"K";position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 10px/1 var(--ui);letter-spacing:.08em;color:var(--paper)}
+
+#dock{position:absolute;left:0;right:0;bottom:0;padding-block:28px calc(12px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(to top,rgba(10,14,19,.86) 0%,rgba(10,14,19,.6) 55%,rgba(10,14,19,0) 100%);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.row{display:flex;gap:6px;align-items:center;min-width:0;pointer-events:auto}
+.scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-width:0}
+.scroll::-webkit-scrollbar{display:none}
+.row .lbl{flex:none;font:600 10px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);width:64px}
+.grp{display:flex;gap:6px;flex:none}
+.sp{flex:1 1 12px}
+button{font:500 13px/1 var(--ui);color:var(--paper);background:rgba(27,35,45,.72);border:1px solid var(--line);border-radius:3px;padding:9px 12px;cursor:pointer;white-space:nowrap;
+  backdrop-filter:blur(8px);transition:background .15s,border-color .15s,color .15s;flex:none}
+button:hover{background:rgba(44,56,70,.85);border-color:rgba(239,230,210,.4)}
+button:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#src{border-color:var(--rouge)}
+#hint{font-size:11.5px;color:var(--paper-dim);pointer-events:none}
+
+#sheet{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--ink);border-left:1px solid var(--line);overflow-y:auto;overflow-x:hidden;z-index:5;
+  padding-block:calc(18px + env(safe-area-inset-top,0px)) calc(28px + env(safe-area-inset-bottom,0px));padding-left:22px;padding-right:max(22px,env(safe-area-inset-right,0px));box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+#sheet h2{font:700 26px/1.05 var(--display);margin:0 0 4px;text-wrap:balance}
+#sheet h3{font:600 10.5px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin:22px 0 8px}
+#sheet p,#sheet li{font-size:13.5px;line-height:1.55;color:var(--paper);margin:0 0 8px;max-width:62ch}
+#sheet ul{margin:0;padding-left:18px}
+#sheet a{color:var(--paper);text-decoration-color:var(--rouge);text-underline-offset:3px}
+#sheet .lede{color:var(--paper-dim)}
+#sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#sheet .top h2{min-width:0}
+#sheet dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13px}
+#sheet dt{color:var(--paper-dim)} #sheet dd{margin:0;font-variant-numeric:tabular-nums}
+
+
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#cart,#rose{z-index:2}
+#dock{z-index:3}
+.has-photo #hint{display:none}
+.pin{position:absolute;left:0;top:0;width:40px;height:40px;padding:0;border-radius:50%;border:2.5px solid var(--c);background:var(--ink);pointer-events:auto;cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.55);transform-origin:50% 100%;backdrop-filter:none;margin-top:-12px;overflow:visible;transition:border-width .15s,box-shadow .15s}
+.pin img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;filter:sepia(.25)}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--c)}
+.pin.air{border-style:dashed;width:46px;height:46px}
+.pin.noimg{background:var(--c)}
+.pin:hover,.pin:focus-visible{box-shadow:0 0 0 4px rgba(239,230,210,.35),0 2px 12px rgba(0,0,0,.6);background:var(--ink);border-color:var(--c)}
+.pin.sel{box-shadow:0 0 0 4px var(--paper),0 2px 14px rgba(0,0,0,.7)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
+button[aria-pressed="false"].chip{opacity:.62}
+#photo{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--ink);border-left:1px solid var(--line);overflow-y:auto;overflow-x:hidden;z-index:4;
+  padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-bottom,0px));padding-left:20px;padding-right:max(20px,env(safe-area-inset-right,0px));box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+#photo .bar{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+#photo .bar .sp{flex:1}
+#ph-fig{margin:0 -20px 14px;background:#07090c;position:relative;min-height:180px;display:grid;place-items:center}
+#ph-fig a{display:block;width:100%}
+#ph-img{display:block;width:100%;max-height:56vh;object-fit:contain;background:#07090c}
+#ph-img.err{min-height:160px;opacity:.01}
+#ph-fig.loading::after{content:"Fotoğraf yükleniyor…";position:absolute;inset:auto 0 12px;text-align:center;font-size:12px;color:var(--paper-dim)}
+#ph-col{display:inline-block;font:600 10.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:5px}
+#photo h2{font:700 25px/1.08 var(--display);margin:12px 0 6px;text-wrap:balance}
+#ph-meta{font-size:13px;color:var(--paper-dim);margin:0 0 12px}
+#ph-story{font-size:14.5px;line-height:1.6;margin:0 0 12px;max-width:60ch}
+#ph-approx{font-size:12.5px;color:var(--paper-dim);border-left:2px solid var(--lead);padding-left:10px;margin:0 0 12px}
+#photo .src{font-size:12.5px;color:var(--paper-dim);margin:0}
+#photo .src a{color:var(--paper);text-decoration-color:var(--rouge);text-underline-offset:3px}
+@media (min-width:900px){.has-photo #dock{right:440px}.has-photo #rose{right:456px}}
+@media (max-width:899px){#photo{top:auto;left:0;width:100%;height:min(66%,560px);border-left:0;border-top:1px solid var(--line);box-shadow:0 -20px 60px rgba(0,0,0,.5)}#ph-img{max-height:34vh}.has-photo #dock{display:none}}
+#load{position:absolute;inset:0;background:var(--ink);display:grid;place-items:center;text-align:center;z-index:9;transition:opacity .8s;padding:24px}
+#load.done{opacity:0;pointer-events:none}
+#load .t{font:700 34px/1 var(--display)} #load .t i{font-weight:500}
+#loadmsg{margin-top:12px;font-size:13px;color:var(--paper-dim);min-height:1.4em}
+#load .bar{width:160px;height:2px;background:var(--line);margin:16px auto 0;overflow:hidden;position:relative}
+#load .bar::after{content:"";position:absolute;inset:0;width:40%;background:var(--rouge);animation:sl 1.3s ease-in-out infinite}
+@keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){#load .bar::after{animation:none;width:100%}#gl,#fx{transition:none}}
+@media (max-width:1240px){#hint{display:none}}
+@media (max-width:640px){
+  #cart p{display:none} .row .lbl{display:none} #hint{display:none} button{padding:10px 11px} #rose{width:44px;height:44px}
+  #needle::before{top:5px;border-bottom-width:13px} #needle::after{bottom:4px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+
+<div id="stage">
+  <canvas id="gl" tabindex="0" aria-label="1900'lerin başındaki İstanbul'un üç boyutlu modeli. Sürükleyerek döndürün, tekerlekle yaklaşın."></canvas>
+  <div id="fx"></div>
+  <div id="lab"></div>
+  <div id="pins"></div>
+
+  <div id="cart">
+    <div class="eyebrow">AI Tarih · Dersaadet, takriben 1910–1922</div>
+    <h1>İstanbul, <i>asrın başı</i></h1>
+    <div class="rule"></div>
+    <p>1922 tarihli şehir planından kurulmuş üç boyutlu model. Yuvarlak noktalar dönemin fotoğrafları: tıklayınca fotoğraf ve hikayesi açılır.</p>
+  </div>
+  <div id="rose" aria-hidden="true"><div id="needle"></div></div>
+
+  <div id="dock">
+    <div class="row"><span class="lbl">Fotoğraf</span><div class="scroll"><div class="grp" id="filters"></div></div></div>
+    <div class="row"><span class="lbl">Bakış</span><div class="scroll"><div class="grp" id="views"></div></div></div>
+    <div class="row">
+      <span class="lbl">Işık</span>
+      <div class="scroll"><div class="grp">
+        <button type="button" data-time="sabah" aria-pressed="false">Sabah</button>
+        <button type="button" data-time="ogle" aria-pressed="false">Öğle</button>
+        <button type="button" data-time="gunbatimi" aria-pressed="true">Günbatımı</button>
+        <button type="button" data-time="mavi" aria-pressed="false">Akşam</button>
+        <button type="button" id="sepia" aria-pressed="false">Sepya fotoğraf</button>
+        <button type="button" id="labels" aria-pressed="true">Yer adları</button>
+        <button type="button" id="tour" aria-pressed="false">Tur</button>
+        <button type="button" id="src">Kaynaklar ve yöntem</button>
+      </div></div>
+      <span id="hint">Sürükle: döndür · Sağ tuş / Shift: kaydır · Tekerlek: yaklaş</span>
+    </div>
+  </div>
+
+
+  <aside id="photo" hidden aria-label="Fotoğraf ve hikayesi">
+    <div class="bar"><button type="button" id="ph-prev" aria-label="Önceki fotoğraf">‹ Önceki</button><button type="button" id="ph-next" aria-label="Sonraki fotoğraf">Sonraki ›</button><span class="sp"></span><button type="button" id="ph-fly">Yakına in</button><button type="button" id="ph-close">Kapat</button></div>
+    <figure id="ph-fig"><a id="ph-imglink" target="_blank" rel="noopener"><img id="ph-img" alt="" referrerpolicy="no-referrer"></a></figure>
+    <span id="ph-col"></span>
+    <h2 id="ph-title"></h2>
+    <p id="ph-meta"></p>
+    <p id="ph-story"></p>
+    <p id="ph-approx" hidden>Konum yaklaşık: kayıtta tam çekim yeri belirtilmiyor.</p>
+    <p class="src">Kaynak: <a id="ph-link" target="_blank" rel="noopener">Wikimedia Commons'ta aç</a> · Lisans: <span id="ph-lic"></span></p>
+  </aside>
+
+  <aside id="sheet" hidden aria-label="Kaynaklar ve yöntem">
+    <div class="top"><h2>Bu model neye dayanıyor?</h2><button type="button" id="close">Kapat</button></div>
+    <p class="lede">Kıyı, arazi, yapı yoğunluğu, yeşil alanlar ve anıt konumları ölçülmüş veriden gelir. Tek tek evler ve anıtların biçimi temsilidir.</p>
+
+    <h3>Dönem haritası</h3>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Istanbul_PU889.jpg" target="_blank" rel="noopener">Plan d'Ensemble de la Ville de Constantinople</a>, 1:17.500, Société Anonyme Ottomane d'Études et d'Entreprises Urbaines, 1922. Plan, kıyı çizgisi üzerinden bugünkü koordinatlara otomatik oturtuldu (kıyı uyumu %96). 60 metrelik hücrelerde sokak çizgisi yoğunluğu yapı yoğunluğuna, yeşil lekeler mesire, mezarlık ve bahçelere çevrildi.</p>
+    <p>Karşılaştırma için bakılan ikinci plan: <a href="https://commons.wikimedia.org/wiki/File:Plan_de_Constantinople_-_btv1b8459049g.jpg" target="_blank" rel="noopener">Plan de Constantinople, 1:20.000, Kasım 1918</a> (BnF).</p>
+
+    <h3>Kıyı ve arazi</h3>
+    <ul>
+      <li>Kıyı: ASTER Su Kütleleri Veritabanı (ASTWBD, NASA/METI), 1 yay saniyesi. 1922 planında deniz olan dolgular geri alındı: Yenikapı–Kumkapı sahili, Harem–Haydarpaşa limanı, Kadıköy kıyısı, Sarayburnu çevresi.</li>
+      <li>Yükseklik: Mapzen Terrain Tiles (SRTM tabanlı), yaklaşık 150 m çözünürlüğe indirildi.</li>
+    </ul>
+
+    <h3>Anıtlar, surlar, demiryolu</h3>
+    <p>Konumlar OpenStreetMap'ten alındı (© OpenStreetMap katkıcıları, ODbL): 33 büyük cami ve külliye, planın meskun gösterdiği yerlerdeki mahalle camileri, kilise ve sinagoglar, kara ve deniz surları, Sirkeci–Yedikule ve Haydarpaşa demiryolu güzergahı.</p>
+
+    <h3>Dönem fotoğrafları</h3>
+    <p>Biçim ve renk için bakılanlar: <a href="https://commons.wikimedia.org/wiki/File:Constantinople_LCCN2016821319.jpg" target="_blank" rel="noopener">Library of Congress, “Constantinople”</a> (Galata'dan Haliç ve Süleymaniye) ile <a href="https://commons.wikimedia.org/wiki/File:Aranyszarv-%C3%B6b%C3%B6l,_szemben_a_Galata-torony._Fortepan_95071.jpg" target="_blank" rel="noopener">Fortepan 95071</a> (Haliç'ten Galata ve kule).</p>
+
+    <h3>Fotoğraf noktaları</h3>
+    <p>Haritadaki 50 fotoğraf Wikimedia Commons'ta kamu malı ya da “bilinen telif kısıtlaması yok” olarak yayımlanmıştır ve oradan canlı yüklenir: 19 Mart 1918'de zeplinden çekilen üç hava fotoğrafı (Bundesarchiv), II. Abdülhamid albümleri ve Abdullah Biraderler (Kongre Kütüphanesi, SALT Araştırma), 1890'ların renkli photochrom baskıları, Sébah &amp; Joaillier, James Robertson'ın 1850'lerdeki kareleri, Guillaume Berggren, Fortepan ve Avusturya-Macaristan Harp Basın Karargahı.</p>
+    <p>Künyeler Commons kayıtlarından alındı. Noktalar fotoğrafın konusuna göre yerleştirildi; tam çekim yeri bilinmeyenler panelde “konum yaklaşık” diye belirtilir. Hikaye metinleri bu çalışma için yazıldı.</p>
+
+    <h3>Döneme özgü ayrıntılar</h3>
+    <ul>
+      <li>Galata Kulesi külahsız, iki katlı üst yapısıyla (1875–1965 arası hali).</li>
+      <li>1912'de açılan dubalı Galata Köprüsü; eski köprü Unkapanı'na taşınmış.</li>
+      <li>Çırağan Sarayı 1910 yangınından sonra çatısız; Haydarpaşa Garı (1909) ve mendireği yerinde.</li>
+      <li>Boğaz köprüleri, Atatürk Bulvarı, sahil yolu ve dolgu alanları yok. Haliç'te Tersane-i Amire ve bağlı zırhlılar var.</li>
+      <li>Beyazıt'ta bugün İstanbul Üniversitesi merkez binası olan Harbiye Nezareti ve kapısı.</li>
+    </ul>
+
+    <h3>Varsayımlar ve sınırlar</h3>
+    <ul>
+      <li>Evler gerçek parsel değildir; plan yoğunluğuna göre üretildi. Ahşap ve kagir oranı semte göre tahmin edildi.</li>
+      <li>Plan 1922 tarihlidir; 1908–1918 yangın alanları boş görünür, yani 1900'lerin ilk yıllarına göre doku bazı semtlerde seyrektir.</li>
+      <li>Planın başlık bloğunun kapattığı kuzeydoğu köşesinde (Ortaköy–Beylerbeyi) ve çerçeve dışında yalnızca kıyı şeridi varsayıldı.</li>
+      <li>Mahalle camilerinin bir kısmı 1920 sonrası yapılmış olabilir; tek tek ayıklanmadı.</li>
+      <li>Okunabilirlik için arazi düşeyde 1,5 kat, yapılar 1,45 kat büyütüldü. Anıt modelleri şematiktir.</li>
+    </ul>
+
+    <h3>Sayılar</h3>
+    <dl id="stats"></dl>
+  </aside>
+
+  <div id="load"><div><div class="t">İstanbul, <i>asrın başı</i></div><div id="loadmsg">Hazırlanıyor…</div><div class="bar"></div></div></div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(!window.THREE){document.getElementById('loadmsg').textContent='3D kitaplığı yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.';}</script>
+<script src="data.js"></script>
+<script src="photos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
