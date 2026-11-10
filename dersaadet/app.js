@@ -685,28 +685,101 @@ function start() {
   const view = { tx: 0, ty: 30, tz: 0, az: 0, pol: 1.2, dist: 3000 }, goal = Object.assign({}, view); let tween = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, tour = false, tourT = 0, lastInput = -99, tNow = 0;
   function setView(k, instant) { const v = VIEWS[k], [x, z] = ll(v.at[0], v.at[1]); Object.assign(goal, { tx: x, tz: z, ty: Math.max(hAt(x, z), 0) + v.h, az: v.az * Math.PI / 180, pol: v.pol * Math.PI / 180, dist: v.dist * (innerWidth < innerHeight ? 1.25 : 1) });
     let d = goal.az - view.az; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; goal.az = view.az + d; if (instant) { Object.assign(view, goal); tween = 0; } else tween = 1; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === k)); }
+  /* --- gezinme: Google Earth benzeri ---
+     sol sürükle: zemini tutup kaydır · sağ sürükle / Ctrl / Alt: döndür ve eğ · tekerlek: imlecin altındaki noktaya yakınlaş
+     çift tık: oraya in · iki parmak: sıkıştır-yakınlaş, çevir-döndür, birlikte kaydır-eğ · klavye: WASD/oklar, Q/E, R/F, +/− */
+  let interacted = false, tyFollow = false, zoomAcc = 0, zoomAnchor = null; const vel = { x: 0, z: 0 }, held = new Set(), keys = new Set();
+  const groundY = (x, z) => inBox(x, z) ? Math.max(hAt(x, z), 0) : 0;
+  function place() {
+    view.pol = clamp(view.pol, .12, 1.52); view.dist = clamp(view.dist, 140, 26000);
+    view.tx = clamp(view.tx, -Wm / 2 - 1500, Wm / 2 + 1500); view.tz = clamp(view.tz, -Hm / 2 - 1500, Hm / 2 + 1500);
+    const sp = Math.sin(view.pol), x = view.tx + view.dist * sp * Math.sin(view.az), z = view.tz + view.dist * sp * Math.cos(view.az); let y = view.ty + view.dist * Math.cos(view.pol);
+    const gy = groundY(x, z); if (y < gy + 14) y = gy + 14;
+    cam.position.set(x, y, z); cam.lookAt(view.tx, view.ty, view.tz);
+    cam.near = clamp((y - gy) * .12, 3, 80); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  }
+  const rc = new T.Raycaster(), ndc = new T.Vector2(), _p = new T.Vector3();
+  function pick(cx, cy, planeY) {
+    const r = cvs.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+    rc.setFromCamera(ndc, cam); const o = rc.ray.origin, d = rc.ray.direction;
+    if (planeY !== undefined) { if (d.y > -.02) return null; const t = (planeY - o.y) / d.y; return t > 0 ? o.clone().addScaledVector(d, t) : null; }
+    let prev = 0, step = 25;
+    for (let t = 0; t < 70000; t += step) {
+      _p.copy(o).addScaledVector(d, t);
+      if (_p.y <= groundY(_p.x, _p.z)) { let a = prev, b = t; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; _p.copy(o).addScaledVector(d, m); if (_p.y <= groundY(_p.x, _p.z)) b = m; else a = m; } return o.clone().addScaledVector(d, b); }
+      prev = t; step = Math.max(20, t * .015);
+    }
+    return null;
+  }
+  function stopAuto() { interacted = true; lastInput = tNow; tween = 0; if (tour) { tour = false; $('tour').setAttribute('aria-pressed', 'false'); } document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+  function zoomBy(logF, anchor) { const nd = clamp(view.dist * Math.exp(logF), 140, 26000), f = nd / view.dist; if (anchor) { view.tx += (anchor.x - view.tx) * (1 - f); view.tz += (anchor.z - view.tz) * (1 - f); } view.dist = nd; tyFollow = true; }
+  function panScreen(dx, dy) { const k = view.dist * .0011, c = Math.cos(view.az), s = Math.sin(view.az); view.tx += (-dx * c - dy * s) * k; view.tz += (dx * s - dy * c) * k; tyFollow = true; }
   function camUpdate(dt) {
     if (tween > 0) { const k = 1 - Math.exp(-dt * 2.6); for (const key in goal) view[key] += (goal[key] - view[key]) * k; if (Math.abs(goal.dist - view.dist) < 2 && Math.abs(goal.az - view.az) < .002 && Math.abs(goal.tx - view.tx) < 2) tween = 0; }
-    else if (auto && tNow - lastInput > 4) { view.az += dt * .012; goal.az = view.az; }
-    view.pol = clamp(view.pol, .12, 1.535); view.dist = clamp(view.dist, 160, 26000);
-    const sp = Math.sin(view.pol), x = view.tx + view.dist * sp * Math.sin(view.az), z = view.tz + view.dist * sp * Math.cos(view.az); let y = view.ty + view.dist * Math.cos(view.pol);
-    const gy = inBox(x, z) ? Math.max(hAt(x, z), 0) : 0; if (y < gy + 14) y = gy + 14;
-    cam.position.set(x, y, z); cam.lookAt(view.tx, view.ty, view.tz);
-    cam.near = clamp((y - gy) * .12, 3, 80); cam.updateProjectionMatrix();
+    else {
+      if (auto && !interacted && !tour) view.az += dt * .012;
+      if (!drag && (vel.x || vel.z)) { view.tx += vel.x * dt; view.tz += vel.z * dt; const k = Math.exp(-dt * 3.2); vel.x *= k; vel.z *= k; if (Math.hypot(vel.x, vel.z) < view.dist * .01) vel.x = vel.z = 0; }
+      if (Math.abs(zoomAcc) > 1e-4) { const st = zoomAcc * (1 - Math.exp(-dt * 13)); zoomAcc -= st; zoomBy(st, zoomAnchor); }
+      const ks = (a, b) => (keys.has(a) || held.has(a) ? 1 : 0) - (keys.has(b) || held.has(b) ? 1 : 0);
+      const px = ks('right', 'left'), py = ks('down', 'up'), rz = ks('rotr', 'rotl'), tl = ks('tiltup', 'tiltdn'), zm = ks('out', 'in');
+      if (px || py) panScreen(px * dt * 620, py * dt * 620);
+      if (rz) view.az += rz * dt * 1.1; if (tl) view.pol += tl * dt * .7; if (zm) zoomBy(zm * dt * 1.6, null);
+      if (tyFollow) view.ty += (groundY(view.tx, view.tz) + 20 - view.ty) * (1 - Math.exp(-dt * 4));
+    }
+    place();
   }
-  function flyTo(x, z, dist) { goal.tx = x; goal.tz = z; goal.ty = Math.max(hAt(x, z), 0) + 30; goal.dist = dist; goal.az = view.az; goal.pol = clamp(view.pol, 1.0, 1.32); tween = 1; tour = false; $('tour').setAttribute('aria-pressed', 'false'); lastInput = tNow + 6; document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+  function flyTo(x, z, dist) { goal.tx = x; goal.tz = z; goal.ty = Math.max(hAt(x, z), 0) + 30; goal.dist = dist; goal.az = view.az; goal.pol = clamp(view.pol, .9, 1.32); vel.x = vel.z = 0; zoomAcc = 0; tween = 1; interacted = true; tour = false; $('tour').setAttribute('aria-pressed', 'false'); document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
   let photos = null;
-  const ptr = new Map(); let pinch = 0;
-  const touchInput = () => { lastInput = tNow; tween = 0; tour = false; $('tour').setAttribute('aria-pressed', 'false'); document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); };
-  cvs.addEventListener('pointerdown', e => { cvs.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY, e.button]); touchInput(); });
-  cvs.addEventListener('pointerup', e => { ptr.delete(e.pointerId); pinch = 0; }); cvs.addEventListener('pointercancel', e => { ptr.delete(e.pointerId); pinch = 0; });
-  const pan = (dx, dy) => { const k = view.dist * .0011, c = Math.cos(view.az), s = Math.sin(view.az); view.tx += (-dx * c - dy * s) * k; view.tz += (dx * s - dy * c) * k; view.tx = clamp(view.tx, -Wm / 2, Wm / 2); view.tz = clamp(view.tz, -Hm / 2, Hm / 2); view.ty = Math.max(hAt(view.tx, view.tz), 0) + 20; };
-  cvs.addEventListener('pointermove', e => { const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; lastInput = tNow;
-    if (ptr.size >= 2) { const a = [...ptr.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pinch) view.dist *= pinch / d; pinch = d; pan(dx * .5, dy * .5); }
-    else if (p[2] === 2 || e.shiftKey) pan(dx, dy); else { view.az -= dx * .0045; view.pol -= dy * .0035; } });
-  cvs.addEventListener('wheel', e => { e.preventDefault(); touchInput(); view.dist *= Math.exp(e.deltaY * .0011); }, { passive: false });
+
+  const ptr = new Map(); let drag = null, two = null, hist = [];
+  const setCur = c => { cvs.style.cursor = c; };
+  cvs.addEventListener('pointerdown', e => {
+    cvs.focus({ preventScroll: true }); cvs.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopAuto(); vel.x = vel.z = 0; zoomAcc = 0;
+    if (ptr.size === 1) {
+      const rot = e.button === 2 || e.button === 1 || e.ctrlKey || e.altKey || e.metaKey;
+      if (rot) { drag = { mode: 'rot' }; setCur('move'); }
+      else { const a = pick(e.clientX, e.clientY); drag = a ? { mode: 'grab', a } : { mode: 'screen' }; setCur('grabbing'); hist = [[performance.now(), view.tx, view.tz]]; }
+    } else if (ptr.size === 2) { drag = null; const [p, q] = [...ptr.values()]; two = { d: Math.hypot(p.x - q.x, p.y - q.y), ang: Math.atan2(q.y - p.y, q.x - p.x), my: (p.y + q.y) / 2, mx: (p.x + q.x) / 2 }; }
+  });
+  const endPtr = e => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
+    if (drag && drag.mode === 'grab' && hist.length > 1) { const a = hist[0], b = hist[hist.length - 1], tt = (b[0] - a[0]) / 1000; if (tt > .01 && performance.now() - b[0] < 90) { vel.x = (b[1] - a[1]) / tt; vel.z = (b[2] - a[2]) / tt; const m = Math.hypot(vel.x, vel.z), mx = view.dist * 3; if (m > mx) { vel.x *= mx / m; vel.z *= mx / m; } } }
+    if (ptr.size < 2) two = null; if (!ptr.size) { drag = null; setCur('grab'); } else if (ptr.size === 1) { const p = [...ptr.values()][0], a = pick(p.x, p.y); drag = a ? { mode: 'grab', a } : { mode: 'screen' }; hist = []; } };
+  cvs.addEventListener('pointerup', endPtr); cvs.addEventListener('pointercancel', endPtr);
+  cvs.addEventListener('pointermove', e => {
+    const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; lastInput = tNow;
+    if (two && ptr.size >= 2) {
+      const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const anc = pick(mx, my); zoomBy(Math.log(two.d / Math.max(d, 1)), anc);
+      let da = ang - two.ang; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; view.az -= da;
+      view.pol -= (my - two.my) * .004; panScreen(-(mx - two.mx) * .6, 0);
+      Object.assign(two, { d, ang, mx, my }); place(); return;
+    }
+    if (!drag) return;
+    if (drag.mode === 'rot') { view.az -= dx * .005; view.pol -= dy * .004; place(); return; }
+    if (drag.mode === 'grab') {
+      const P = pick(e.clientX, e.clientY, drag.a.y);
+      if (P) { let ox = drag.a.x - P.x, oz = drag.a.z - P.z; const m = Math.hypot(ox, oz), lim = view.dist * .6; if (m > lim) { ox *= lim / m; oz *= lim / m; } view.tx += ox; view.tz += oz; }
+      else panScreen(-dx, -dy);
+    } else panScreen(-dx, -dy);
+    tyFollow = true; place(); hist.push([performance.now(), view.tx, view.tz]); if (hist.length > 6) hist.shift();
+  });
+  cvs.addEventListener('wheel', e => { e.preventDefault(); stopAuto(); vel.x = vel.z = 0;
+    let dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); if (e.ctrlKey) dy *= 2.5;
+    zoomAcc = clamp(zoomAcc + clamp(dy, -300, 300) * .0017, -2.5, 2.5); zoomAnchor = pick(e.clientX, e.clientY) || zoomAnchor; }, { passive: false });
+  cvs.addEventListener('dblclick', e => { const p = pick(e.clientX, e.clientY); if (p) flyTo(p.x, p.z, Math.max(view.dist * .42, 260)); });
   cvs.addEventListener('contextmenu', e => e.preventDefault());
-  addEventListener('keydown', e => { const k = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key]; if (k && document.activeElement === cvs) { pan(-k[0], -k[1]); touchInput(); e.preventDefault(); } });
+  setCur('grab');
+  const KEYMAP = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', q: 'rotl', e: 'rotr', r: 'tiltup', f: 'tiltdn', '+': 'in', '=': 'in', '-': 'out', _: 'out' };
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if (!$('photo') || $('photo').hidden || t === cvs || !/^Arrow/.test(e.key)) { const k = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) { if (!keys.has(k)) stopAuto(); keys.add(k); if (t === cvs || /^Arrow/.test(e.key)) e.preventDefault(); } } });
+  addEventListener('keyup', e => { const k = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) keys.delete(k); });
+  addEventListener('blur', () => { keys.clear(); held.clear(); });
+  // ekrandaki kumandalar: basılı tutunca sürekli
+  document.querySelectorAll('[data-nav]').forEach(b => { const k = b.dataset.nav;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); stopAuto(); held.add(k); b.setPointerCapture(e.pointerId); });
+    const up = () => held.delete(k); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopAuto(); held.add(k); setTimeout(() => held.delete(k), 220); } }); });
+  const rose = $('rose'); if (rose) rose.onclick = () => { stopAuto(); goal.tx = view.tx; goal.tz = view.tz; goal.ty = view.ty; goal.dist = view.dist; goal.pol = view.pol; let d = -view.az; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; goal.az = view.az + d; tween = 1; };
 
   /* arayüz */
   const vb = $('views'); for (const k in VIEWS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = VIEWS[k].n; b.dataset.view = k; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { tour = false; $('tour').setAttribute('aria-pressed', 'false'); lastInput = tNow; setView(k); }; vb.appendChild(b); }
@@ -725,7 +798,7 @@ function start() {
   steps.push(['Camiler, saraylar, surlar yerleştiriliyor', () => { info.lm = buildLandmarks(scene); }]);
   steps.push(['Mahalleler kuruluyor', () => { info.houses = buildHouses(scene, quality); }]);
   steps.push(['Bahçeler ve mezarlıklar ağaçlandırılıyor', () => { info.trees = buildTrees(scene, quality); }]);
-  steps.push(['Vapurlar ve kayıklar suya iniyor', () => { ships = buildShips(scene); trains = buildTrains(scene); smoke = new Smoke(scene, small ? 500 : 900); buildLabels(); applyTime(timeNow); if (window.PHOTOS && document.getElementById('pins')) photos = initPhotos({ cam, cvs, flyTo }); }]);
+  steps.push(['Vapurlar ve kayıklar suya iniyor', () => { ships = buildShips(scene); trains = buildTrains(scene); smoke = new Smoke(scene, small ? 500 : 900); buildLabels(); applyTime(timeNow); if (window.PHOTOS && document.getElementById('pins')) photos = initPhotos({ cam, cvs, flyTo, dist: () => view.dist }); }]);
   const tourOrder = ['panorama', 'kopru', 'pera', 'beyazit', 'sarayburnu', 'uskudar', 'haydarpasa', 'halic', 'surlar'];
   let labEls = [];
   function buildLabels() { const host = $('lab'); LABELS.sort((a, b) => b.pri - a.pri); for (const l of LABELS) { const d = document.createElement('div'); d.className = 'lb p' + l.pri; d.textContent = l.name; host.appendChild(d); labEls.push({ l, d, v: new T.Vector3(l.x, l.y, l.z), w: 0 }); } }
@@ -757,58 +830,86 @@ function start() {
   let si = 0; function next() { if (si < steps.length) { say(steps[si][0] + '…'); setTimeout(() => { steps[si][1](); si++; next(); }, 30); } else { resize(); setView('panorama', true); ready = true; $('load').classList.add('done'); setTimeout(() => $('load').hidden = true, 900); const st = $('stats'), nf = n => n.toLocaleString('tr-TR'); st.innerHTML = `<dt>Ev</dt><dd>${nf(info.houses)}</dd><dt>Mahalle camii</dt><dd>${nf(info.lm.nm)}</dd><dt>Ağaç</dt><dd>${nf(info.trees)}</dd><dt>Alan</dt><dd>13,4 × 9,6 km</dd>`; window.__ready = true; window.__info = info; window.__dbg = { view, setView, cam, scene, renderer, go: k => { timeTo = prep(TIMES[k]); timeNow = timeTo; timeK = 1; applyTime(timeTo); } }; } }
   requestAnimationFrame(tick); next();
 }
-/* fotoğraf noktaları ve hikaye paneli */
+/* fotoğraf ve video noktaları, hikaye paneli */
 function initPhotos(app) {
   const $ = id => document.getElementById(id), P = window.PHOTOS, COL = window.COLLECTIONS, host = $('pins'), panel = $('photo');
   const src = (f, w) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=' + w;
-  const page = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
+  const page = p => p.v === 'yt' ? 'https://www.youtube.com/watch?v=' + p.yt : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.f.replace(/ /g, '_'));
+  const thumb = p => p.v === 'yt' ? 'https://i.ytimg.com/vi/' + p.yt + '/mqdefault.jpg' : src(p.f, 120);
+  const embed = p => p.v === 'yt' ? 'https://www.youtube-nocookie.com/embed/' + p.yt + '?rel=0&modestbranding=1&playsinline=1' : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.f.replace(/ /g, '_')) + '?embedplayer=yes';
   const active = new Set(Object.keys(COL)); let cur = -1;
   const pins = P.map((p, i) => {
-    const [x, z] = ll(p.lat, p.lon), air = p.c === 'zep', y = Math.max(hAt(x, z), 0) + (air ? 420 : 70);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'pin' + (air ? ' air' : ''); b.style.setProperty('--c', COL[p.c].col);
-    b.setAttribute('aria-label', p.t + ', ' + p.y); b.title = p.t + ' · ' + p.y;
-    const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = src(p.f, 120); im.onerror = () => { im.remove(); b.classList.add('noimg'); };
-    b.appendChild(im); b.onclick = e => { e.stopPropagation(); open(i, true); }; host.appendChild(b);
-    return { p, b, v: new T.Vector3(x, y, z), x, z };
+    const [x, z] = ll(p.lat, p.lon), air = p.c === 'zep', vid = !!p.v, y = Math.max(hAt(x, z), 0) + (air ? 420 : vid ? 95 : 70);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pin' + (air ? ' air' : '') + (vid ? ' vid' : ''); b.style.setProperty('--c', COL[p.c].col);
+    b.setAttribute('aria-label', (vid ? 'Video: ' : '') + p.t + ', ' + p.y); b.title = (vid ? '▶ ' : '') + p.t + ' · ' + p.y;
+    const im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = thumb(p); im.onerror = () => { im.remove(); b.classList.add('noimg'); };
+    b.appendChild(im);
+    const cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.hidden = true; b.appendChild(cnt);
+    b.onclick = e => { e.stopPropagation(); if (e.target === cnt) { app.flyTo(x, z, Math.max(app.dist() * .4, 300)); return; } open(i, true); }; host.appendChild(b);
+    return { p, b, cnt, v: new T.Vector3(x, y, z), x, z, n: 0 };
   });
   // koleksiyon süzgeci
-  const fb = $('filters');
-  const mk = (k, label, col) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = k; b.setAttribute('aria-pressed', 'true'); b.innerHTML = (col ? '<i style="background:' + col + '"></i>' : '') + label; fb.appendChild(b); return b; };
-  const all = mk('*', 'Tümü · ' + P.length);
-  for (const k in COL) mk(k, COL[k].n + ' · ' + P.filter(p => p.c === k).length, COL[k].col);
+  const fb = $('filters'), keysAll = Object.keys(COL);
+  const mk = (k, label, col, isVid) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (isVid ? ' vchip' : ''); b.dataset.k = k; b.setAttribute('aria-pressed', 'true'); b.innerHTML = (isVid ? '<i class="tri"></i>' : col ? '<i style="background:' + col + '"></i>' : '') + label; fb.appendChild(b); return b; };
+  const nPh = P.filter(p => !p.v).length, nV = P.length - nPh;
+  mk('*', 'Tümü · ' + nPh + ' fotoğraf, ' + nV + ' video');
+  for (const k of keysAll.filter(k => COL[k].video)) mk(k, COL[k].n + ' · ' + P.filter(p => p.c === k).length, COL[k].col, true);
+  for (const k of keysAll.filter(k => !COL[k].video)) mk(k, COL[k].n + ' · ' + P.filter(p => p.c === k).length, COL[k].col);
   fb.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
-    if (k === '*') { const on = active.size < Object.keys(COL).length; active.clear(); if (on) Object.keys(COL).forEach(c => active.add(c)); }
-    else if (active.size === Object.keys(COL).length) { active.clear(); active.add(k); }
-    else { active.has(k) ? active.delete(k) : active.add(k); }
-    fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === '*' ? active.size === Object.keys(COL).length : active.has(x.dataset.k))); });
+    if (k === '*') { const on = active.size < keysAll.length; active.clear(); if (on) keysAll.forEach(c => active.add(c)); }
+    else if (active.size === keysAll.length) { active.clear(); active.add(k); }
+    else { active.has(k) ? active.delete(k) : active.add(k); if (!active.size) keysAll.forEach(c => active.add(c)); }
+    fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.k === '*' ? active.size === keysAll.length : active.has(x.dataset.k))); });
   const order = () => P.map((p, i) => i).filter(i => active.has(P[i].c));
+  function stopVideo() { const v = $('ph-vid'); v.innerHTML = ''; v.hidden = true; }
   function open(i, fly) {
-    cur = i; const p = P[i], c = COL[p.c];
-    $('ph-col').textContent = c.n; $('ph-col').style.setProperty('--c', c.col); $('ph-title').textContent = p.t; $('ph-meta').textContent = p.y + ' · ' + p.a;
+    cur = i; const p = P[i], c = COL[p.c], vid = !!p.v;
+    $('ph-col').textContent = vid ? (p.v === 'yt' ? 'Video · YouTube' : 'Video · Wikimedia Commons') : c.n; $('ph-col').style.setProperty('--c', vid ? 'var(--paper)' : c.col);
+    $('ph-title').textContent = p.t; $('ph-meta').textContent = p.y + ' · ' + p.a + (p.dur ? ' · ' + p.dur : '');
     $('ph-story').textContent = p.s; $('ph-approx').hidden = !p.approx; $('ph-lic').textContent = p.lic;
-    const a = $('ph-link'); a.href = page(p.f); $('ph-imglink').href = page(p.f);
-    const im = $('ph-img'); im.classList.remove('err'); $('ph-fig').classList.add('loading'); im.alt = p.t + ' (' + p.y + ')';
-    im.onload = () => $('ph-fig').classList.remove('loading'); im.onerror = () => { $('ph-fig').classList.remove('loading'); im.classList.add('err'); };
-    im.src = src(p.f, innerWidth < 700 ? 960 : 1280);
+    const a = $('ph-link'); a.href = page(p); a.textContent = p.v === 'yt' ? 'YouTube\'da aç' : 'Wikimedia Commons\'ta aç';
+    stopVideo();
+    if (vid) {
+      $('ph-fig').hidden = true; const v = $('ph-vid'); v.hidden = false;
+      const f = document.createElement('iframe'); f.src = embed(p); f.title = p.t; f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      v.appendChild(f);
+    } else {
+      $('ph-fig').hidden = false; $('ph-imglink').href = page(p);
+      const im = $('ph-img'); im.classList.remove('err'); $('ph-fig').classList.add('loading'); im.alt = p.t + ' (' + p.y + ')';
+      im.onload = () => $('ph-fig').classList.remove('loading'); im.onerror = () => { $('ph-fig').classList.remove('loading'); im.classList.add('err'); };
+      im.src = src(p.f, innerWidth < 700 ? 960 : 1280);
+    }
     panel.hidden = false; document.body.classList.add('has-photo'); panel.scrollTop = 0;
     pins.forEach((q, k) => q.b.classList.toggle('sel', k === i));
     if (fly) app.flyTo(pins[i].x, pins[i].z, p.c === 'zep' ? 5200 : 1150);
     try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
   }
-  function close() { panel.hidden = true; cur = -1; document.body.classList.remove('has-photo'); pins.forEach(q => q.b.classList.remove('sel')); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function close() { stopVideo(); panel.hidden = true; cur = -1; document.body.classList.remove('has-photo'); pins.forEach(q => q.b.classList.remove('sel')); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   function step(d) { const o = order(); if (!o.length) return; let k = o.indexOf(cur); k = k < 0 ? 0 : (k + d + o.length) % o.length; open(o[k], true); }
   $('ph-close').onclick = close; $('ph-prev').onclick = () => step(-1); $('ph-next').onclick = () => step(1); $('ph-fly').onclick = () => { if (cur >= 0) app.flyTo(pins[cur].x, pins[cur].z, P[cur].c === 'zep' ? 5200 : 700); };
   addEventListener('keydown', e => { if (panel.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && document.activeElement !== app.cvs) step(1); if (e.key === 'ArrowLeft' && document.activeElement !== app.cvs) step(-1); });
-  const pv = new T.Vector3();
+  const pv = new T.Vector3(), vis = [];
   function update() {
-    const W = app.cvs.clientWidth, H = app.cvs.clientHeight, cam = app.cam;
+    const W = app.cvs.clientWidth, H = app.cvs.clientHeight, cam = app.cam; vis.length = 0;
     for (const q of pins) {
       let show = active.has(q.p.c);
       if (show) { pv.copy(q.v).project(cam); show = pv.z < 1 && pv.z > -1 && Math.abs(pv.x) < 1.08 && Math.abs(pv.y) < 1.12; }
       if (!show) { if (q.on !== false) { q.b.style.display = 'none'; q.on = false; } continue; }
-      const d = cam.position.distanceTo(q.v), s = clamp(1900 / d, .62, 1.2), sx = (pv.x * .5 + .5) * W, sy = (-pv.y * .5 + .5) * H;
+      q.d = cam.position.distanceTo(q.v); q.s = clamp(1900 / q.d, .62, 1.2); q.sx = (pv.x * .5 + .5) * W; q.sy = (-pv.y * .5 + .5) * H; q.n = 0; q.lead = null; vis.push(q);
+    }
+    // ekranda üst üste binenleri topla: yakındaki (ya da seçili) nokta öne çıkar, ötekiler sayıya dönüşür
+    vis.sort((a, b) => (b.b.classList.contains('sel') - a.b.classList.contains('sel')) || a.d - b.d);
+    const leads = [];
+    for (const q of vis) {
+      const r = 30 * q.s; let L = null;
+      for (const l of leads) { const dx = l.sx - q.sx, dy = l.sy - q.sy; if (dx * dx + dy * dy < r * r) { L = l; break; } }
+      if (L && !q.b.classList.contains('sel')) { L.n++; q.lead = L; } else leads.push(q);
+    }
+    for (const q of vis) {
+      if (q.lead) { if (q.on !== false) { q.b.style.display = 'none'; q.on = false; } continue; }
       if (q.on !== true) { q.b.style.display = ''; q.on = true; }
-      q.b.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) translate(-50%,-100%) scale(${s.toFixed(3)})`; q.b.style.zIndex = String(100000 - Math.round(d / 4));
+      q.b.style.transform = `translate(${q.sx.toFixed(1)}px,${q.sy.toFixed(1)}px) translate(-50%,-100%) scale(${q.s.toFixed(3)})`; q.b.style.zIndex = String(100000 - Math.round(q.d / 4));
+      if (q.n) { q.cnt.hidden = false; if (q.cnt.textContent !== '+' + q.n) { q.cnt.textContent = '+' + q.n; q.cnt.title = q.n + ' kayıt daha; yaklaşmak için tıklayın'; } } else if (!q.cnt.hidden) q.cnt.hidden = true;
     }
   }
   const h0 = location.hash.replace('#', ''), i0 = P.findIndex(p => p.id === h0); if (i0 >= 0) setTimeout(() => open(i0, true), 900);

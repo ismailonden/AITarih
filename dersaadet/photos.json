@@ -1,10 +1,9 @@
 [
  {
   "id": "dersaadet-z1",
+  "type": "photo",
   "title": "Zeplinden Tarihi Yarımada",
   "description": "Wikimedia Commons kaydına göre 19 Mart 1918'de bir Alman zeplininden çekildi; fotoğrafçı Teğmen Gütermann, kaynak Alman Federal Arşivi. Sur içinin tamamı, Haliç ve Boğaz girişine demirlemiş gemiler tek karede görülüyor. Birinci Dünya Savaşı'nın son yılında İstanbul'un havadan alınmış en erken geniş görüntülerinden biri. Nokta, çekim yerini değil karenin ortasını gösterir.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20Istanbul%2019%20March%201918.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Istanbul_19_March_1918.jpg",
   "lat": 41.0105,
   "lng": 28.952,
   "location": "İstanbul, Türkiye",
@@ -16,14 +15,15 @@
   "tags": [
    "Zeplinden, 1918",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Istanbul_19_March_1918.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20Istanbul%2019%20March%201918.jpg?width=1280"
  },
  {
   "id": "dersaadet-z2",
+  "type": "photo",
   "title": "Zeplinden Sarayburnu, Galata ve Boğaz",
   "description": "Aynı uçuştan ikinci kare: önde Tarihi Yarımada'nın ucu, karşıda Galata ve Pera, arada Haliç ağzı. Boğaz girişinde sıra sıra demirli savaş ve nakliye gemileri seçiliyor. Commons kaydı çekimi 19 Mart 1918 olarak, bir Alman zeplininden yapılmış olarak verir.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20Istanbul%20on%2019%20March%201918.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Istanbul_on_19_March_1918.jpg",
   "lat": 41.0185,
   "lng": 28.98,
   "location": "İstanbul, Türkiye",
@@ -35,14 +35,15 @@
   "tags": [
    "Zeplinden, 1918",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Istanbul_on_19_March_1918.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20Istanbul%20on%2019%20March%201918.jpg?width=1280"
  },
  {
   "id": "dersaadet-z3",
+  "type": "photo",
   "title": "Zeplinden Marmara kıyısı",
   "description": "Serinin üçüncü karesi, altında Almanca başlıkla kartpostal gibi basılmış. Marmara tarafından bakışta surların çevrelediği yarımada ve ardında Haliç görülüyor. Kıyı boyunca bugünkü sahil yolu ve dolgu alanları henüz yok.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20photo%20of%20Istanbul%20on%2019%20March%201918.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Istanbul_on_19_March_1918.jpg",
   "lat": 41.004,
   "lng": 28.964,
   "location": "İstanbul, Türkiye",
@@ -54,14 +55,15 @@
   "tags": [
    "Zeplinden, 1918",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Istanbul_on_19_March_1918.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20photo%20of%20Istanbul%20on%2019%20March%201918.jpg?width=1280"
  },
  {
   "id": "dersaadet-af0",
+  "type": "photo",
   "title": "Silah müzesinde Ayasofya'nın çanı",
   "description": "II. Abdülhamid'in hazırlattığı albümlerden bir sayfa; Osmanlıca ve Fransızca altyazısıyla. Çan, o yıllarda silah deposu ve askeri müze olarak kullanılan Aya İrini'de sergileniyordu. Padişah bu albümlerin bir takımını 1893'te ABD Kongre Kütüphanesi'ne, bir takımını ertesi yıl British Museum'a hediye etti.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Sophia%20Bell.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Bell.jpg",
   "lat": 41.0101,
   "lng": 28.9806,
   "location": "İstanbul, Türkiye",
@@ -73,14 +75,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Bell.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Sophia%20Bell.jpg?width=1280"
  },
  {
   "id": "dersaadet-af3",
+  "type": "photo",
   "title": "Boğaz'dan Beylerbeyi Camii",
   "description": "Abdülhamid albümlerinden. Kıyıya bitişik cami 1778'de I. Abdülhamid tarafından yaptırıldı; fotoğraf denizden, kayıktan çekilmiş. Albümler imparatorluğu modern okulları, kışlaları, fabrikaları ve anıtlarıyla dünyaya tanıtmak için hazırlanmıştı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi%20Camii.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beylerbeyi_Camii.jpg",
   "lat": 41.0446,
   "lng": 29.0446,
   "location": "İstanbul, Türkiye",
@@ -92,14 +95,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beylerbeyi_Camii.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beylerbeyi%20Camii.jpg?width=1280"
  },
  {
   "id": "dersaadet-x1",
+  "type": "photo",
   "title": "Denizden İstanbul surları",
   "description": "Kongre Kütüphanesi'ndeki Abdülhamid II Koleksiyonu'ndan; başlık albümdeki altyazıdan çevrilmiş. Deniz surları o dönemde doğrudan suya iniyordu, önlerinde dolgu yoktu. Karenin hangi kapı önünde çekildiği kayıtta belirtilmediği için nokta Marmara surları üzerinde yaklaşık bir yere kondu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Istanbul%20walls%20from%20the%20sea%20LCCN2003663276.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Istanbul_walls_from_the_sea_LCCN2003663276.tif",
   "lat": 41.0028,
   "lng": 28.97,
   "location": "İstanbul, Türkiye",
@@ -111,14 +115,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Istanbul_walls_from_the_sea_LCCN2003663276.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/View%20of%20Istanbul%20walls%20from%20the%20sea%20LCCN2003663276.tif?width=1280"
  },
  {
   "id": "dersaadet-af19",
+  "type": "photo",
   "title": "Zırhlı fırkateyn demirde",
   "description": "Abdülhamid albümlerinden bir donanma karesi. Kongre Kütüphanesi kaydı gemiyi Asar-ı Şevket olarak adlandırır; Commons açıklaması ise Asar-ı Tevfik olabileceğini not eder. Abdülhamid döneminde zırhlı filo yıllarca Haliç'te bağlı kaldı; nokta bu yüzden Tersane önüne temsili olarak kondu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Imperial%20Ironclad%20Frigate%20Asar-i%20%C5%9Eevket.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Imperial_Ironclad_Frigate_Asar-i_%C5%9Eevket.tif",
   "lat": 41.0283,
   "lng": 28.9628,
   "location": "İstanbul, Türkiye",
@@ -130,14 +135,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Imperial_Ironclad_Frigate_Asar-i_%C5%9Eevket.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20Imperial%20Ironclad%20Frigate%20Asar-i%20%C5%9Eevket.tif?width=1280"
  },
  {
   "id": "dersaadet-af10",
+  "type": "photo",
   "title": "Dolmabahçe Camii önünde arabalar",
   "description": "SALT Araştırma arşivinden. Bezmialem Valide Sultan Camii'nin (1855) önündeki meydan atlı arabalar ve yayalarla dolu. Abdullah Biraderler, yani Viçen, Hovsep ve Kevork Abdullahyan, 1863'ten itibaren saray fotoğrafçısı unvanını taşıdı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dolmabah%C3%A7e%20Mosque%2C%20%C4%B0stanbul%20(12966887134).jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dolmabah%C3%A7e_Mosque%2C_%C4%B0stanbul_(12966887134).jpg",
   "lat": 41.0366,
   "lng": 28.9955,
   "location": "İstanbul, Türkiye",
@@ -149,14 +155,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dolmabah%C3%A7e_Mosque%2C_%C4%B0stanbul_(12966887134).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dolmabah%C3%A7e%20Mosque%2C%20%C4%B0stanbul%20(12966887134).jpg?width=1280"
  },
  {
   "id": "dersaadet-af16",
+  "type": "photo",
   "title": "At Meydanı'ndan Sultanahmet Camii",
   "description": "Kongre Kütüphanesi'nde yalnızca \"İstanbul'da cami\" başlığıyla kayıtlı albümin baskı; Commons'ta Abdullah Biraderler kategorisinde yer alır. Altı minaresiyle Sultanahmet Camii, avlu duvarı ve önündeki boş meydan görülüyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20in%20Istanbul%20LCCN92513533.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_in_Istanbul_LCCN92513533.jpg",
   "lat": 41.0054,
   "lng": 28.9767,
   "location": "İstanbul, Türkiye",
@@ -168,14 +175,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_in_Istanbul_LCCN92513533.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20in%20Istanbul%20LCCN92513533.jpg?width=1280"
  },
  {
   "id": "dersaadet-af23",
+  "type": "photo",
   "title": "Pera Palas'ın salonu",
   "description": "Avizeli, ağır perdeli yemek salonu. Pera Palas 1890'ların ortasında, Orient Express yolcularını ağırlamak üzere Tepebaşı'nda açıldı; şehrin ilk elektrikli asansörlerinden biri de buradaydı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pera%20Palas%20Oteli%E2%80%99nden%20i%C3%A7%20g%C3%B6r%C3%BCn%C3%BCm.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pera_Palas_Oteli%E2%80%99nden_i%C3%A7_g%C3%B6r%C3%BCn%C3%BCm.jpg",
   "lat": 41.0312,
   "lng": 28.9752,
   "location": "İstanbul, Türkiye",
@@ -187,14 +195,15 @@
   "tags": [
    "Abdülhamid albümleri ve Abdullah Biraderler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pera_Palas_Oteli%E2%80%99nden_i%C3%A7_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pera%20Palas%20Oteli%E2%80%99nden%20i%C3%A7%20g%C3%B6r%C3%BCn%C3%BCm.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc78",
+  "type": "photo",
   "title": "Seraskerlik kapısı ve Beyazıt Kulesi",
   "description": "Bugün İstanbul Üniversitesi'nin ana kapısı olan Seraskerlik (Harbiye Nezareti) kapısı. Sağda 1828'de yapılan Beyazıt Yangın Kulesi yükseliyor. Meydan toprak ve neredeyse boş; bugünkü Beyazıt Meydanı'nın düzenlemesi henüz yok.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Seraskierat%20(i.e.%2C%20Seraskerat)%20(War%20Ministry)%2C%20Constantinople%2C%20Turkey)%20LOC%204210448411.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Seraskierat_(i.e.%2C_Seraskerat)_(War_Ministry)%2C_Constantinople%2C_Turkey)_LOC_4210448411.jpg",
   "lat": 41.0109,
   "lng": 28.9637,
   "location": "İstanbul, Türkiye",
@@ -206,14 +215,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Seraskierat_(i.e.%2C_Seraskerat)_(War_Ministry)%2C_Constantinople%2C_Turkey)_LOC_4210448411.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Seraskierat%20(i.e.%2C%20Seraskerat)%20(War%20Ministry)%2C%20Constantinople%2C%20Turkey)%20LOC%204210448411.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc58",
+  "type": "photo",
   "title": "Seraskerlik yakınında sokak berberleri",
   "description": "Beyazıt'ta ağaç altında çalışan seyyar berberler. Photochrom, siyah beyaz negatiften taş baskıyla renkli resim üreten bir İsviçre tekniğiydi; renkler fotoğrafçının notlarına göre sonradan eklenirdi. Bu yüzden renkler gerçeğe yakın ama birebir değildir.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Barbers%20near%20Seraskierrat%20(i.e.%2C%20Seraskerat)%20Constantinople%2C%20Turkey-LCCN2001699447.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbers_near_Seraskierrat_(i.e.%2C_Seraskerat)_Constantinople%2C_Turkey-LCCN2001699447.jpg",
   "lat": 41.0104,
   "lng": 28.9648,
   "location": "İstanbul, Türkiye",
@@ -225,14 +235,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbers_near_Seraskierrat_(i.e.%2C_Seraskerat)_Constantinople%2C_Turkey-LCCN2001699447.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Barbers%20near%20Seraskierrat%20(i.e.%2C%20Seraskerat)%20Constantinople%2C%20Turkey-LCCN2001699447.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc67",
+  "type": "photo",
   "title": "Beyazıt Camii avlusu",
   "description": "1506'da tamamlanan Beyazıt Camii'nin revaklı avlusu ve şadırvanı. Avlu, güvercinleri ve çevresindeki sahaflarıyla ünlüydü.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Sultan%20Bajazid's%20(i.e.%2C%20Beyazit's)%20mosque%2C%20Constantinople%2C%20Turkey)%20LOC%204210447939.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Sultan_Bajazid's_(i.e.%2C_Beyazit's)_mosque%2C_Constantinople%2C_Turkey)_LOC_4210447939.jpg",
   "lat": 41.0103,
   "lng": 28.9653,
   "location": "İstanbul, Türkiye",
@@ -244,14 +255,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Sultan_Bajazid's_(i.e.%2C_Beyazit's)_mosque%2C_Constantinople%2C_Turkey)_LOC_4210447939.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Sultan%20Bajazid's%20(i.e.%2C%20Beyazit's)%20mosque%2C%20Constantinople%2C%20Turkey)%20LOC%204210447939.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc3",
+  "type": "photo",
   "title": "Süleymaniye Camii",
   "description": "Mimar Sinan'ın 1557'de tamamladığı cami, yan cepheden. Önde dış avlunun ağaçları görülüyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%BCleymaniye%20Mosque%2C%20Istanbul.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque%2C_Istanbul.jpg",
   "lat": 41.0162,
   "lng": 28.9638,
   "location": "İstanbul, Türkiye",
@@ -263,14 +275,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque%2C_Istanbul.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%BCleymaniye%20Mosque%2C%20Istanbul.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc1",
+  "type": "photo",
   "title": "Yeni Cami ve Eminönü iskelesi",
   "description": "Kıyıya yanaşmış kayıklar, tezgahlar ve arkada 1665'te tamamlanan Yeni Cami. O yıllarda cami ile deniz arasında bugünkü meydan yoktu; kıyı dükkanlar ve iskelelerle doluydu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeni%20Cami%20mosque%20and%20Emin%C3%B6n%C3%BC%20bazaar.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yeni_Cami_mosque_and_Emin%C3%B6n%C3%BC_bazaar.jpg",
   "lat": 41.0172,
   "lng": 28.9722,
   "location": "İstanbul, Türkiye",
@@ -282,14 +295,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yeni_Cami_mosque_and_Emin%C3%B6n%C3%BC_bazaar.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeni%20Cami%20mosque%20and%20Emin%C3%B6n%C3%BC%20bazaar.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc6",
+  "type": "photo",
   "title": "Galata Köprüsü'nden Eminönü'ne",
   "description": "1875'te hizmete giren ahşap döşemeli, dubalı köprü. Geçiş paralıydı; köprünün iki ucunda beyaz önlüklü tahsildarlar müruriye toplardı. Bu köprü 1912'de yerini yenisine bıraktı ve Unkapanı'na çekildi.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Galata%20Bridge%20tif.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galata_Bridge_tif.jpg",
   "lat": 41.02,
   "lng": 28.9731,
   "location": "İstanbul, Türkiye",
@@ -301,14 +315,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galata_Bridge_tif.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Galata%20Bridge%20tif.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc71",
+  "type": "photo",
   "title": "Karaköy ve Pera",
   "description": "Köprünün Karaköy ucundaki kalabalık: atlı tramvaylar, arabalar, tenteli dükkanlar. Arkada Galata Kulesi, külahsız ve iki katlı üst yapısıyla yamacın tepesinde.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Kara-Keui%20(Galata)%20and%20view%20of%20Pera%2C%20Constantinople%2C%20Turkey)%20LOC%204211222402.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Kara-Keui_(Galata)_and_view_of_Pera%2C_Constantinople%2C_Turkey)_LOC_4211222402.jpg",
   "lat": 41.0218,
   "lng": 28.9742,
   "location": "İstanbul, Türkiye",
@@ -320,14 +335,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Kara-Keui_(Galata)_and_view_of_Pera%2C_Constantinople%2C_Turkey)_LOC_4211222402.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Kara-Keui%20(Galata)%20and%20view%20of%20Pera%2C%20Constantinople%2C%20Turkey)%20LOC%204211222402.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc84",
+  "type": "photo",
   "title": "Tophane Meydanı ve Nusretiye Camii",
   "description": "II. Mahmud'un 1826'da yaptırdığı Nusretiye Camii, ince ve yüksek minareleriyle. Solda kagir resmi yapılar, meydanda arabalar var.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Place%20de%20Tophane%2C%20Constantinople%20LOC%204210465269.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_de_Tophane%2C_Constantinople_LOC_4210465269.jpg",
   "lat": 41.0271,
   "lng": 28.9826,
   "location": "İstanbul, Türkiye",
@@ -339,14 +355,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_de_Tophane%2C_Constantinople_LOC_4210465269.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Place%20de%20Tophane%2C%20Constantinople%20LOC%204210465269.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc76",
+  "type": "photo",
   "title": "Alman Çeşmesi",
   "description": "Alman İmparatoru II. Wilhelm'in 1898 İstanbul ziyaretinin anısına yapılan çeşme. Parçaları Almanya'da hazırlanıp At Meydanı'nda birleştirildi ve 1901'de açıldı; bu baskı çeşmenin ilk yıllarından.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Alman%20(German)%20Fountain%2CConstantinople%2C%20Turkey)%20LOC%204210465575.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Alman_(German)_Fountain%2CConstantinople%2C_Turkey)_LOC_4210465575.jpg",
   "lat": 41.0071,
   "lng": 28.9767,
   "location": "İstanbul, Türkiye",
@@ -358,14 +375,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Alman_(German)_Fountain%2CConstantinople%2C_Turkey)_LOC_4210465575.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(Alman%20(German)%20Fountain%2CConstantinople%2C%20Turkey)%20LOC%204210465575.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc88",
+  "type": "photo",
   "title": "Ayasofya ve III. Ahmed Çeşmesi",
   "description": "Ayasofya o yıllarda camiydi ve dış duvarları sarı ve kırmızı şeritli sıvayla kaplıydı. Önde, Bab-ı Hümayun'un karşısındaki III. Ahmed Çeşmesi (1728) geniş saçağıyla duruyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20of%20St.%20Sophia%20and%20Ahmed%20III%20fountain%2C%20Constantinople%2C%20Turkey%20LCCN2003653119.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_St._Sophia_and_Ahmed_III_fountain%2C_Constantinople%2C_Turkey_LCCN2003653119.tif",
   "lat": 41.0085,
   "lng": 28.9803,
   "location": "İstanbul, Türkiye",
@@ -377,14 +395,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_St._Sophia_and_Ahmed_III_fountain%2C_Constantinople%2C_Turkey_LCCN2003653119.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20of%20St.%20Sophia%20and%20Ahmed%20III%20fountain%2C%20Constantinople%2C%20Turkey%20LCCN2003653119.tif?width=1280"
  },
  {
   "id": "dersaadet-pc44",
+  "type": "photo",
   "title": "Çemberlitaş",
   "description": "İmparator Konstantin'in 330'da şehrin kuruluşu için diktirdiği sütun. Yangınlarda karardığı için Batılı gezginler ona \"yanık sütun\" derdi; gövdesini saran demir çemberler adını verdi.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20burnt%20column%2C%20Constantinople%2C%20Turkey-LCCN2001699432.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_burnt_column%2C_Constantinople%2C_Turkey-LCCN2001699432.jpg",
   "lat": 41.0086,
   "lng": 28.9713,
   "location": "İstanbul, Türkiye",
@@ -396,14 +415,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_burnt_column%2C_Constantinople%2C_Turkey-LCCN2001699432.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/The%20burnt%20column%2C%20Constantinople%2C%20Turkey-LCCN2001699432.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc50",
+  "type": "photo",
   "title": "Aksaray Valide Camii",
   "description": "Sultan Abdülaziz'in annesi Pertevniyal Valide Sultan'ın 1871'de yaptırdığı cami. Fotoğraf çekildiğinde henüz yirmi yıllıktı; önündeki cadde bugünkü Aksaray kavşağının yerinde.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pertevniyal%20Valide%20Sultan%20Camii%2C%20Aksaray%2C%20Constantinople%2C%20Turkey-LCCN2001699439.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pertevniyal_Valide_Sultan_Camii%2C_Aksaray%2C_Constantinople%2C_Turkey-LCCN2001699439.jpg",
   "lat": 41.01,
   "lng": 28.9529,
   "location": "İstanbul, Türkiye",
@@ -415,14 +435,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pertevniyal_Valide_Sultan_Camii%2C_Aksaray%2C_Constantinople%2C_Turkey-LCCN2001699439.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pertevniyal%20Valide%20Sultan%20Camii%2C%20Aksaray%2C%20Constantinople%2C%20Turkey-LCCN2001699439.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc51",
+  "type": "photo",
   "title": "Topkapı, kara surlarında kapı",
   "description": "Kara surlarının Topkapı adını taşıyan kapısı (saraydan farklı). 1453 kuşatmasında büyük topların dövdüğü kesim buradaydı. Kapının önünde birkaç kişi görülüyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Top%20Capou%2C%20(i.e.%2C%20Top%20Kap%C4%B1)%20Constantinople%2C%20Turkey-LCCN2001699440.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Top_Capou%2C_(i.e.%2C_Top_Kap%C4%B1)_Constantinople%2C_Turkey-LCCN2001699440.jpg",
   "lat": 41.0191,
   "lng": 28.9243,
   "location": "İstanbul, Türkiye",
@@ -434,14 +455,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Top_Capou%2C_(i.e.%2C_Top_Kap%C4%B1)_Constantinople%2C_Turkey-LCCN2001699440.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Top%20Capou%2C%20(i.e.%2C%20Top%20Kap%C4%B1)%20Constantinople%2C%20Turkey-LCCN2001699440.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc65",
+  "type": "photo",
   "title": "Yedikule yakınında kara surları",
   "description": "Başlıktaki \"Irdikale\" Yedikule'nin bozuk yazımı. Surların dışında hendek boyunca uzanan toprak yol ve bostanlar görülüyor; bu bostanlar yüzyıllarca şehrin sebzesini yetiştirdi.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Byzantine%20wall%20near%20Irdikale%2C%20Constantinople%2C%20Turkey%20LOC%204210447327.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Byzantine_wall_near_Irdikale%2C_Constantinople%2C_Turkey_LOC_4210447327.jpg",
   "lat": 40.9968,
   "lng": 28.9222,
   "location": "İstanbul, Türkiye",
@@ -453,14 +475,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Byzantine_wall_near_Irdikale%2C_Constantinople%2C_Turkey_LOC_4210447327.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Byzantine%20wall%20near%20Irdikale%2C%20Constantinople%2C%20Turkey%20LOC%204210447327.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc70",
+  "type": "photo",
   "title": "Eyüp mezarlığından Haliç",
   "description": "Serviler arasında Osmanlı mezar taşları, aşağıda Haliç'in kıvrımı. Eyüp sırtları 19. yüzyılda gezginlerin en sevdiği manzara noktalarındandı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(A%20part%20of%20the%20Eyoub%20(i.e.%2C%20Uy%C3%BCp)%20cemetery%2C%20I%2C%20Constantinople%2C%20Turkey)%20LOC%204210449169.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(A_part_of_the_Eyoub_(i.e.%2C_Uy%C3%BCp)_cemetery%2C_I%2C_Constantinople%2C_Turkey)_LOC_4210449169.jpg",
   "lat": 41.0535,
   "lng": 28.9342,
   "location": "İstanbul, Türkiye",
@@ -472,14 +495,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:(A_part_of_the_Eyoub_(i.e.%2C_Uy%C3%BCp)_cemetery%2C_I%2C_Constantinople%2C_Turkey)_LOC_4210449169.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/(A%20part%20of%20the%20Eyoub%20(i.e.%2C%20Uy%C3%BCp)%20cemetery%2C%20I%2C%20Constantinople%2C%20Turkey)%20LOC%204210449169.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc18",
+  "type": "photo",
   "title": "Günbatımında Haliç",
   "description": "Haliç'e yukarıdan, akşam ışığında bakış. Kayıtta çekim yeri yazmıyor; kıvrımın görünüşüne göre nokta Eyüp sırtlarına yaklaşık olarak kondu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople%20and%20the%20Golden%20Horn%2C%20Turkey%2C%201890s.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople_and_the_Golden_Horn%2C_Turkey%2C_1890s.jpg",
   "lat": 41.0507,
   "lng": 28.9356,
   "location": "İstanbul, Türkiye",
@@ -491,14 +515,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople_and_the_Golden_Horn%2C_Turkey%2C_1890s.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople%20and%20the%20Golden%20Horn%2C%20Turkey%2C%201890s.jpg?width=1280"
  },
  {
   "id": "dersaadet-pc83",
+  "type": "photo",
   "title": "Üsküdar'da servili mezarlık yolu",
   "description": "Karacaahmet Mezarlığı'na giden yol, iki yanında yaşlı serviler. Üsküdar'ın arkasını kaplayan bu servi ormanı, dönemin haritalarında ve gezi kitaplarında şehrin en büyük mezarlığı olarak geçer.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cypresses%20and%20road%20leading%20to%20the%20cemetery%2C%20Scutari%2C%20Constantinople%2C%20Turkey%20LOC%204211222282.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cypresses_and_road_leading_to_the_cemetery%2C_Scutari%2C_Constantinople%2C_Turkey_LOC_4211222282.jpg",
   "lat": 41.0125,
   "lng": 29.0215,
   "location": "İstanbul, Türkiye",
@@ -510,14 +535,15 @@
   "tags": [
    "Photochrom, 1890'lar",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cypresses_and_road_leading_to_the_cemetery%2C_Scutari%2C_Constantinople%2C_Turkey_LOC_4211222282.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cypresses%20and%20road%20leading%20to%20the%20cemetery%2C%20Scutari%2C%20Constantinople%2C%20Turkey%20LOC%204211222282.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj11",
+  "type": "photo",
   "title": "Galata Kulesi, külahsız",
   "description": "Kule, 1875 fırtınasında külahını yitirdikten sonraki haliyle: tepede iki katlı, pencereli bir üst yapı ve bayrak direği var. Bu görünüm 1960'lardaki restorasyona kadar sürdü. Baskı, İsveçli von Hallwyl ailesinin 1901 Türkiye seyahatinden getirdiği albümden.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103187.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103187.tif",
   "lat": 41.0256,
   "lng": 28.9742,
   "location": "İstanbul, Türkiye",
@@ -529,14 +555,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103187.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103187.tif?width=1280"
  },
  {
   "id": "dersaadet-sj52",
+  "type": "photo",
   "title": "Galata Kulesi'nden panorama",
   "description": "Kulenin tepesinden çekilip yan yana eklenen karelerle yapılmış çok geniş panorama: Haliç, Tarihi Yarımada, Boğaz ağzı ve Üsküdar tek şeritte. Pascal Sébah stüdyosunu 1857'de Pera'da açtı; oğlu Jean, 1880'lerde Policarpe Joaillier ile ortak oldu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20de%20Constantinople%2C%20pris%20de%20La%20Tour%20de%20Galata%20-%20par%20Sebah%20%26%20Joaillier.%20LCCN2007660407.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_Constantinople%2C_pris_de_La_Tour_de_Galata_-_par_Sebah_%26_Joaillier._LCCN2007660407.tif",
   "lat": 41.0259,
   "lng": 28.9746,
   "location": "İstanbul, Türkiye",
@@ -548,14 +575,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_Constantinople%2C_pris_de_La_Tour_de_Galata_-_par_Sebah_%26_Joaillier._LCCN2007660407.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20de%20Constantinople%2C%20pris%20de%20La%20Tour%20de%20Galata%20-%20par%20Sebah%20%26%20Joaillier.%20LCCN2007660407.tif?width=1280"
  },
  {
   "id": "dersaadet-sj67",
+  "type": "photo",
   "title": "Yüksek Kaldırım",
   "description": "Karaköy'ü Pera'ya bağlayan basamaklı yokuş; iki yanında tabelalı dükkanlar, tepede Galata Kulesi. Tünel 1875'te açılana kadar limandan Pera'ya çıkmanın başlıca yolu buydu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Y%C3%BCksek%20Kald%C4%B1r%C4%B1m%2C%20by%20S%C3%A9bah%20%26%20Joaillier%2C%20c.%201889-1900%2C%20from%20the%20Digital%20Commonwealth%20-%20commonwealth%20f7625z57m.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Y%C3%BCksek_Kald%C4%B1r%C4%B1m%2C_by_S%C3%A9bah_%26_Joaillier%2C_c._1889-1900%2C_from_the_Digital_Commonwealth_-_commonwealth_f7625z57m.jpg",
   "lat": 41.0247,
   "lng": 28.9745,
   "location": "İstanbul, Türkiye",
@@ -567,14 +595,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Y%C3%BCksek_Kald%C4%B1r%C4%B1m%2C_by_S%C3%A9bah_%26_Joaillier%2C_c._1889-1900%2C_from_the_Digital_Commonwealth_-_commonwealth_f7625z57m.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Y%C3%BCksek%20Kald%C4%B1r%C4%B1m%2C%20by%20S%C3%A9bah%20%26%20Joaillier%2C%20c.%201889-1900%2C%20from%20the%20Digital%20Commonwealth%20-%20commonwealth%20f7625z57m.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj2",
+  "type": "photo",
   "title": "Aya İrini",
   "description": "Topkapı Sarayı'nın birinci avlusundaki Bizans kilisesi. Fetihten sonra camiye çevrilmedi; yüzyıllarca cebehane, 19. yüzyılda da silah ve antika müzesi olarak kullanıldı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Irene.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hagia_Irene.jpg",
   "lat": 41.0098,
   "lng": 28.9811,
   "location": "İstanbul, Türkiye",
@@ -586,14 +615,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hagia_Irene.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Irene.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj57",
+  "type": "photo",
   "title": "III. Ahmed Çeşmesi, 1867",
   "description": "Lale Devri'nin simgesi sayılan meydan çeşmesi (1728). Commons açıklamasına göre ortada Batılı kıyafetle duran kişi büyük olasılıkla fotoğrafçı Pascal Sébah'ın kendisi.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmed%20III%20Fountain%2C%20Pascal%20Sebah%2C%201867.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ahmed_III_Fountain%2C_Pascal_Sebah%2C_1867.jpg",
   "lat": 41.0082,
   "lng": 28.9814,
   "location": "İstanbul, Türkiye",
@@ -605,14 +635,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ahmed_III_Fountain%2C_Pascal_Sebah%2C_1867.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmed%20III%20Fountain%2C%20Pascal%20Sebah%2C%201867.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj60",
+  "type": "photo",
   "title": "Ayasofya Camii'nin içi",
   "description": "Ana mekan, cami olarak kullanıldığı dönemde: yerde halılar, askıda kandiller, duvarlarda dev hat levhaları. Uzun pozlama yüzünden içeride kimse görünmüyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A9bah%20and%20Joaillier%20-%20Interior%20of%20Ayasofya%20Mosque.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%A9bah_and_Joaillier_-_Interior_of_Ayasofya_Mosque.jpg",
   "lat": 41.0088,
   "lng": 28.9797,
   "location": "İstanbul, Türkiye",
@@ -624,14 +655,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%A9bah_and_Joaillier_-_Interior_of_Ayasofya_Mosque.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A9bah%20and%20Joaillier%20-%20Interior%20of%20Ayasofya%20Mosque.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj40",
+  "type": "photo",
   "title": "Binbirdirek Sarnıcı",
   "description": "Hermann Barth'ın 1913'te Paris'te basılan \"Constantinople\" kitabından. Adı \"binbir\" olsa da sarnıçta 224 sütun vardır. O yıllarda içi kuruydu ve iplikçiler tarafından atölye olarak kullanılıyordu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Citerne%20de%201001%20Colonnes%20-%20Barth%20Hermann%20-%201913.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citerne_de_1001_Colonnes_-_Barth_Hermann_-_1913.jpg",
   "lat": 41.0076,
   "lng": 28.9744,
   "location": "İstanbul, Türkiye",
@@ -643,14 +675,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citerne_de_1001_Colonnes_-_Barth_Hermann_-_1913.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Citerne%20de%201001%20Colonnes%20-%20Barth%20Hermann%20-%201913.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj55",
+  "type": "photo",
   "title": "Kapalıçarşı'nın içi",
   "description": "Tonozlu sokaklardan biri; esnaf dükkan önünde oturuyor. Çarşı 1894 depreminde ağır hasar gördü ve sonraki yıllarda onarıldı; bu kare o dönemin tanığı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Int%C3%A9rieur%20du%20Gran%20Bazar%2C%20by%20S%C3%A9bah%20%26%20Joaillier%2C%20c.%201889-1900%2C%20from%20the%20Digital%20Commonwealth%20-%20commonwealth%203x8195553.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_du_Gran_Bazar%2C_by_S%C3%A9bah_%26_Joaillier%2C_c._1889-1900%2C_from_the_Digital_Commonwealth_-_commonwealth_3x8195553.jpg",
   "lat": 41.0107,
   "lng": 28.968,
   "location": "İstanbul, Türkiye",
@@ -662,14 +695,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_du_Gran_Bazar%2C_by_S%C3%A9bah_%26_Joaillier%2C_c._1889-1900%2C_from_the_Digital_Commonwealth_-_commonwealth_3x8195553.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Int%C3%A9rieur%20du%20Gran%20Bazar%2C%20by%20S%C3%A9bah%20%26%20Joaillier%2C%20c.%201889-1900%2C%20from%20the%20Digital%20Commonwealth%20-%20commonwealth%203x8195553.jpg?width=1280"
  },
  {
   "id": "dersaadet-sj24",
+  "type": "photo",
   "title": "Süleymaniye, genel görünüş",
   "description": "Külliye, çevresindeki medreseler ve önündeki uzun resmi yapıyla birlikte, yüksekten. Hallwyl ailesinin 1901 seyahatinde satın aldığı, altı Fransızca yazılı baskılardan.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103196.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103196.tif",
   "lat": 41.0168,
   "lng": 28.963,
   "location": "İstanbul, Türkiye",
@@ -681,14 +715,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103196.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103196.tif?width=1280"
  },
  {
   "id": "dersaadet-sj14",
+  "type": "photo",
   "title": "Yıldız'da Cuma selamlığı",
   "description": "II. Abdülhamid'in Cuma namazı için Yıldız Hamidiye Camii'ne gelişi. Padişah saraydan pek çıkmadığı için selamlık, halkın ve yabancı konukların onu görebildiği başlıca törendi; meydanı dolduran askerler ve arabalar bunu gösteriyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103201.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103201.tif",
   "lat": 41.0494,
   "lng": 29.01,
   "location": "İstanbul, Türkiye",
@@ -700,14 +735,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103201.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103201.tif?width=1280"
  },
  {
   "id": "dersaadet-sj26",
+  "type": "photo",
   "title": "Yedikule",
   "description": "Kara surlarının güney ucundaki hisar. Bizans'ın Altın Kapı'sına Fatih döneminde eklenen kulelerle yedi kuleli bir iç kaleye dönüştü; uzun süre hazine ve zindan olarak kullanıldı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103198.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103198.tif",
   "lat": 40.9935,
   "lng": 28.9232,
   "location": "İstanbul, Türkiye",
@@ -719,14 +755,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103198.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103198.tif?width=1280"
  },
  {
   "id": "dersaadet-sj12",
+  "type": "photo",
   "title": "Mermerkule",
   "description": "Kara surlarının Marmara'ya indiği noktadaki kule; alt sıraları mermer kaplı olduğu için bu adı aldı. Fotoğrafta deniz kulenin dibine kadar geliyor. Bugün aynı yerde sahil yolu geçer.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103199.tif?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103199.tif",
   "lat": 40.9893,
   "lng": 28.9206,
   "location": "İstanbul, Türkiye",
@@ -738,14 +775,15 @@
   "tags": [
    "Sébah & Joaillier",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bild_fr%C3%A5n_familjen_von_Hallwyls_resa_genom_Mindre_Asien_och_Turkiet_27_April_-_20_Juni_1901_-_Hallwylska_museet_-_103199.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bild%20fr%C3%A5n%20familjen%20von%20Hallwyls%20resa%20genom%20Mindre%20Asien%20och%20Turkiet%2027%20April%20-%2020%20Juni%201901%20-%20Hallwylska%20museet%20-%20103199.tif?width=1280"
  },
  {
   "id": "dersaadet-jr1",
+  "type": "photo",
   "title": "Nusretiye Camii ve Tophane, 1850'ler",
   "description": "İstanbul'un en erken fotoğraflarından. İngiliz gravürcü James Robertson, Darphane-i Amire'de baş gravürcü olarak çalışırken 1850'lerde şehri fotoğraflamaya başladı. Cami o tarihte doğrudan kıyıdaydı; önünde bugünkü rıhtım ve antrepolar yoktu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/James%20Robertson%20-%20Nusretiye%20Mosque%20and%20the%20Tophane%20Square%20-%20Google%20Art%20Project.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Robertson_-_Nusretiye_Mosque_and_the_Tophane_Square_-_Google_Art_Project.jpg",
   "lat": 41.0276,
   "lng": 28.9833,
   "location": "İstanbul, Türkiye",
@@ -757,14 +795,15 @@
   "tags": [
    "James Robertson, 1850'ler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Robertson_-_Nusretiye_Mosque_and_the_Tophane_Square_-_Google_Art_Project.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/James%20Robertson%20-%20Nusretiye%20Mosque%20and%20the%20Tophane%20Square%20-%20Google%20Art%20Project.jpg?width=1280"
  },
  {
   "id": "dersaadet-jr9",
+  "type": "photo",
   "title": "Tophane Çeşmesi, 1855",
   "description": "I. Mahmud'un 1732'de yaptırdığı meydan çeşmesi, o yıllardaki geniş saçağı ve kubbeli çatısıyla. Arkada Kılıç Ali Paşa Camii'nin revakı görülüyor. Kırım Savaşı yıllarında Tophane, müttefik askerlerinin de geçtiği kalabalık bir iskeleydi.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%20Fontaine%20du%20Sultan%20Mahmut%20Tophane%201855.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson_Fontaine_du_Sultan_Mahmut_Tophane_1855.jpg",
   "lat": 41.0267,
   "lng": 28.9811,
   "location": "İstanbul, Türkiye",
@@ -776,14 +815,15 @@
   "tags": [
    "James Robertson, 1850'ler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson_Fontaine_du_Sultan_Mahmut_Tophane_1855.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%20Fontaine%20du%20Sultan%20Mahmut%20Tophane%201855.jpg?width=1280"
  },
  {
   "id": "dersaadet-jr8",
+  "type": "photo",
   "title": "At Meydanı'nda dikilitaşlar, 1853",
   "description": "Önde I. Theodosius'un 390'da diktirdiği Mısır obeliski, arkada Örme Dikilitaş. Meydan çıplak toprak; birkaç kişi ölçek versin diye taşların dibinde duruyor. Robertson'ın tuzlu kağıt baskıları Avrupa'da albüm olarak satıldı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%20Ob%C3%A9lisque%20de%20Th%C3%A9dose%20%C3%A0%20l'Hippodrome%201853.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson_Ob%C3%A9lisque_de_Th%C3%A9dose_%C3%A0_l'Hippodrome_1853.jpg",
   "lat": 41.0059,
   "lng": 28.9754,
   "location": "İstanbul, Türkiye",
@@ -795,14 +835,15 @@
   "tags": [
    "James Robertson, 1850'ler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson_Ob%C3%A9lisque_de_Th%C3%A9dose_%C3%A0_l'Hippodrome_1853.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%20Ob%C3%A9lisque%20de%20Th%C3%A9dose%20%C3%A0%20l'Hippodrome%201853.jpg?width=1280"
  },
  {
   "id": "dersaadet-jr5",
+  "type": "photo",
   "title": "Süleymaniye'nin avlu kapısı",
   "description": "Caminin iç avlusuna açılan anıtsal kapı; üç katlı, pencereli bir kule gibi yükselir ve içinde muvakkithane odaları bulunur. Robertson mimariyi bir gravürcü titizliğiyle, cepheden çekmiş.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%2C%20James%20-%20Eingang%20zur%20S%C3%BCleymaniye-Moschee%20in%20Konstantinopel%20(Zeno%20Fotografie).jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson%2C_James_-_Eingang_zur_S%C3%BCleymaniye-Moschee_in_Konstantinopel_(Zeno_Fotografie).jpg",
   "lat": 41.0157,
   "lng": 28.9642,
   "location": "İstanbul, Türkiye",
@@ -814,14 +855,15 @@
   "tags": [
    "James Robertson, 1850'ler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson%2C_James_-_Eingang_zur_S%C3%BCleymaniye-Moschee_in_Konstantinopel_(Zeno_Fotografie).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%2C%20James%20-%20Eingang%20zur%20S%C3%BCleymaniye-Moschee%20in%20Konstantinopel%20(Zeno%20Fotografie).jpg?width=1280"
  },
  {
   "id": "dersaadet-jr10",
+  "type": "photo",
   "title": "Kanuni Sultan Süleyman Türbesi, 1854",
   "description": "Caminin kıble duvarının arkasındaki hazirede, sekizgen planlı ve revaklı türbe. Mimar Sinan'ın eseri; içinde Kanuni ile birlikte kızı Mihrimah Sultan da yatar.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%20Tombeau%20du%20Sultan%20Suleyman%201854.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson_Tombeau_du_Sultan_Suleyman_1854.jpg",
   "lat": 41.0161,
   "lng": 28.9648,
   "location": "İstanbul, Türkiye",
@@ -833,14 +875,15 @@
   "tags": [
    "James Robertson, 1850'ler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robertson_Tombeau_du_Sultan_Suleyman_1854.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robertson%20Tombeau%20du%20Sultan%20Suleyman%201854.jpg?width=1280"
  },
  {
   "id": "dersaadet-gb0",
+  "type": "photo",
   "title": "Dolmabahçe Sarayı, denizden",
   "description": "Sarayın rıhtım cephesi; başlığa göre arkadaki yamaçta Alman Sefareti de görülüyor. İsveçli Guillaume Berggren 1860'larda İstanbul'a yerleşti ve Pera'da stüdyo açtı; şehir ve Boğaz görünümleriyle tanındı.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Guillaume%20Berggren%20-%20Dolmabah%C3%A7e%20Palace%20and%20German%20Embassy%20-%20Google%20Art%20Project.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillaume_Berggren_-_Dolmabah%C3%A7e_Palace_and_German_Embassy_-_Google_Art_Project.jpg",
   "lat": 41.0391,
   "lng": 29.0004,
   "location": "İstanbul, Türkiye",
@@ -852,14 +895,15 @@
   "tags": [
    "Diğer arşivler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillaume_Berggren_-_Dolmabah%C3%A7e_Palace_and_German_Embassy_-_Google_Art_Project.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Guillaume%20Berggren%20-%20Dolmabah%C3%A7e%20Palace%20and%20German%20Embassy%20-%20Google%20Art%20Project.jpg?width=1280"
  },
  {
   "id": "dersaadet-gb1",
+  "type": "photo",
   "title": "Boğazkesen'den Tophane ve Boğaz",
   "description": "Yamaçtan aşağı, kiremit çatılar üzerinden Boğaz'a bakış. Açıkta demirli buharlı gemi ve karşıda Üsküdar görülüyor. Ahşap evlerin sıklığı, bu mahallelerin neden sık sık yandığını da anlatıyor.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Guillaume%20Berggren%20-%20Bo%C4%9Fazkesen%20%2C%20Tophane%20-%20Google%20Art%20Project.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillaume_Berggren_-_Bo%C4%9Fazkesen_%2C_Tophane_-_Google_Art_Project.jpg",
   "lat": 41.0287,
   "lng": 28.9813,
   "location": "İstanbul, Türkiye",
@@ -871,14 +915,15 @@
   "tags": [
    "Diğer arşivler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillaume_Berggren_-_Bo%C4%9Fazkesen_%2C_Tophane_-_Google_Art_Project.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Guillaume%20Berggren%20-%20Bo%C4%9Fazkesen%20%2C%20Tophane%20-%20Google%20Art%20Project.jpg?width=1280"
  },
  {
   "id": "dersaadet-bp2",
+  "type": "photo",
   "title": "Galata'dan Haliç ağzı, 1880'ler",
   "description": "Berggren'in katlanır panoramasından bir yaprak: önde Galata'nın kagir hanları, ortada yelkenli ve buharlı gemilerle dolu Haliç ağzı, arkada Tarihi Yarımada'nın silueti.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Guillaume%20Berggren%20-%20Panorama%20of%20Constantinople%20(1880s)%20(fold%202).jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillaume_Berggren_-_Panorama_of_Constantinople_(1880s)_(fold_2).jpg",
   "lat": 41.0252,
   "lng": 28.9738,
   "location": "İstanbul, Türkiye",
@@ -890,14 +935,15 @@
   "tags": [
    "Diğer arşivler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillaume_Berggren_-_Panorama_of_Constantinople_(1880s)_(fold_2).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Guillaume%20Berggren%20-%20Panorama%20of%20Constantinople%20(1880s)%20(fold%202).jpg?width=1280"
  },
  {
   "id": "dersaadet-x2",
+  "type": "photo",
   "title": "Galata'dan Süleymaniye silueti",
   "description": "Cam negatiften. Önde Galata'nın kubbeli hanları ve Haliç kıyısındaki direkler; karşıda Süleymaniye, Beyazıt Kulesi ve Harbiye Nezareti'nin uzun cephesi. Bu modelin biçim ve renk kararlarında başvurulan iki fotoğraftan biri.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople%20LCCN2016821319.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople_LCCN2016821319.jpg",
   "lat": 41.0243,
   "lng": 28.97,
   "location": "İstanbul, Türkiye",
@@ -909,14 +955,15 @@
   "tags": [
    "Diğer arşivler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople_LCCN2016821319.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople%20LCCN2016821319.jpg?width=1280"
  },
  {
   "id": "dersaadet-x3",
+  "type": "photo",
   "title": "Denizden Galata ve kule, 1908",
   "description": "Macar topluluk arşivi Fortepan'dan. Dalgalı suda bir yelkenli ve şamandıralar; arkada Karaköy rıhtımının yapıları ve yamaçta külahsız Galata Kulesi. Meşrutiyet'in ilan edildiği yıl.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aranyszarv-%C3%B6b%C3%B6l%2C%20szemben%20a%20Galata-torony.%20Fortepan%2095071.jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aranyszarv-%C3%B6b%C3%B6l%2C_szemben_a_Galata-torony._Fortepan_95071.jpg",
   "lat": 41.0226,
   "lng": 28.9774,
   "location": "İstanbul, Türkiye",
@@ -928,14 +975,15 @@
   "tags": [
    "Diğer arşivler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aranyszarv-%C3%B6b%C3%B6l%2C_szemben_a_Galata-torony._Fortepan_95071.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aranyszarv-%C3%B6b%C3%B6l%2C%20szemben%20a%20Galata-torony.%20Fortepan%2095071.jpg?width=1280"
  },
  {
   "id": "dersaadet-x4",
+  "type": "photo",
   "title": "İstanbul'da yangın yeri, 1918",
   "description": "Bir mahallenin yerinde yalnızca duvar kalıntıları ve gövdesi kopmuş bir minare duruyor. 1918 yazında çıkan büyük yangın Cibali'den Fatih ve Altımermer'e kadar binlerce evi yok etti. Kayıtta sokak adı olmadığı için nokta Fatih yangın alanına yaklaşık olarak kondu.",
-  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Brandruinen%20von%20Stambul.%20(BildID%2015675893).jpg?width=1280",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brandruinen_von_Stambul._(BildID_15675893).jpg",
   "lat": 41.018,
   "lng": 28.944,
   "location": "İstanbul, Türkiye",
@@ -947,6 +995,1304 @@
   "tags": [
    "Diğer arşivler",
    "İstanbul"
-  ]
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brandruinen_von_Stambul._(BildID_15675893).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Brandruinen%20von%20Stambul.%20(BildID%2015675893).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak3",
+  "type": "photo",
+  "title": "Ayasofya minaresinden şehir, 1912",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Fotoğrafçı Ayasofya'nın minarelerinden birine çıkmış; aşağıda kiremit çatılı ahşap ve kagir evlerle dolu Tarihi Yarımada uzanıyor.",
+  "lat": 41.009,
+  "lng": 28.9792,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_pris_d'un_minaret_de_la_Aya_Sofya_Camii_(%22mosqu%C3%A9e_Sainte-Sophie%22)_-_A69091X.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20pris%20d'un%20minaret%20de%20la%20Aya%20Sofya%20Camii%20(%22mosqu%C3%A9e%20Sainte-Sophie%22)%20-%20A69091X.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak21",
+  "type": "photo",
+  "title": "Süleymaniye minaresinden batıya",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Önde Süleymaniye külliyesinin medreselerinin kurşun kubbeleri, ileride Şehzadebaşı ve Fatih yönünde uzanan çatılar görülüyor.",
+  "lat": 41.0158,
+  "lng": 28.9629,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_pris_d'un_minaret_de_la_S%C3%BCleymaniye_Camii_(%22mosqu%C3%A9e_du_Sultan-Soliman-le-Magnifique%22)_vers_l'ouest_-_A69088X.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20pris%20d'un%20minaret%20de%20la%20S%C3%BCleymaniye%20Camii%20(%22mosqu%C3%A9e%20du%20Sultan-Soliman-le-Magnifique%22)%20vers%20l'ouest%20-%20A69088X.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak64",
+  "type": "photo",
+  "title": "Süleymaniye'den Bozdoğan Kemeri",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Arşiv başlığına göre solda Bozdoğan Kemeri seçiliyor. 4. yüzyıl sonunda tamamlanan kemer, şehre su taşıyan Bizans isale hattının en görünür parçasıdır.",
+  "lat": 41.0164,
+  "lng": 28.9626,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_pris_d'un_minaret_de_la_S%C3%BCleymaniye_Camii_(%22mosqu%C3%A9e_du_Sultan_Soliman_le_Magnifique%22)_vers_l'ouest_avec_%C3%A0_gauche%2C_Bozdogan_Kemeri_(l'aqueduc_de_Valens_en_fran%C3%A7ais)_et%2C_%C3%A0_droite%2C_la..._-_A70348XS.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20pris%20d'un%20minaret%20de%20la%20S%C3%BCleymaniye%20Camii%20(%22mosqu%C3%A9e%20du%20Sultan%20Soliman%20le%20Magnifique%22)%20vers%20l'ouest%20avec%20%C3%A0%20gauche%2C%20Bozdogan%20Kemeri%20(l'aqueduc%20de%20Valens%20en%20fran%C3%A7ais)%20et%2C%20%C3%A0%20droite%2C%20la...%20-%20A70348XS.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak76",
+  "type": "photo",
+  "title": "Süleymaniye'den Haliç ve Galata Köprüsü",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Arşiv başlığına göre aşağıda Rüstem Paşa Camii, ötede Haliç'i geçen Galata Köprüsü ve karşı yakada Galata var. Fotoğraf, 1912 sonunda yenisi açılacak olan eski köprünün son aylarından.",
+  "lat": 41.0166,
+  "lng": 28.964,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_pris_d'un_minaret_de_S%C3%BCleymaniye_Camii_(%22Mosqu%C3%A9e_du_Sultan_Soliman_le_Magnifique)_%3B_en_contre-bas%2C_R%C3%BCstem_Pasa_Camii_(%22mosqu%C3%A9e_de_Rustem_Pacha%22)%2C_puis_le_pont_de_Galata_enjambant_la_Corne..._-_A70347XS.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20pris%20d'un%20minaret%20de%20S%C3%BCleymaniye%20Camii%20(%22Mosqu%C3%A9e%20du%20Sultan%20Soliman%20le%20Magnifique)%20%3B%20en%20contre-bas%2C%20R%C3%BCstem%20Pasa%20Camii%20(%22mosqu%C3%A9e%20de%20Rustem%20Pacha%22)%2C%20puis%20le%20pont%20de%20Galata%20enjambant%20la%20Corne...%20-%20A70347XS.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak14",
+  "type": "photo",
+  "title": "Galata Kulesi'nden Haliç",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Kuleden ticaret limanına, yani Haliç ağzına bakış: köprü, iskeleler ve demirli gemiler, karşıda yarımadanın silueti.",
+  "lat": 41.0258,
+  "lng": 28.9739,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Corne_d'Or_prise_de_la_tour_de_Galata_vers_le_port_de_commerce_-_A1125.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20Corne%20d'Or%20prise%20de%20la%20tour%20de%20Galata%20vers%20le%20port%20de%20commerce%20-%20A1125.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak39",
+  "type": "photo",
+  "title": "Galata'nın çatıları",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Yamaç boyunca sık dokulu Galata; taş hanlar ve yer yer ahşap evler. Nokta, bakışın yöneldiği semte yaklaşık olarak kondu.",
+  "lat": 41.025,
+  "lng": 28.9762,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_sur_une_partie_du_quartier_de_Galata_-_A1122.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20sur%20une%20partie%20du%20quartier%20de%20Galata%20-%20A1122.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak24",
+  "type": "photo",
+  "title": "Pera'da kızlar ve ahşap evler",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Arşiv kaydı çekimi 8 Eylül 1912 olarak verir. Pera denince akla gelen kagir apartmanların hemen arkasında, yamaçlarda bu tür ahşap evler hâlâ çoğunluktaydı.",
+  "lat": 41.0335,
+  "lng": 28.98,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "8 Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Groupe_de_jeunes_filles_et_maisons_en_bois_dans_le_quartier_de_Pera_(actuel_Beyoglu)_-_A1149.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Groupe%20de%20jeunes%20filles%20et%20maisons%20en%20bois%20dans%20le%20quartier%20de%20Pera%20(actuel%20Beyoglu)%20-%20A1149.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak35",
+  "type": "photo",
+  "title": "Pera'da bir ara sokak",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Cumbalı evler arasında dar, taş döşeli bir sokak. Kayıtta sokağın adı yok; nokta Pera'ya yaklaşık olarak kondu.",
+  "lat": 41.0318,
+  "lng": 28.9768,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Une_rue_du_quartier_de_Pera_(actuel_Beyoglu)_-_A1110.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Une%20rue%20du%20quartier%20de%20Pera%20(actuel%20Beyoglu)%20-%20A1110.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak31",
+  "type": "photo",
+  "title": "Ayasofya'nın şadırvanı",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Ayasofya avlusundaki şadırvan, geniş saçaklı kubbesi ve ahşap tavanıyla. Ayasofya o yıllarda camiydi ve avlu namaz öncesi abdest alanlarla dolardı.",
+  "lat": 41.0082,
+  "lng": 28.9793,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fontaine_aux_ablutions_de_la_Aya_Sophia_Camii_(%22mosqu%C3%A9e_Sainte-Sophie%22)_-_A1142.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Fontaine%20aux%20ablutions%20de%20la%20Aya%20Sophia%20Camii%20(%22mosqu%C3%A9e%20Sainte-Sophie%22)%20-%20A1142.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak29",
+  "type": "photo",
+  "title": "Çatıların ardında Sultanahmet",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Altı minaresiyle Sultanahmet Camii, önünde mahallenin kiremit çatıları. Çekim noktası kayıtta yazmıyor; nokta yaklaşık.",
+  "lat": 41.0072,
+  "lng": 28.9745,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_vers_la_Sultan_Ahmet_Camii_(%22mosqu%C3%A9e_du_Sultan_Ahmet%22)_dite_%22mosqu%C3%A9e_Bleue%22_-_A1161.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20vers%20la%20Sultan%20Ahmet%20Camii%20(%22mosqu%C3%A9e%20du%20Sultan%20Ahmet%22)%20dite%20%22mosqu%C3%A9e%20Bleue%22%20-%20A1161.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak50",
+  "type": "photo",
+  "title": "At Meydanı ve Sultanahmet Camii",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Bizans hipodromunun yerindeki meydan ve caminin kuzey cephesi. Meydan geniş ve boş; bugünkü park düzeni yok.",
+  "lat": 41.0064,
+  "lng": 28.9759,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_place_At_Meydani_et_la_Sultan_Ahmet_Camii_(%22_mosqu%C3%A9e_Bleue_%22)_-_A1160S.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20place%20At%20Meydani%20et%20la%20Sultan%20Ahmet%20Camii%20(%22%20mosqu%C3%A9e%20Bleue%20%22)%20-%20A1160S.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak38",
+  "type": "photo",
+  "title": "Dikilitaş, 1912",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. I. Theodosius'un 390'da Mısır'dan getirtip diktirdiği obelisk. Robertson'ın 1853 tarihli siyah beyaz karesiyle karşılaştırıldığında aynı meydanın altmış yıl sonraki renkli hali.",
+  "lat": 41.0061,
+  "lng": 28.975,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'ob%C3%A9lisque_de_Th%C3%A9odose_sur_la_place_At_Meydani_-_A1157.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/L'ob%C3%A9lisque%20de%20Th%C3%A9odose%20sur%20la%20place%20At%20Meydani%20-%20A1157.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak87",
+  "type": "photo",
+  "title": "III. Ahmed Çeşmesi, renkli",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Topkapı Sarayı'nın Bab-ı Hümayun kapısı önündeki meydan çeşmesi. Pascal Sébah'ın 1867 karesi ve 1890'ların photochrom baskısıyla birlikte aynı yapının üç ayrı tekniği.",
+  "lat": 41.0086,
+  "lng": 28.9816,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Ahmet_Ceshesi_(%22fontaine_du_Sultan_Ahmet_III%22)_-_A1159.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sultan%20Ahmet%20Ceshesi%20(%22fontaine%20du%20Sultan%20Ahmet%20III%22)%20-%20A1159.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak71",
+  "type": "photo",
+  "title": "Topkapı Sarayı, Babüsselam",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Sarayın ikinci avlusuna açılan, iki sivri kuleli Orta Kapı. Saray 1850'lerden beri padişahların oturduğu yer değildi; içi henüz müze olarak açılmamıştı.",
+  "lat": 41.0117,
+  "lng": 28.9818,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bab-us-Selam_(%22_Porte_du_Salut_%22)_ou_Ortakapi_(%22_Porte_du_Milieu_%22)_du_Topkapi-Sarayi_(%22_Palais_de_la_Porte-du-Canon_%22)_-_A1148.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bab-us-Selam%20(%22%20Porte%20du%20Salut%20%22)%20ou%20Ortakapi%20(%22%20Porte%20du%20Milieu%20%22)%20du%20Topkapi-Sarayi%20(%22%20Palais%20de%20la%20Porte-du-Canon%20%22)%20-%20A1148.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak15",
+  "type": "photo",
+  "title": "Yedikule Hisarı, renkli",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Kara surlarının güney ucundaki hisarın kuleleri ve önündeki bostanlar.",
+  "lat": 40.994,
+  "lng": 28.9242,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forteresse_de_Yedikule_Hisari_(%22forteresse_aux_sept_tours%22)%2C_faisant_partie_du_mur_d'enceinte_de_la_ville_-_A69093X.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Forteresse%20de%20Yedikule%20Hisari%20(%22forteresse%20aux%20sept%20tours%22)%2C%20faisant%20partie%20du%20mur%20d'enceinte%20de%20la%20ville%20-%20A69093X.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak18",
+  "type": "photo",
+  "title": "Kara surları ve bostanlar",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Kare kuleli sur kesimi ve dibindeki ekili alan. Surların hangi kesimi olduğu kayıtta yazmıyor; nokta yaklaşık.",
+  "lat": 41.004,
+  "lng": 28.9228,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Segment_du_mur_de_l'enceinte_de_la_vieille_ville_(tours_carr%C3%A9es_et_murs)_-_A69096X.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Segment%20du%20mur%20de%20l'enceinte%20de%20la%20vieille%20ville%20(tours%20carr%C3%A9es%20et%20murs)%20-%20A69096X.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak33",
+  "type": "photo",
+  "title": "Surlarda yuvarlak kule ve kapı",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Mazgallı duvar, yuvarlak kule ve kemerli bir kapı. Kapının adı kayıtta geçmediği için nokta kara surları üzerine yaklaşık kondu.",
+  "lat": 41.0125,
+  "lng": 28.9236,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tour_ronde%2C_muraille_cr%C3%A9nel%C3%A9e_et_porte_faisant_partie_du_mur_d'enceinte_de_la_vieille_ville_-_A69095X.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tour%20ronde%2C%20muraille%20cr%C3%A9nel%C3%A9e%20et%20porte%20faisant%20partie%20du%20mur%20d'enceinte%20de%20la%20vieille%20ville%20-%20A69095X.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak7",
+  "type": "photo",
+  "title": "Okmeydanı sırtı ve Haliç",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Osmanlı okçularının talim alanı Okmeydanı'nın çıplak sırtı; aşağıda Haliç. Sırt o yıllarda neredeyse hiç yapılaşmamıştı.",
+  "lat": 41.0445,
+  "lng": 28.9615,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_colline_de_l'Okmeydani_au-dessus_de_la_Corne_d'Or_-_A1185.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20colline%20de%20l'Okmeydani%20au-dessus%20de%20la%20Corne%20d'Or%20-%20A1185.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak13",
+  "type": "photo",
+  "title": "Kuzey kıyıdan Eyüp'e doğru Haliç",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Haliç'in iç kısmı, kuzey yakadan Eyüp yönüne bakışla. Kıyıda atölyeler ve ahşap evler sıralanıyor.",
+  "lat": 41.0455,
+  "lng": 28.947,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_haut_de_la_Corne_d'Or_depuis_la_rive_Nord_vers_le_faubourg_d'Ey%C3%BCp_-_A1128.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20haut%20de%20la%20Corne%20d'Or%20depuis%20la%20rive%20Nord%20vers%20le%20faubourg%20d'Ey%C3%BCp%20-%20A1128.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak44",
+  "type": "photo",
+  "title": "Haliç'te kayıklar ve feluka",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Kıyıya çekilmiş kayıklar ve direği yükselen bir feluka. Haliç o yıllarda kereste, odun ve meyve taşıyan yelkenlilerin limanıydı.",
+  "lat": 41.0262,
+  "lng": 28.9655,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barques_et_felouque_au_port_dans_la_Corne_d'Or_-_A1179.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Barques%20et%20felouque%20au%20port%20dans%20la%20Corne%20d'Or%20-%20A1179.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak59",
+  "type": "photo",
+  "title": "Haliç'in güney kıyısında yelkenliler",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Güney (Tarihi Yarımada) kıyısına yanaşmış yelkenliler, direkler ve halatlar. Nokta kıyıya yaklaşık olarak kondu.",
+  "lat": 41.0218,
+  "lng": 28.9615,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bateaux_amarr%C3%A9s%2C_sur_la_rive_droite_au_sud_de_la_Corne_d'Or_-_A1162.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bateaux%20amarr%C3%A9s%2C%20sur%20la%20rive%20droite%20au%20sud%20de%20la%20Corne%20d'Or%20-%20A1162.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak52",
+  "type": "photo",
+  "title": "Eyüp Sultan Camii",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Servilerin arasından Eyüp Sultan Camii'nin kubbe ve minareleri. Cami, padişahların tahta çıkışta kılıç kuşandığı yerdi.",
+  "lat": 41.0485,
+  "lng": 28.9344,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'Ey%C3%BCp_Sultan_Camii_(%22mosqu%C3%A9e_Eyoub%22)_-_A1121.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/L'Ey%C3%BCp%20Sultan%20Camii%20(%22mosqu%C3%A9e%20Eyoub%22)%20-%20A1121.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak47",
+  "type": "photo",
+  "title": "Eyüp Sultan Camii'nin kuzey girişi",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Avludan içeri açılan taş kapı ve üzerindeki yazı levhası. Otokromun uzun pozlama süresi yüzünden sahnede hareketli kimse görünmüyor.",
+  "lat": 41.0479,
+  "lng": 28.9339,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:L'entr%C3%A9e_nord_de_l'Ey%C3%BCp_Sultan_Camii%2C_la_Grande_Mosqu%C3%A9e_d'Ey%C3%BCp%2C_vers_l'int%C3%A9rieur_de_la_mosqu%C3%A9e_-_A1171.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/L'entr%C3%A9e%20nord%20de%20l'Ey%C3%BCp%20Sultan%20Camii%2C%20la%20Grande%20Mosqu%C3%A9e%20d'Ey%C3%BCp%2C%20vers%20l'int%C3%A9rieur%20de%20la%20mosqu%C3%A9e%20-%20A1171.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak12",
+  "type": "photo",
+  "title": "Eyüp mezarlığında",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Serviler altında başlıklı ve süslü Osmanlı mezar taşları. Eyüp sırtları şehrin en gözde gömü yerlerinden biriydi.",
+  "lat": 41.0502,
+  "lng": 28.9352,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": false,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dans_le_cimeti%C3%A8re_d'Ey%C3%BCp_-_A1181.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dans%20le%20cimeti%C3%A8re%20d'Ey%C3%BCp%20-%20A1181.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak66",
+  "type": "photo",
+  "title": "Yahudi mahallesinde bir kadın ve kızları",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Ahşap evlerin önünde bir kadın ve iki kız çocuğu. Kayıt yalnızca \"Yahudi mahallesi\" der; Haliç kıyısındaki Balat ve Hasköy o yıllarda şehrin başlıca Yahudi mahalleleriydi. Nokta Balat'a yaklaşık olarak kondu.",
+  "lat": 41.0305,
+  "lng": 28.9475,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Femme_et_fillettes_dans_le_quartier_juif_-_A1135S.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Femme%20et%20fillettes%20dans%20le%20quartier%20juif%20-%20A1135S.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak42",
+  "type": "photo",
+  "title": "Yangın yeri, 1912",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Duvarları ayakta kalmış, çatısı yanmış yapılar. İstanbul'un ahşap mahalleleri sık sık büyük yangınlarla yok oluyordu. Hangi semt olduğu kayıtta yazmıyor; nokta yaklaşık.",
+  "lat": 41.0128,
+  "lng": 28.9525,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quartier_dont_certains_b%C3%A2timents_ont_%C3%A9t%C3%A9_endommag%C3%A9s_par_un_incendie_-_A1164.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Quartier%20dont%20certains%20b%C3%A2timents%20ont%20%C3%A9t%C3%A9%20endommag%C3%A9s%20par%20un%20incendie%20-%20A1164.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak43",
+  "type": "photo",
+  "title": "Altı dükkan, üstü ev",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Zemin katta dükkanlar, üst katta cumbalı konutlar. Klasik İstanbul çarşı sokağı. Konum kayıtta yok; nokta yaklaşık.",
+  "lat": 41.0175,
+  "lng": 28.9505,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Une_rue_bord%C3%A9e_de_constructions_en_bois_avec_des_%C3%A9choppes_en_rez-de-chauss%C3%A9e_et_les_habitations_%C3%A0_l'%C3%A9tage_-_A1167.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Une%20rue%20bord%C3%A9e%20de%20constructions%20en%20bois%20avec%20des%20%C3%A9choppes%20en%20rez-de-chauss%C3%A9e%20et%20les%20habitations%20%C3%A0%20l'%C3%A9tage%20-%20A1167.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-ak81",
+  "type": "photo",
+  "title": "Stambul'da bir demirci",
+  "description": "Stéphane Passet, Eylül 1912 tarihli otokrom (renkli cam fotoğraf). Albert Kahn'ın \"Gezegenin Arşivleri\" projesi için çekildi; Kahn, dünyanın değişmeden önceki halini renkli fotoğraf ve filmle belgelemek için 1909–1931 arasında operatörlerini birçok ülkeye gönderdi. Dükkanının önünde demirci ve çırakları. Kayıt yalnızca \"Stambul mahallesi\" der; nokta yaklaşık.",
+  "lat": 41.0145,
+  "lng": 28.9595,
+  "location": "İstanbul, Türkiye",
+  "year": 1912,
+  "dateLabel": "Eylül 1912",
+  "photographer": "Stéphane Passet (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC0",
+  "locationApproximate": true,
+  "tags": [
+   "Albert Kahn, 1912 renkli",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atelier_de_forgeron_dans_le_quartier_de_Stamboul_-_A1153.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Atelier%20de%20forgeron%20dans%20le%20quartier%20de%20Stamboul%20-%20A1153.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-b0",
+  "type": "photo",
+  "title": "Pera sırtlarından Boğaz",
+  "description": "New York'taki Bain haber ajansının cam negatif arşivinden; Kongre Kütüphanesi koleksiyonunda. Yamaçtan aşağı evler, açıkta demirli büyük gemiler ve karşıda Üsküdar kıyısı. Çekim yeri kayıtta yazmıyor; nokta yaklaşık.",
+  "lat": 41.0335,
+  "lng": 28.9865,
+  "location": "İstanbul, Türkiye",
+  "year": 1910,
+  "dateLabel": "1910 dolayı",
+  "photographer": "Bain News Service (Kongre Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Diğer arşivler",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople_LCCN2014692245.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople%20LCCN2014692245.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-b2",
+  "type": "photo",
+  "title": "Bir İstanbul sokağı",
+  "description": "New York'taki Bain haber ajansının cam negatif arşivinden; Kongre Kütüphanesi koleksiyonunda. Ahşap cumbalı ev, yıkık bir bahçe duvarı ve taş döşeli yol. Kayıt yalnızca \"sokak\" der; nokta yaklaşık.",
+  "lat": 41.0295,
+  "lng": 28.9755,
+  "location": "İstanbul, Türkiye",
+  "year": 1900,
+  "dateLabel": "1900 dolayı",
+  "photographer": "Bain News Service (Kongre Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Diğer arşivler",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople_-_street_LCCN2014715175.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople%20-%20street%20LCCN2014715175.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-b3",
+  "type": "photo",
+  "title": "Rıhtımda kalabalık",
+  "description": "New York'taki Bain haber ajansının cam negatif arşivinden; Kongre Kütüphanesi koleksiyonunda. Bacaları görünen vapurların önünde hamallar ve yolcular. Karaköy rıhtımı 1890'larda bir Fransız şirketi tarafından inşa edildi; nokta oraya yaklaşık olarak kondu.",
+  "lat": 41.0233,
+  "lng": 28.9776,
+  "location": "İstanbul, Türkiye",
+  "year": 1900,
+  "dateLabel": "1900 dolayı",
+  "photographer": "Bain News Service (Kongre Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Diğer arşivler",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quay_-_Constantinople_LCCN2014715199.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Quay%20-%20Constantinople%20LCCN2014715199.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-b6",
+  "type": "photo",
+  "title": "ABD Elçiliği (Palazzo Corpi)",
+  "description": "New York'taki Bain haber ajansının cam negatif arşivinden; Kongre Kütüphanesi koleksiyonunda. Tepebaşı'ndaki Palazzo Corpi, 1880'lerde Cenevizli armatör Ignazio Corpi için yapıldı; ABD hükümeti binayı 1907'de elçilik olarak satın aldı. Bugün ABD'nin İstanbul Başkonsolosluğu başka bir binada.",
+  "lat": 41.0305,
+  "lng": 28.9744,
+  "location": "İstanbul, Türkiye",
+  "year": 1915,
+  "dateLabel": "1915 dolayı",
+  "photographer": "Bain News Service (Kongre Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": false,
+  "tags": [
+   "Diğer arşivler",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:U.S._Embassy%2C_Constantinople_LCCN2014701036.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/U.S.%20Embassy%2C%20Constantinople%20LCCN2014701036.tif?width=1280"
+ },
+ {
+  "id": "dersaadet-b8",
+  "type": "photo",
+  "title": "Dolmabahçe, yukarıdan",
+  "description": "New York'taki Bain haber ajansının cam negatif arşivinden; Kongre Kütüphanesi koleksiyonunda. Kayıtta \"Sultanın sarayı\" diye geçer. Solda Dolmabahçe Camii, ortada sarayın uzun cephesi, önde Boğaz'da demirli gemiler. Nokta çekimin yapıldığı yamaca yaklaşık olarak kondu.",
+  "lat": 41.0372,
+  "lng": 28.994,
+  "location": "İstanbul, Türkiye",
+  "year": 1910,
+  "dateLabel": "1910 dolayı",
+  "photographer": "Bain News Service (Kongre Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Diğer arşivler",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sultan's_Palace%2C_Constantinople_LCCN2014698601.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sultan's%20Palace%2C%20Constantinople%20LCCN2014698601.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-b17",
+  "type": "photo",
+  "title": "Ayasofya, 1910 dolayı",
+  "description": "New York'taki Bain haber ajansının cam negatif arşivinden; Kongre Kütüphanesi koleksiyonunda. Batı tarafından Ayasofya; önünde açık meydan ve gölgelikli bir tezgah. Payandalar ve minareler 1930'lardaki müze düzenlemesinden önceki halleriyle.",
+  "lat": 41.0079,
+  "lng": 28.9786,
+  "location": "İstanbul, Türkiye",
+  "year": 1910,
+  "dateLabel": "1910 dolayı",
+  "photographer": "Bain News Service (Kongre Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": false,
+  "tags": [
+   "Diğer arşivler",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_St._Sophia%2C_Constantinople_LCCN2014691361.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosque%20of%20St.%20Sophia%2C%20Constantinople%20LCCN2014691361.tif?width=1280"
+ },
+ {
+  "id": "dersaadet-k1",
+  "type": "photo",
+  "title": "Denizden İstanbul, 1918",
+  "description": "Birinci Dünya Savaşı'nda Osmanlı'nın müttefiki olan Avusturya-Macaristan'ın savaş basın bürosu çekti. Bulutlu gökyüzü altında Boğaz ağzından şehir silueti. Nokta yaklaşık.",
+  "lat": 41.011,
+  "lng": 28.996,
+  "location": "İstanbul, Türkiye",
+  "year": 1918,
+  "dateLabel": "1918",
+  "photographer": "Avusturya-Macaristan Harp Basın Karargahı (Avusturya Ulusal Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_von_Konstantinopel._(BildID_15675347).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20von%20Konstantinopel.%20(BildID%2015675347).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-k3",
+  "type": "photo",
+  "title": "Sarayburnu, 1917",
+  "description": "Avusturya-Macaristan savaş basın bürosu arşivinden. Denizden Sarayburnu: ön planda bir yelkenli, kıyıda Topkapı Sarayı'nın bahçeleri ve yapıları.",
+  "lat": 41.015,
+  "lng": 28.988,
+  "location": "İstanbul, Türkiye",
+  "year": 1917,
+  "dateLabel": "1917 dolayı",
+  "photographer": "Avusturya-Macaristan Harp Basın Karargahı (Avusturya Ulusal Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": false,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serailspitze%2C_Istanbul_(Konstantinopel)_(BildID_15545497).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Serailspitze%2C%20Istanbul%20(Konstantinopel)%20(BildID%2015545497).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-k4",
+  "type": "photo",
+  "title": "Şafakta Galata",
+  "description": "Arşivdeki başlık \"İstanbul'da tan ağarırken\". Sudan Galata yamacı ve kulesi, önde yüzen kalaslar. Nokta yaklaşık.",
+  "lat": 41.0215,
+  "lng": 28.981,
+  "location": "İstanbul, Türkiye",
+  "year": 1917,
+  "dateLabel": "1917 dolayı",
+  "photographer": "Avusturya-Macaristan Harp Basın Karargahı (Avusturya Ulusal Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mrgengrauen_in_Istanbul_(Konstantinopel)_(BildID_15545476).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mrgengrauen%20in%20Istanbul%20(Konstantinopel)%20(BildID%2015545476).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-k5",
+  "type": "photo",
+  "title": "Galata rıhtımı, 1917",
+  "description": "Avusturya-Macaristan savaş basın bürosu arşivinden. Denizden Karaköy rıhtımı ve hanları, tepede Galata Kulesi.",
+  "lat": 41.0226,
+  "lng": 28.9766,
+  "location": "İstanbul, Türkiye",
+  "year": 1917,
+  "dateLabel": "1917 dolayı",
+  "photographer": "Avusturya-Macaristan Harp Basın Karargahı (Avusturya Ulusal Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": false,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kai_von_Galata%2C_Istanbul_(Konstantinopel)_(BildID_15545511).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kai%20von%20Galata%2C%20Istanbul%20(Konstantinopel)%20(BildID%2015545511).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-k7",
+  "type": "photo",
+  "title": "Yeni köprüden geçen batarya, 1916",
+  "description": "Avusturya-Macaristan topçu bataryası 1912'de açılan yeni Galata Köprüsü'nden geçiyor; arkada Yeni Cami. İki ülke savaşta müttefikti ve Avusturya-Macaristan topçuları Çanakkale ve Filistin cephelerinde görev aldı.",
+  "lat": 41.0193,
+  "lng": 28.9723,
+  "location": "İstanbul, Türkiye",
+  "year": 1916,
+  "dateLabel": "1916",
+  "photographer": "Avusturya-Macaristan Harp Basın Karargahı (Avusturya Ulusal Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": false,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batterie_auf_dem_Marsch_%C3%BCber_die_neue_Br%C3%BCcke_in_Konstantinopel_(BildID_15544734).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Batterie%20auf%20dem%20Marsch%20%C3%BCber%20die%20neue%20Br%C3%BCcke%20in%20Konstantinopel%20(BildID%2015544734).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-k8",
+  "type": "photo",
+  "title": "Denizden Ayasofya ve Sultanahmet",
+  "description": "Marmara'dan yarımadanın ucuna bakış: solda Sultanahmet'in minareleri, sağda Ayasofya, önde deniz surları. Nokta yaklaşık.",
+  "lat": 41.008,
+  "lng": 28.993,
+  "location": "İstanbul, Türkiye",
+  "year": 1917,
+  "dateLabel": "1917 dolayı",
+  "photographer": "Avusturya-Macaristan Harp Basın Karargahı (Avusturya Ulusal Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blick_gegen_Hagia_Sophia_und_Sultan_Ahmed_Moschee%2C_Istanbul_(Konstantinopel)_(BildID_15545525).jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blick%20gegen%20Hagia%20Sophia%20und%20Sultan%20Ahmed%20Moschee%2C%20Istanbul%20(Konstantinopel)%20(BildID%2015545525).jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-l1",
+  "type": "photo",
+  "title": "Sokak kunduracısı, 1919",
+  "description": "Mütareke yıllarında bir sokak kunduracısı, yanında çarşaflı bir kadın ve çocuklar. Kongre Kütüphanesi kaydı yer belirtmiyor; nokta yaklaşık.",
+  "lat": 41.0118,
+  "lng": 28.97,
+  "location": "İstanbul, Türkiye",
+  "year": 1919,
+  "dateLabel": "1919",
+  "photographer": "Kongre Kütüphanesi",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Street_cobbler%2C_Constantinople%2C_Turkey_LCCN2010650579.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Street%20cobbler%2C%20Constantinople%2C%20Turkey%20LCCN2010650579.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-l2",
+  "type": "photo",
+  "title": "Demir parmaklık önünde kadınlar, 1919",
+  "description": "Çarşaflı kadınlar ve çocuklar bir parmaklığın önünde oturuyor. Kayıt yalnızca \"Türk kadınları, İstanbul\" der; nokta yaklaşık.",
+  "lat": 41.0105,
+  "lng": 28.9665,
+  "location": "İstanbul, Türkiye",
+  "year": 1919,
+  "dateLabel": "1919",
+  "photographer": "Kongre Kütüphanesi",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turkish_women%2C_Constantinople%2C_Turkey_LCCN2010650578.tif",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Turkish%20women%2C%20Constantinople%2C%20Turkey%20LCCN2010650578.tif?width=1280"
+ },
+ {
+  "id": "dersaadet-l3",
+  "type": "photo",
+  "title": "Sokak berberleri, 1919",
+  "description": "Bir binanın önüne dizilmiş sandalyelerde tıraş olanlar ve çevrelerindeki kalabalık. 1890'ların photochrom berberleriyle aynı meslek, otuz yıl sonra. Nokta yaklaşık.",
+  "lat": 41.0135,
+  "lng": 28.9725,
+  "location": "İstanbul, Türkiye",
+  "year": 1919,
+  "dateLabel": "1919",
+  "photographer": "Kongre Kütüphanesi",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constantinople._Turkey._Street_barbers_LCCN2010650582.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Constantinople.%20Turkey.%20Street%20barbers%20LCCN2010650582.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-l4",
+  "type": "photo",
+  "title": "İskoç alayı Pera'da, 1919",
+  "description": "İşgal yıllarında İngiliz ordusuna bağlı Seaforth Highlanders alayı gayda eşliğinde yürüyor. Sokağın kagir apartmanları Pera'yı düşündürüyor; nokta yaklaşık. İtilaf devletlerinin askeri varlığı 1918 sonundan 1923 sonbaharına kadar sürdü.",
+  "lat": 41.034,
+  "lng": 28.979,
+  "location": "İstanbul, Türkiye",
+  "year": 1919,
+  "dateLabel": "1919",
+  "photographer": "Teğmen P. V. Ryan (Yeni Güney Galler Eyalet Kütüphanesi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seaforth_highlanders_marching_in_Constantinople._SLNSW_FL1533616.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Seaforth%20highlanders%20marching%20in%20Constantinople.%20SLNSW%20FL1533616.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-l5",
+  "type": "photo",
+  "title": "İstanbullu çocuklar, 1918",
+  "description": "Amerikalı belgesel fotoğrafçı Merl LaVoy'un kaydına göre Osmanlı'nın teslim olmasından kısa süre sonra çekildi. Yamalı giysili çocuklar savaş yıllarının yoksulluğunu gösteriyor. Konum kayıtta yok; nokta yaklaşık.",
+  "lat": 41.015,
+  "lng": 28.958,
+  "location": "İstanbul, Türkiye",
+  "year": 1918,
+  "dateLabel": "1918",
+  "photographer": "Merl LaVoy",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Savaş ve işgal yılları",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Children_in_Constantinople_Merl_LaVoy.jpg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Children%20in%20Constantinople%20Merl%20LaVoy.jpg?width=1280"
+ },
+ {
+  "id": "dersaadet-v1",
+  "type": "video",
+  "title": "Haliç'te kayıktan, 1897",
+  "description": "İstanbul'da çekilmiş bilinen en eski filmlerden. Lumière kardeşlerin operatörü Alexandre Promio, kamerayı bir kayığa koyup Haliç boyunca kaydırarak çekti. Film Ağustos 1897'de Lyon'da \"Constantinople: panorama de la Corne d'or\" adıyla gösterildi; Lumière kataloğunda 416 numaradır. Nokta Haliç'in ortasına yaklaşık kondu.",
+  "lat": 41.0262,
+  "lng": 28.96,
+  "location": "İstanbul, Türkiye",
+  "year": 1897,
+  "dateLabel": "Nisan 1897",
+  "photographer": "Alexandre Promio (Lumière)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_Golden_Horn_Instanbul_1897.webm",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20Golden%20Horn%20Instanbul%201897.webm?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Panorama_Golden_Horn_Instanbul_1897.webm",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Panorama_Golden_Horn_Instanbul_1897.webm?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-v2",
+  "type": "video",
+  "title": "Boğaz kıyıları, 1897",
+  "description": "Promio'nun aynı yolculuktan ikinci filmi: hareket eden bir tekneden Boğaz'ın kıyı sarayları ve yalıları. Bu \"kayan çekim\" tekniği o yıllar için yeniydi. Nokta yaklaşık.",
+  "lat": 41.042,
+  "lng": 29.02,
+  "location": "İstanbul, Türkiye",
+  "year": 1897,
+  "dateLabel": "Nisan 1897",
+  "photographer": "Alexandre Promio (Lumière)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_des_rives_du_Bosphore_1897.webm",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20des%20rives%20du%20Bosphore%201897.webm?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Panorama_des_rives_du_Bosphore_1897.webm",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Panorama_des_rives_du_Bosphore_1897.webm?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-v3",
+  "type": "video",
+  "title": "Padişahın alayı",
+  "description": "Commons kaydına göre II. Abdülhamid'i maiyetiyle giderken gösteren kısa film. Abdülhamid halk önüne çoğunlukla Cuma selamlığında, Yıldız'daki Hamidiye Camii'ne gidişte çıkardı; nokta bu yüzden oraya yaklaşık olarak kondu.",
+  "lat": 41.0496,
+  "lng": 29.0098,
+  "location": "İstanbul, Türkiye",
+  "year": 1909,
+  "dateLabel": "1909 öncesi",
+  "photographer": "Bilinmiyor",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Abdul_Hamid_II_Tour.webm",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sultan%20Abdul%20Hamid%20II%20Tour.webm?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Abdul_Hamid_II_Tour.webm",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Abdul_Hamid_II_Tour.webm?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-v4",
+  "type": "video",
+  "title": "Mareşal Mackensen İstanbul'da, 1916",
+  "description": "Alman haber filmi Messter-Woche'den. Sırbistan seferini yöneten Alman Mareşal August von Mackensen'in Ocak 1916'daki İstanbul ziyareti. Çekim yerleri kayıtta ayrıntılı değil; nokta Babıali çevresine yaklaşık kondu.",
+  "lat": 41.0128,
+  "lng": 28.9775,
+  "location": "İstanbul, Türkiye",
+  "year": 1916,
+  "dateLabel": "Ocak 1916",
+  "photographer": "Nelson Edwards (Messter-Woche, Alman Film Arşivi)",
+  "license": "Kamu malı",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Messter_Woche_Mackensen_in_Constantinople_1916_filmed_by_Nelson_Edwards.ogg",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Messter%20Woche%20Mackensen%20in%20Constantinople%201916%20filmed%20by%20Nelson%20Edwards.ogg?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Messter_Woche_Mackensen_in_Constantinople_1916_filmed_by_Nelson_Edwards.ogg",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Messter_Woche_Mackensen_in_Constantinople_1916_filmed_by_Nelson_Edwards.ogg?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-v5",
+  "type": "video",
+  "title": "Şehir panoraması, Kasım 1922",
+  "description": "Albert Kahn'ın Frédéric Gadmer ve Camille Sauvageot'yu gönderdiği 1922–1923 Türkiye görevinden. Arşiv kaydı konuları liman, yelkenliler, camiler ve şehir panoraması olarak sayar. Saltanatın kaldırıldığı ayda çekildi. Nokta Haliç ağzına yaklaşık kondu.",
+  "lat": 41.0205,
+  "lng": 28.976,
+  "location": "İstanbul, Türkiye",
+  "year": 1922,
+  "dateLabel": "Kasım 1922",
+  "photographer": "Camille Sauvageot (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC BY-SA 4.0",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_la_ville_-_AI90567.webm",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Panorama%20de%20la%20ville%20-%20AI90567.webm?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_la_ville_-_AI90567.webm",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_la_ville_-_AI90567.webm?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-v6",
+  "type": "video",
+  "title": "Stambul, Galata, Eyüp ve halifenin biati, 1922",
+  "description": "Arşiv kaydındaki sıraya göre: Galata Köprüsü, Stambul'un eski sokakları, abdest alanlar ve arzuhalci, Eyüp mezarlığında bir cenaze; 9 Kasım 1922'de Lozan'a giden İsmet Paşa ve Türk heyeti; 24 Aralık 1922'de halife Abdülmecid Efendi'nin biat töreni. Nokta Eyüp'e yaklaşık kondu.",
+  "lat": 41.047,
+  "lng": 28.9322,
+  "location": "İstanbul, Türkiye",
+  "year": 1922,
+  "dateLabel": "Kasım–Aralık 1922",
+  "photographer": "Camille Sauvageot (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC BY-SA 4.0",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stamboul%2C_Galata%2C_Ey%C3%BCp_-_AI90569.webm",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stamboul%2C%20Galata%2C%20Ey%C3%BCp%20-%20AI90569.webm?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Stamboul%2C_Galata%2C_Ey%C3%BCp_-_AI90569.webm",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Stamboul%2C_Galata%2C_Ey%C3%BCp_-_AI90569.webm?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-v7",
+  "type": "video",
+  "title": "Halife selamlıkta, Aralık 1922",
+  "description": "Arşiv kaydına göre: Galata, Ayasofya ve Boğaz girişi üzerinden panorama; Beyazıt Camii'nin güvercinleri; halifenin Ayasofya'ya selamlığa gelişi ve Sultan Selim Camii'nde selamlık. Son Osmanlı halifesi Abdülmecid Efendi, saltanatsız halife olarak bu törenleri Mart 1924'e kadar sürdürdü.",
+  "lat": 41.0094,
+  "lng": 28.9806,
+  "location": "İstanbul, Türkiye",
+  "year": 1922,
+  "dateLabel": "Aralık 1922",
+  "photographer": "Camille Sauvageot (Albert Kahn Müzesi, Archives de la Planète)",
+  "license": "CC BY-SA 4.0",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aspects_de_la_ville_et_arriv%C3%A9e_du_Calife_au_Selamlik_-_AI90579.webm",
+  "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aspects%20de%20la%20ville%20et%20arriv%C3%A9e%20du%20Calife%20au%20Selamlik%20-%20AI90579.webm?width=1280",
+  "videoUrl": "https://commons.wikimedia.org/wiki/File:Aspects_de_la_ville_et_arriv%C3%A9e_du_Calife_au_Selamlik_-_AI90579.webm",
+  "embedUrl": "https://commons.wikimedia.org/wiki/File:Aspects_de_la_ville_et_arriv%C3%A9e_du_Calife_au_Selamlik_-_AI90579.webm?embedplayer=yes"
+ },
+ {
+  "id": "dersaadet-y1",
+  "type": "video",
+  "title": "Denizden İstanbul, 1915",
+  "description": "British Pathé'nin kaydına göre 1915'te, Çanakkale savaşı sürerken çekilmiş. Kamera tekneden kıyı boyunca kayıyor: deniz surları, Ayasofya, kubbeler ve minareler. Nokta Marmara kıyısına yaklaşık kondu.",
+  "lat": 41.0055,
+  "lng": 28.988,
+  "location": "İstanbul, Türkiye",
+  "year": 1915,
+  "dateLabel": "1915",
+  "photographer": "British Pathé",
+  "license": "British Pathé arşivi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=DEYoTIvro8k",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/DEYoTIvro8k",
+  "imageUrl": "https://i.ytimg.com/vi/DEYoTIvro8k/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=DEYoTIvro8k"
+ },
+ {
+  "id": "dersaadet-y2",
+  "type": "video",
+  "title": "İşgalin ilk günleri, 1918",
+  "description": "British Pathé başlığı: \"İstanbul İngiliz ve Hint askerlerince işgal edildi\". Kısa bir şehir panoraması ve Ayasofya. Mondros Mütarekesi 30 Ekim 1918'de imzalandı; İtilaf donanması 13 Kasım'da İstanbul'a girdi.",
+  "lat": 41.0112,
+  "lng": 28.9768,
+  "location": "İstanbul, Türkiye",
+  "year": 1918,
+  "dateLabel": "1918",
+  "photographer": "British Pathé",
+  "license": "British Pathé arşivi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=gVhm5DVEzeU",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/gVhm5DVEzeU",
+  "imageUrl": "https://i.ytimg.com/vi/gVhm5DVEzeU/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=gVhm5DVEzeU"
+ },
+ {
+  "id": "dersaadet-y3",
+  "type": "video",
+  "title": "Son padişah ülkeden ayrılıyor",
+  "description": "British Pathé'nin kaydına göre saltanatın kaldırılmasının ardından VI. Mehmed Vahideddin'in İstanbul'dan ayrılışı. Vahideddin 17 Kasım 1922'de Dolmabahçe'den bir İngiliz savaş gemisiyle Malta'ya gitti; nokta bu yüzden Dolmabahçe'ye yaklaşık kondu.",
+  "lat": 41.0385,
+  "lng": 29.0012,
+  "location": "İstanbul, Türkiye",
+  "year": 1922,
+  "dateLabel": "Kasım 1922",
+  "photographer": "British Pathé",
+  "license": "British Pathé arşivi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=4n_ldJ5QpS8",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/4n_ldJ5QpS8",
+  "imageUrl": "https://i.ytimg.com/vi/4n_ldJ5QpS8/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=4n_ldJ5QpS8"
+ },
+ {
+  "id": "dersaadet-y4",
+  "type": "video",
+  "title": "Vahideddin'in son selamlığı",
+  "description": "British Pathé başlığına göre padişahın gizlice ayrılmasından iki gün önce, sıkı koruma altında Ayasofya'da kıldığı Cuma selamlığı. Arşivin verdiği yıl 1923, olay 1922 sonuna ait.",
+  "lat": 41.0088,
+  "lng": 28.9785,
+  "location": "İstanbul, Türkiye",
+  "year": 1922,
+  "dateLabel": "Kasım 1922",
+  "photographer": "British Pathé",
+  "license": "British Pathé arşivi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=ikKxu2QdHy8",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/ikKxu2QdHy8",
+  "imageUrl": "https://i.ytimg.com/vi/ikKxu2QdHy8/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=ikKxu2QdHy8"
+ },
+ {
+  "id": "dersaadet-y5",
+  "type": "video",
+  "title": "İstanbul enstantaneleri, 1926",
+  "description": "British Pathé'nin \"Living Paintings\" dizisinden; ara yazılarla eski başkentin liman ve sokak sahneleri. Cumhuriyet'in ilk yıllarında, başkent Ankara'ya taşındıktan sonraki İstanbul. Nokta yaklaşık.",
+  "lat": 41.0168,
+  "lng": 28.974,
+  "location": "İstanbul, Türkiye",
+  "year": 1926,
+  "dateLabel": "1926",
+  "photographer": "British Pathé",
+  "license": "British Pathé arşivi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=22x3WMezJoU",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/22x3WMezJoU",
+  "imageUrl": "https://i.ytimg.com/vi/22x3WMezJoU/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=22x3WMezJoU"
+ },
+ {
+  "id": "dersaadet-y6",
+  "type": "video",
+  "title": "İngiliz işgali, 1918–1919",
+  "description": "Tarihi film arşivi CriticalPast'ın yüklediği kısa kayıt: savaşın hemen ardından İstanbul'daki İngiliz birlikleri. Nokta yaklaşık.",
+  "lat": 41.0245,
+  "lng": 28.979,
+  "location": "İstanbul, Türkiye",
+  "year": 1918,
+  "dateLabel": "1918–1919",
+  "photographer": "CriticalPast",
+  "license": "CriticalPast arşivi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=vdSHrLy32R8",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/vdSHrLy32R8",
+  "imageUrl": "https://i.ytimg.com/vi/vdSHrLy32R8/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=vdSHrLy32R8"
+ },
+ {
+  "id": "dersaadet-y7",
+  "type": "video",
+  "title": "Eyüp ve Haliç, 1910 dolayı",
+  "description": "Yükleyicinin notuna göre Avusturya Film Arşivi'nden; ara yazılar Osmanlıcaya çevrilmiş. Film \"Kudsî Eyyüp\" ara yazısıyla açılıyor ve Eyüp mezarlığından Haliç manzarasıyla sürüyor.",
+  "lat": 41.0492,
+  "lng": 28.9363,
+  "location": "İstanbul, Türkiye",
+  "year": 1910,
+  "dateLabel": "1910 dolayı",
+  "photographer": "Avusturya Film Arşivi (yükleyen: Bahriye)",
+  "license": "YouTube yüklemesi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=pvpgwXmqOxY",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/pvpgwXmqOxY",
+  "imageUrl": "https://i.ytimg.com/vi/pvpgwXmqOxY/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=pvpgwXmqOxY"
+ },
+ {
+  "id": "dersaadet-y8",
+  "type": "video",
+  "title": "Sakin bir gün, renklendirilmiş",
+  "description": "Yükleyiciye göre tarihi kesin bilinmeyen, muhtemelen 1910–1917 arasına ait görüntüler; tarihi yapılar ve sakin sokaklar. Renkler sonradan eklenmiştir, özgün değildir. Nokta yaklaşık.",
+  "lat": 41.0068,
+  "lng": 28.9772,
+  "location": "İstanbul, Türkiye",
+  "year": 1910,
+  "dateLabel": "1910–1917 (?)",
+  "photographer": "Derleme ve renklendirme: Fırat Gökdemir",
+  "license": "YouTube yüklemesi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=v0oa_8Fki_8",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/v0oa_8Fki_8",
+  "imageUrl": "https://i.ytimg.com/vi/v0oa_8Fki_8/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=v0oa_8Fki_8"
+ },
+ {
+  "id": "dersaadet-y9",
+  "type": "video",
+  "title": "İstanbul'da güzel bir gün, 1923 dolayı",
+  "description": "Yükleyicinin açıklamasına göre vapurlar, terziler, kitap okuyanlar ve sokakta koşturan çocuklar. Renklendirme sonradan yapılmıştır. Nokta yaklaşık.",
+  "lat": 41.016,
+  "lng": 28.9705,
+  "location": "İstanbul, Türkiye",
+  "year": 1923,
+  "dateLabel": "1923 dolayı",
+  "photographer": "Derleme ve renklendirme: Fırat Gökdemir",
+  "license": "YouTube yüklemesi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=Pejti3plPAg",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/Pejti3plPAg",
+  "imageUrl": "https://i.ytimg.com/vi/Pejti3plPAg/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=Pejti3plPAg"
+ },
+ {
+  "id": "dersaadet-y10",
+  "type": "video",
+  "title": "Fransız arşivinden 1919 İstanbul'u",
+  "description": "Yükleyiciye göre bir Fransız arşivinden alınıp renklendirilmiş 1919 görüntüleri. Özgün kaynağın künyesi videoda ayrıntılı verilmiyor; renkler sonradan eklenmiştir. Nokta yaklaşık.",
+  "lat": 41.03,
+  "lng": 28.9758,
+  "location": "İstanbul, Türkiye",
+  "year": 1919,
+  "dateLabel": "1919",
+  "photographer": "Fransız arşivinden (yükleyen: Hasanoğlan Köy Enstitüsü)",
+  "license": "YouTube yüklemesi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=kGfp8OmGE0M",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/kGfp8OmGE0M",
+  "imageUrl": "https://i.ytimg.com/vi/kGfp8OmGE0M/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=kGfp8OmGE0M"
+ },
+ {
+  "id": "dersaadet-y11",
+  "type": "video",
+  "title": "Avusturya Film Arşivi'nden İstanbul",
+  "description": "Yükleyiciye göre Avusturya Film Arşivi'nden 1920 dolayına ait sokak ve liman görüntüleri. Nokta yaklaşık.",
+  "lat": 41.0215,
+  "lng": 28.9695,
+  "location": "İstanbul, Türkiye",
+  "year": 1920,
+  "dateLabel": "1920 dolayı",
+  "photographer": "Avusturya Film Arşivi (yükleyen: Fırat Gökdemir)",
+  "license": "YouTube yüklemesi",
+  "locationApproximate": true,
+  "tags": [
+   "Videolar",
+   "İstanbul"
+  ],
+  "videoUrl": "https://www.youtube.com/watch?v=EIlRFrEVywc",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/EIlRFrEVywc",
+  "imageUrl": "https://i.ytimg.com/vi/EIlRFrEVywc/hqdefault.jpg",
+  "sourceUrl": "https://www.youtube.com/watch?v=EIlRFrEVywc"
  }
 ]
