@@ -226,6 +226,329 @@ function windowMaterial(U) {
   return m;
 }
 
+/* Yollar, sokak dokusu, sokak seviyesinde yürüyüş ve tramvay */
+const RD = { list: [], hash: new Map(), cell: 40 };
+const RCLS = { P: { w: 10, col: 0x8f8472 }, S: { w: 8.5, col: 0x938775 }, T: { w: 7, col: 0x998c78 }, R: { w: 5.5, col: 0x9f927d }, W: { w: 6, col: 0xa89b84 }, F: { w: 2.6, col: 0xaa9d86 }, V: { w: 4, col: 0x9f927d } };
+const toScene = (mx, my) => [mx - Wm / 2, -(my - Hm / 2)];
+function decodeRoads() {
+  const R = window.ROADS; if (!R) return;
+  for (const s of R.w.split('|')) {
+    const a = s.split(' '), c = a[0], n = +a[1]; let x = +a[2], y = +a[3]; const pts = [toScene(x, y)];
+    for (let i = 4; i < a.length; i += 2) { x += +a[i]; y += +a[i + 1]; pts.push(toScene(x, y)); }
+    const hw = RCLS[c].w / 2, road = { c, n, name: R.n[n] || '', pts, hw };
+    RD.list.push(road);
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [ax, az] = pts[i], [bx, bz] = pts[i + 1], seg = [ax, az, bx, bz, hw, road];
+      const x0 = Math.floor((Math.min(ax, bx) - hw) / RD.cell), x1 = Math.floor((Math.max(ax, bx) + hw) / RD.cell), z0 = Math.floor((Math.min(az, bz) - hw) / RD.cell), z1 = Math.floor((Math.max(az, bz) + hw) / RD.cell);
+      for (let gx = x0; gx <= x1; gx++) for (let gz = z0; gz <= z1; gz++) { const k = gx * 100003 + gz; let l = RD.hash.get(k); if (!l) RD.hash.set(k, l = []); l.push(seg); }
+    }
+  }
+}
+function segDist(px, pz, s) { const dx = s[2] - s[0], dz = s[3] - s[1], L2 = dx * dx + dz * dz || 1e-9; let t = ((px - s[0]) * dx + (pz - s[1]) * dz) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t; const qx = s[0] + dx * t - px, qz = s[1] + dz * t - pz; return Math.sqrt(qx * qx + qz * qz); }
+/* yolun kenarına olan açıklık: negatif = yolun içinde */
+function roadClear(x, z, skip) { const l = RD.hash.get(Math.floor(x / RD.cell) * 100003 + Math.floor(z / RD.cell)); let m = 1e9; if (l) for (const s of l) { if (s[5] === skip) continue; const d = segDist(x, z, s) - s[4]; if (d < m) m = d; } return m; }
+
+/* ---- güzergahlar (yürüyüş ve tramvay) ---- */
+const ROUTE = { list: [], hash: new Map(), cell: 50 };
+function prepRoutes() {
+  for (const r of (window.ROUTES || [])) {
+    let pts = r.p.map(q => toScene(q[0], q[1])); const cum = [0];
+    const stopXY = (r.stops || []).map(st => { const tmp = { pts: r.p.map(q => toScene(q[0], q[1])) }; tmp.cum = [0]; for (let i = 1; i < tmp.pts.length; i++) tmp.cum.push(tmp.cum[i - 1] + Math.hypot(tmp.pts[i][0] - tmp.pts[i - 1][0], tmp.pts[i][1] - tmp.pts[i - 1][1])); tmp.L = tmp.cum[tmp.cum.length - 1]; const a = routeAt(tmp, st.u); return [a.x, a.z]; });
+    if (r.bridge) { // bugünkü köprü yerine modeldeki 1912 dubalı köprüden geç
+      const dn = [pts[0]]; for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1], [bx, bz] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 10)); for (let k = 1; k <= n; k++) dn.push([lerp(ax, bx, k / n), lerp(az, bz, k / n)]); } pts = dn;
+      let i0 = pts.findIndex(p => sdAt(p[0], p[1]) < 0), i1 = i0; while (i1 + 1 < pts.length && sdAt(pts[i1 + 1][0], pts[i1 + 1][1]) < 0) i1++;
+      if (i0 > 0) { const A = ll(41.0229, 28.9744), B = ll(41.0176, 28.9716), L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uz = (B[1] - A[1]) / L;
+        const pr = p => { const t = clamp((p[0] - A[0]) * ux + (p[1] - A[1]) * uz, 0, L); return [A[0] + ux * t, A[1] + uz * t, t]; };
+        const P0 = pr(pts[i0 - 1]), far = P0[2] < L / 2 ? B : A, rest = pts.slice(i1 + 1); while (rest.length > 1 && Math.hypot(rest[0][0] - far[0], rest[0][1] - far[1]) < 80) rest.shift();
+        const head = pts.slice(0, i0).filter(p => pr(p)[2] > 0 && pr(p)[2] < L ? Math.hypot(pr(p)[0] - p[0], pr(p)[1] - p[1]) > 30 : true);
+        pts = head.concat([[P0[0], P0[1]], far], rest);
+        const [yx, yz] = ll(41.01695, 28.97208); pts = pts.map(p => { const dx = p[0] - yx, dz = p[1] - yz, d = Math.hypot(dx, dz); return d < 78 ? [yx + dx / d * 78, yz + dz / d * 78] : p; }); } }
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const o = Object.assign({}, r, { pts, cum, L: cum[cum.length - 1] }); ROUTE.list.push(o);
+    o.stops = (r.stops || []).map((st, k) => { let bu = 0, bd = 1e18; for (let u = 0; u <= o.L; u += 2) { const a = routeAt(o, u), d = (a.x - stopXY[k][0]) ** 2 + (a.z - stopXY[k][1]) ** 2; if (d < bd) { bd = d; bu = u; } } return { n: st.n, u: bu }; });
+    for (let i = 0; i < pts.length - 1; i++) { const s = [pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], r.hw, o]; const g = ROUTE.cell;
+      for (let gx = Math.floor((Math.min(s[0], s[2]) - 40) / g); gx <= Math.floor((Math.max(s[0], s[2]) + 40) / g); gx++) for (let gz = Math.floor((Math.min(s[1], s[3]) - 40) / g); gz <= Math.floor((Math.max(s[1], s[3]) + 40) / g); gz++) { const k = gx * 100003 + gz; let l = ROUTE.hash.get(k); if (!l) ROUTE.hash.set(k, l = []); l.push(s); } }
+  }
+}
+function routeDist(x, z) { const l = ROUTE.hash.get(Math.floor(x / ROUTE.cell) * 100003 + Math.floor(z / ROUTE.cell)); let m = 1e9; if (l) for (const s of l) { const d = segDist(x, z, s) - s[4]; if (d < m) m = d; } return m; }
+function routeY(r, x, z) { const g = Math.max(hAt(x, z), .6) + .3; const B = r.bridge && BRIDGES.galata; if (!B) return g;
+  const dx = x - B.mx, dz = z - B.mz, t = Math.abs(dx * B.ux + dz * B.uz), l = Math.abs(-dx * B.uz + dz * B.ux); if (l > B.w / 2 + 2 || t > B.L / 2 + 25) return g;
+  return lerp(B.y, g, clamp((t - B.L / 2 + 5) / 30, 0, 1)) + .05; }
+function routeAt(r, u) { u = clamp(u, 0, r.L); let k = 1; while (k < r.cum.length - 1 && r.cum[k] < u) k++; const a = r.pts[k - 1], b = r.pts[k], L = r.cum[k] - r.cum[k - 1] || 1, t = (u - r.cum[k - 1]) / L; return { x: lerp(a[0], b[0], t), z: lerp(a[1], b[1], t), dx: (b[0] - a[0]) / L, dz: (b[1] - a[1]) / L }; }
+/* yumuşatılmış yön (köşelerde sert dönüş olmasın) */
+function routeDir(r, u, span) { const a = routeAt(r, u - span), b = routeAt(r, u + span), l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return [(b.x - a.x) / l, (b.z - a.z) / l]; }
+
+/* ---- yol yüzeyi ---- */
+function buildRoadMesh(scene) {
+  const P = [], C = [], col = new T.Color();
+  for (const r of RD.list) {
+    const hw = r.hw; col.setHex(RCLS[r.c].col);
+    for (let i = 0; i < r.pts.length - 1; i++) {
+      const [ax, az] = r.pts[i], [bx, bz] = r.pts[i + 1], L = Math.hypot(bx - ax, bz - az); if (L < .5) continue;
+      const nx = -(bz - az) / L * hw, nz = (bx - ax) / L * hw, n = Math.max(1, Math.ceil(L / 24));
+      for (let k = 0; k < n; k++) {
+        const x0 = lerp(ax, bx, k / n), z0 = lerp(az, bz, k / n), x1 = lerp(ax, bx, (k + 1) / n), z1 = lerp(az, bz, (k + 1) / n);
+        if (!inBox(x0, z0) || sdAt(x0, z0) < 0) continue;
+        if (ROUTE.list.length && routeDist(x0, z0) < 2.4 && routeDist(x1, z1) < 2.4) continue;
+        const y0 = Math.max(hAt(x0, z0), .6) + .25, y1 = Math.max(hAt(x1, z1), .6) + .25, sh = .92 + hash2(x0, z0) * .1;
+        const q = [[x0 - nx, y0, z0 - nz], [x0 + nx, y0, z0 + nz], [x1 + nx, y1, z1 + nz], [x0 - nx, y0, z0 - nz], [x1 + nx, y1, z1 + nz], [x1 - nx, y1, z1 - nz]];
+        for (const v of q) { P.push(v[0], v[1], v[2]); C.push(col.r * sh, col.g * sh, col.b * sh); }
+      }
+    }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3));
+  const N = new Float32Array(P.length); for (let i = 1; i < N.length; i += 3) N[i] = 1; g.setAttribute('normal', new T.BufferAttribute(N, 3));
+  const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+  m.renderOrder = 1; scene.add(m); return P.length / 18;
+}
+
+/* ---- sokak cepheleri için doku ve malzeme ---- */
+function canvasTex(w, h, draw, rep) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new T.CanvasTexture(cv); if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; } t.anisotropy = 8; return t; }
+function cobbleTex() { return canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#6f6658'; c.fillRect(0, 0, w, h); const R = rng(3);
+  for (let y = 0; y < h; y += 13) for (let x = -(y / 13 % 2) * 8; x < w; x += 16) { const g = 95 + R() * 55 | 0, b = g - 12 - R() * 10 | 0; c.fillStyle = `rgb(${g + 8},${g},${b})`; c.beginPath(); c.ellipse(x + 8 + R() * 2, y + 6.5, 6.6 + R(), 5.2 + R(), R() * .4, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.ellipse(x + 6, y + 4.5, 3, 2, 0, 0, 7); c.fill(); } }, 1); }
+function slabTex() { return canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#9a9282'; c.fillRect(0, 0, w, h); const R = rng(9); for (let y = 0; y < h; y += 32) for (let x = 0; x < w; x += 42) { const g = 150 + R() * 30 | 0; c.fillStyle = `rgb(${g},${g - 6},${g - 18})`; c.fillRect(x + 1, y + 1, 40, 30); } }, 1); }
+const SIGN_WORDS = ['قهوه خانه', 'اجزاخانه', 'لوقانطه', 'بقال', 'ترزی', 'صحاف', 'صراف', 'قصاب', 'Café', 'Pharmacie', 'Modes', 'Tailleur', 'Librairie', 'Pâtisserie', 'Chapellerie', 'Photographie', 'Βιβλιοπωλείον', 'Հացագործ', 'Coiffeur', 'Horlogerie'];
+function signAtlas() { const N = SIGN_WORDS.length, cv = document.createElement('canvas'); cv.width = 512; cv.height = 64 * N; const c = cv.getContext('2d'), R = rng(21), bgs = ['#1d3b2a', '#4a1f1a', '#1f2a44', '#e9dfc6', '#2b2622', '#5a4524'];
+  SIGN_WORDS.forEach((w, i) => { const bg = bgs[i % bgs.length], light = bg === '#e9dfc6'; c.fillStyle = bg; c.fillRect(0, i * 64, 512, 64); c.strokeStyle = light ? '#3b2f22' : '#c9a85a'; c.lineWidth = 4; c.strokeRect(6, i * 64 + 6, 500, 52); c.fillStyle = light ? '#2b2018' : '#e8d39a'; c.font = (/[؀-ۿ]/.test(w) ? '600 40px serif' : 'italic 600 38px Georgia, serif'); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(w, 256, i * 64 + 34); });
+  const t = new T.CanvasTexture(cv); t.anisotropy = 8; return { t, N }; }
+
+class FB { /* cephe birleştirici: konum, normal, renk ve cephe öznitelikleri */
+  constructor() { this.p = []; this.n = []; this.c = []; this.f = []; this.fac = [0, 0, 0, 0]; }
+  add(geo, m, color) { const pos = geo.attributes.position, nor = geo.attributes.normal, nm = new T.Matrix3().getNormalMatrix(m), v = new T.Vector3(), col = new T.Color(color);
+    for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m); this.p.push(v.x, v.y, v.z); v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); this.n.push(v.x, v.y, v.z); this.c.push(col.r, col.g, col.b); this.f.push(...this.fac); } }
+  geometry() { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('fac', new T.Float32BufferAttribute(this.f, 4)); return g; }
+}
+function fpart(b, fr, kind, sx, sy, sz, x, y, z, col, ry, rx) { _e.set(rx || 0, ry || 0, 0); _q.setFromEuler(_e); _m.compose(new T.Vector3(x, y, z), _q, new T.Vector3(sx, sy, sz)); _m.premultiply(fr); b.add(PRIM[kind], _m, col); }
+/* fac: x=tip (1 kagir apartman, 2 ahşap, 3 kagir alçak), y=kat yüksekliği, z=zemin kotu, w=tohum (+10 ise zemin katta dükkan) */
+function facadeMaterial() {
+  const m = new T.MeshLambertMaterial({ vertexColors: true });
+  m.onBeforeCompile = sh => { sh.uniforms.uLit = LIT_U.lit;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 fac; varying vec4 vFac; varying vec3 vWp; varying vec3 vWn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFac=fac; vWp=(modelMatrix*vec4(position,1.)).xyz; vWn=normalize(mat3(modelMatrix)*normal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vFac; varying vec3 vWp; varying vec3 vWn; uniform float uLit;\nfloat h1(vec2 p){p=mod(p,vec2(61.,37.));return fract(sin(dot(p,vec2(1.9898,7.233)))*4375.85453);}').replace('#include <color_fragment>', `#include <color_fragment>
+      float glow=0.;
+      if(vFac.x>.5 && abs(vWn.y)<.35){
+        float ty=vFac.x; float fh=vFac.y; float hgt=vWp.y-vFac.z; float seed=mod(vFac.w,10.); bool shop=vFac.w>=10.;
+        float u=dot(vWp.xz,vec2(-vWn.z,vWn.x));
+        float gH = ty<1.5 ? 4.6 : 3.1;
+        float bay = ty<1.5 ? 3.1 : (ty<2.5 ? 2.5 : 3.4);
+        float bu=fract(u/bay+seed*.37), bi=mod(floor(u/bay+seed*.37),61.);
+        vec3 c=diffuseColor.rgb;
+        if(ty>1.5 && ty<2.5){ c*=.9+.1*step(.12,fract(hgt/.24)); }
+        if(hgt<.35) c*=.62;
+        if(hgt<gH){
+          if(shop){ float gl=step(.1,bu)*step(bu,.9)*step(.25,hgt)*step(hgt,gH-1.05); float fr=step(.08,bu)*step(bu,.92)*step(.18,hgt)*step(hgt,gH-.95)-gl;
+            c=mix(c,vec3(.25,.18,.12),fr); c=mix(c,vec3(.09,.10,.11)+.06*h1(vec2(bi,seed)),gl); glow=gl*step(.55,h1(vec2(bi,seed+3.)));
+            float dr=step(.38,bu)*step(bu,.62)*step(hgt,gH-1.0)*step(.7,h1(vec2(bi,seed+7.))); c=mix(c,vec3(.2,.13,.08),dr); }
+          else { float w=step(.32,bu)*step(bu,.68)*step(1.1,hgt)*step(hgt,gH-.6); c=mix(c,vec3(.1,.1,.11),w); }
+        } else {
+          float fl=floor((hgt-gH)/fh), fy=fract((hgt-gH)/fh);
+          if(ty<1.5||ty>2.5){ c*=1.-.28*(1.-step(.06,fy)); }
+          float ww = ty<1.5 ? .36 : .3;
+          float w=step(.5-ww/2.,bu)*step(bu,.5+ww/2.)*step(.22,fy)*step(fy,.86);
+          float fr=step(.5-ww/2.-.05,bu)*step(bu,.5+ww/2.+.05)*step(.17,fy)*step(fy,.9)-w;
+          vec3 frc = ty>1.5&&ty<2.5 ? vec3(.86,.83,.74) : c*1.18;
+          c=mix(c,frc,fr*.85);
+          float lat = (ty>1.5&&ty<2.5&&h1(vec2(bi,fl+seed))>.72) ? step(.5,fract(bu*7.))*step(.5,fract(fy*6.)) : 0.;
+          vec3 gc = mix(vec3(.08,.09,.1),vec3(.42,.32,.2),lat);
+          if(ty>1.5&&ty<2.5&&h1(vec2(bi+9.,seed))>.6){ float shu=(step(.5-ww/2.-.17,bu)*step(bu,.5-ww/2.-.03)+step(.5+ww/2.+.03,bu)*step(bu,.5+ww/2.+.17))*step(.22,fy)*step(fy,.86); c=mix(c,vec3(.22,.33,.24),shu); }
+          c=mix(c,gc,w); glow=w*step(.6,h1(vec2(bi*3.1,fl+seed)))*(1.-lat*.5);
+          if(ty<1.5){ float ped=step(.5-ww/2.-.07,bu)*step(bu,.5+ww/2.+.07)*step(.9,fy)*step(fy,.96); c=mix(c,c*1.25,ped); }
+        }
+        diffuseColor.rgb=c;
+      }`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.74,.42)*glow*uLit*.95;'); };
+  return m;
+}
+
+/* ---- ayrıntılı sokak dokusu ---- */
+const STREET = { active: false };
+function buildCorridors(scene) {
+  if (!ROUTE.list.length) return { n: 0 };
+  const fb = new FB(), plain = new Builder(), R = rng(1912), signs = [], lamps = [], people = [], carts = [];
+  const stone = [0xd8cdb6, 0xcfc2a6, 0xe0d6c2, 0xc9b99a, 0xd6c3a1, 0xbfb4a3, 0xd9c7b0, 0xc8b8a8, 0xe3d8bf];
+  const woodC = [0x7a6450, 0x8c7660, 0x6b5646, 0x9a8468, 0xb59e78, 0x8e5e4a, 0xa9a08a, 0x7f8c84, 0xc1ab84, 0x6e5a4c, 0xb98f6e];
+  const roofC = [0xa2573d, 0x9a5c44, 0x8a4c3a, 0x93604c, 0xab6a4c, 0x7b4a3c];
+  const awnC = [0x8a2e26, 0x2f5a3a, 0xc9b98a, 0x3a4a6a, 0x9a6a2a, 0xe0d3b0, 0x6a2a3a];
+  const placed = [];
+  const okSpot = (x, z, r) => { for (const p of placed) { const dx = p[0] - x, dz = p[1] - z; if (dx * dx + dz * dz < (r + p[2]) * (r + p[2])) return false; } return true; };
+  const ph = new Map(); const phk = (x, z) => Math.floor(x / 30) * 100003 + Math.floor(z / 30);
+  const okSpot2 = (x, z, r) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = ph.get(phk(x + a * 30, z + b * 30)); if (l) for (const p of l) { const dx = p[0] - x, dz = p[1] - z; if (dx * dx + dz * dz < (r + p[2]) * (r + p[2])) return false; } } return true; };
+  const addSpot = (x, z, r) => { const k = phk(x, z); let l = ph.get(k); if (!l) ph.set(k, l = []); l.push([x, z, r]); };
+  const pave = { p: [], uv: [], n: [] }, walk = { p: [], uv: [], n: [] }, rails = new Builder(), wires = new Builder();
+  const doneH = new Map(), DC = 20, doneSegs = [];
+  const covered = (x, z) => { const l = doneH.get(Math.floor(x / DC) * 100003 + Math.floor(z / DC)); if (l) for (const sg of l) if (segDist(x, z, sg) < sg[4] + 4) return true; return false; };
+  const markDone = r => { for (let i = 0; i < r.pts.length - 1; i++) { const sg = [r.pts[i][0], r.pts[i][1], r.pts[i + 1][0], r.pts[i + 1][1], r.hw]; for (let gx = Math.floor((Math.min(sg[0], sg[2]) - 12) / DC); gx <= Math.floor((Math.max(sg[0], sg[2]) + 12) / DC); gx++) for (let gz = Math.floor((Math.min(sg[1], sg[3]) - 12) / DC); gz <= Math.floor((Math.max(sg[1], sg[3]) + 12) / DC); gz++) { const k = gx * 100003 + gz; let l = doneH.get(k); if (!l) doneH.set(k, l = []); l.push(sg); } } };
+  const quad = (o, a, b, c, d, ua, ub, va, vb) => { for (const [v, uu, vv] of [[a, ua, va], [b, ua, vb], [c, ub, vb], [a, ua, va], [c, ub, vb], [d, ub, va]]) { o.p.push(v[0], v[1], v[2]); o.uv.push(uu, vv); o.n.push(0, 1, 0); } };
+  const order = ROUTE.list.slice().sort((a, b) => b.tram - a.tram);
+  for (const r of order) {
+    const hw = r.hw, sw = 2.4, step = 4;
+    // kaldırım taşı yol ve iki yanda kaldırım
+    for (let u = 0; u < r.L; u += step) {
+      const a = routeAt(r, u), b = routeAt(r, Math.min(r.L, u + step)); if (sdAt(a.x, a.z) < -2 && !r.bridge) continue;
+      const nx = -a.dz, nz = a.dx, mx = -b.dz, mz = b.dx, ya = Math.max(hAt(a.x, a.z), .6) + .3, yb = Math.max(hAt(b.x, b.z), .6) + .3;
+      if (r.bridge && sdAt(a.x, a.z) < 0) continue;
+      const dup = covered(a.x, a.z);
+      if (!dup) quad(pave, [a.x - nx * hw, ya, a.z - nz * hw], [a.x + nx * hw, ya, a.z + nz * hw], [b.x + mx * hw, yb, b.z + mz * hw], [b.x - mx * hw, yb, b.z - mz * hw], u / 2.6, (u + step) / 2.6, 0, hw * 2 / 2.6);
+      if (!dup) for (const s of [-1, 1]) { const i0 = hw, i1 = hw + sw; quad(walk, [a.x + s * nx * i0, ya + .16, a.z + s * nz * i0], [a.x + s * nx * i1, ya + .16, a.z + s * nz * i1], [b.x + s * mx * i1, yb + .16, b.z + s * mz * i1], [b.x + s * mx * i0, yb + .16, b.z + s * mz * i0], u / 2.4, (u + step) / 2.4, 0, sw / 2.4); }
+      if (r.tram) for (const off of [-.72, .72]) { const L = Math.hypot(b.x - a.x, b.z - a.z), fr = frame((a.x + b.x) / 2 + nx * off, (ya + yb) / 2 + .1, (a.z + b.z) / 2 + nz * off, Math.atan2(-a.dz, a.dx)); part(rails, fr, 'box', L + .3, .07, .1, 0, 0, 0, 0x3a3631); }
+    }
+    // cepheler
+    for (const s of [-1, 1]) {
+      let u = R() * 4;
+      while (u < r.L) {
+        const sty = r.style, pera = sty === 'pera', shore = sty === 'shore';
+        const type = pera ? (R() < .78 ? 1 : 2) : shore ? (R() < .45 ? 1 : 2) : (R() < .72 ? 2 : 3);
+        const fw = type === 1 ? 9 + R() * 7 : type === 2 ? 6.5 + R() * 4.5 : 8 + R() * 6, dep = type === 1 ? 13 + R() * 5 : 9 + R() * 4;
+        const a = routeAt(r, u + fw / 2), [dx, dz] = routeDir(r, u + fw / 2, fw / 2), nx = -dz * s, nz = dx * s;
+        const off = hw + sw + dep / 2 + .05, cx = a.x + nx * off, cz = a.z + nz * off;
+        u += fw + (R() < .08 ? 3 + R() * 6 : .15);
+        if (covered(a.x, a.z) || !inBox(cx, cz) || sdAt(cx, cz) < dep / 2 + 2 || sdAt(a.x + nx * (hw + sw + 1), a.z + nz * (hw + sw + 1)) < 1) continue;
+        if (isExcl(cx, cz) || isExcl(a.x + nx * (hw + sw + 1), a.z + nz * (hw + sw + 1))) continue;
+        let blocked = false; const rot = Math.atan2(-dz, dx);
+        for (const p of [-.48, 0, .48]) for (const q of [-.48, 0, .48]) { const px = cx + dx * p * fw + nx * q * dep, pz = cz + dz * p * fw + nz * q * dep, rd = routeDist(px, pz); if (rd < sw - .4 || (roadClear(px, pz, null) < 0 && rd > 1)) { blocked = true; break; } }
+        if (blocked || !okSpot2(cx, cz, Math.min(fw, dep) * .45)) continue;
+        addSpot(cx, cz, Math.min(fw, dep) * .45); placed.length = 0;
+        const gy = Math.min(hAt(a.x + nx * (hw + sw), a.z + nz * (hw + sw)), hAt(cx, cz)), y0 = Math.max(gy, .6) + .3;
+        const fr = frame(cx, y0, cz, rot + (s < 0 ? Math.PI : 0)); // yerel +z sokağa bakar
+        const shop = R() < (pera ? .85 : .6), seed = Math.floor(R() * 9), floors = type === 1 ? 3 + Math.floor(R() * 3) : type === 2 ? 1 + Math.floor(R() * 2) : 1;
+        const gH = type === 1 ? 4.6 : 3.1, fh = type === 1 ? 3.7 : 3.0, H = gH + floors * fh, wc = type === 2 ? woodC[R() * woodC.length | 0] : stone[R() * stone.length | 0];
+        fb.fac = [type, fh, y0, seed + (shop ? 10 : 0)];
+        fpart(fb, fr, 'box', fw, H + 3, dep, 0, -3, 0, wc);
+        if (type === 2) { // cumba
+          const cw = fw * (.5 + R() * .25); fpart(fb, fr, 'box', cw, H - gH - .2, .95, 0, gH + .1, dep / 2 + .45, wc);
+        }
+        fb.fac = [0, 0, 0, 0];
+        if (type === 1) { fpart(fb, fr, 'box', fw + .5, .55, dep + .5, 0, H, 0, 0xcfc3aa); for (let f = 0; f < floors; f++) if (R() < .55) { const bw = fw * (.3 + R() * .3); fpart(fb, fr, 'box', bw, .16, .95, 0, gH + f * fh, dep / 2 + .45, 0xbfb29a); fpart(fb, fr, 'box', bw, .95, .05, 0, gH + f * fh + .16, dep / 2 + .9, 0x262422); }
+          if (R() < .6) fpart(fb, fr, 'hip', fw * 1.02, 2.2, dep * 1.02, 0, H + .55, 0, R() < .4 ? 0x6f777b : roofC[R() * roofC.length | 0]); }
+        else fpart(fb, fr, 'hip', fw * 1.18, 2.4 + R() * 1.2, dep * 1.15 + (type === 2 ? 1 : 0), 0, H, type === 2 ? .45 : 0, roofC[R() * roofC.length | 0]);
+        if (shop) {
+          if (R() < .7) { const aw = fw * .86; fpart(fb, fr, 'box', aw, .07, 1.7, 0, gH - .65, dep / 2 + .8, awnC[R() * awnC.length | 0], 0, .32); }
+          if (R() < .75) { const m4 = new T.Matrix4().compose(new T.Vector3(0, gH - .25 + (type === 1 ? .15 : 0), dep / 2 + .06), new T.Quaternion(), new T.Vector3(Math.min(fw * .7, 5.5), .62, 1)).premultiply(fr); signs.push([m4, R() * SIGN_WORDS.length | 0]); }
+        }
+      }
+    }
+    // fenerler, insanlar, faytonlar
+    for (let u = 6; u < r.L; u += 26) for (const s of [-1, 1]) { const a = routeAt(r, u + (s > 0 ? 13 : 0)); const x = a.x - a.dz * s * (hw + .5), z = a.z + a.dx * s * (hw + .5); if (inBox(x, z) && sdAt(x, z) > 1 && !covered(a.x, a.z)) lamps.push([x, Math.max(hAt(x, z), .6) + .45, z]); }
+    for (let u = 2; u < r.L; u += 3.5) for (const s of [-1, 1]) { if (R() > .42) continue; const a = routeAt(r, u), off = hw + .5 + R() * (sw - .8); const x = a.x - a.dz * s * off, z = a.z + a.dx * s * off; if (!inBox(x, z) || sdAt(x, z) < 1 || covered(a.x, a.z)) continue; people.push({ r, u, s, off, v: R() < .55 ? (R() < .5 ? -1 : 1) * (.9 + R() * .6) : 0, k: R() }); }
+    for (let u = 30; u < r.L; u += 140 + R() * 120) { const s = R() < .5 ? -1 : 1; carts.push({ r, u, s, v: s * (2.2 + R() * 1.3) }); }
+    if (r.tram) { // katener direkleri ve tel
+      let prev = null;
+      for (let u = 0; u < r.L; u += 34) { const a = routeAt(r, u), x = a.x - a.dz * (hw + .2), z = a.z + a.dx * (hw + .2); if (!inBox(x, z) || (sdAt(x, z) < 0 && !r.bridge)) { prev = null; continue; } const y = routeY(r, x, z), f = frame(x, y, z, 0);
+        part(wires, f, 'cyl', .14, 7.4, .14, 0, 0, 0, 0x2a2a2a); const cx = a.x, cz = a.z, cy = routeY(r, cx, cz) + 6.1;
+        const L = Math.hypot(cx - x, cz - z); part(wires, frame((x + cx) / 2, y + 6.9, (z + cz) / 2, Math.atan2(-(cz - z), cx - x)), 'box', L, .06, .06, 0, 0, 0, 0x2a2a2a);
+        if (prev) { const L2 = Math.hypot(cx - prev[0], cz - prev[2]); part(wires, frame((cx + prev[0]) / 2, (cy + prev[1]) / 2, (cz + prev[2]) / 2, Math.atan2(-(cz - prev[2]), cx - prev[0])), 'box', L2, .025, .025, 0, 0, 0, 0x1a1a1a); }
+        prev = [cx, cy, cz]; }
+    }
+    markDone(r);
+  }
+  const mkUV = (o, tex, rough) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.uv, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(o.n, 3)); const m = new T.Mesh(g, new T.MeshLambertMaterial({ map: tex, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 })); m.renderOrder = 1; scene.add(m); return m; };
+  mkUV(pave, cobbleTex()); mkUV(walk, slabTex());
+  scene.add(rails.mesh(new T.MeshLambertMaterial({ vertexColors: true })), wires.mesh(new T.MeshLambertMaterial({ vertexColors: true })));
+  const fmesh = new T.Mesh(fb.geometry(), facadeMaterial()); scene.add(fmesh);
+  // tabelalar
+  const at = signAtlas(), sp = [], suv = [], sn = [];
+  for (const [m4, w] of signs) { const v0 = 1 - (w + 1) / at.N + .004, v1 = 1 - w / at.N - .004; const cs = [[-.5, -.5, 0, 0, v0], [.5, -.5, 0, 1, v0], [.5, .5, 0, 1, v1], [-.5, -.5, 0, 0, v0], [.5, .5, 0, 1, v1], [-.5, .5, 0, 0, v1]];
+    const nrm = new T.Vector3(0, 0, 1).transformDirection(m4); for (const c of cs) { const v = new T.Vector3(c[0], c[1], c[2]).applyMatrix4(m4); sp.push(v.x, v.y, v.z); suv.push(c[3], c[4]); sn.push(nrm.x, nrm.y, nrm.z); } }
+  { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(sp, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(suv, 2)); g.setAttribute('normal', new T.Float32BufferAttribute(sn, 3)); scene.add(new T.Mesh(g, new T.MeshLambertMaterial({ map: at.t, side: T.DoubleSide }))); }
+  // gaz lambaları
+  { const pole = new T.InstancedMesh(new T.CylinderGeometry(.06, .09, 3.6, 6).translate(0, 1.8, 0), new T.MeshLambertMaterial({ color: 0x24262a }), lamps.length), lan = new T.InstancedMesh(new T.CylinderGeometry(.2, .12, .42, 6).translate(0, 3.82, 0), new T.MeshLambertMaterial({ color: 0xd8cfb4, emissive: 0xffc870, emissiveIntensity: 0 }), lamps.length), m4 = new T.Matrix4();
+    lamps.forEach((p, i) => { m4.makeTranslation(p[0], p[1], p[2]); pole.setMatrixAt(i, m4); lan.setMatrixAt(i, m4); }); pole.frustumCulled = lan.frustumCulled = false; scene.add(pole, lan); STREET.lampMat = lan.material; }
+  // insanlar
+  const NP = people.length, body = new T.InstancedMesh(new T.CylinderGeometry(.2, .3, 1.32, 7).translate(0, .66, 0), new T.MeshLambertMaterial({}), NP), head = new T.InstancedMesh(new T.SphereGeometry(.13, 8, 6).translate(0, 1.47, 0), new T.MeshLambertMaterial({}), NP), hat = new T.InstancedMesh(new T.CylinderGeometry(.1, .12, .16, 8).translate(0, 1.64, 0), new T.MeshLambertMaterial({}), NP);
+  const cloth = [0x2a2a30, 0x3a3228, 0x4a3a2a, 0x22262e, 0x5a4636, 0x1e1e22, 0x6a6258, 0x7a2e26, 0x2f3a4a, 0x8a7a62], col = new T.Color();
+  people.forEach((p, i) => { const c = hash2(i, 7); body.setColorAt(i, col.setHex(c < .18 ? 0x1b1b1f : cloth[i % cloth.length])); head.setColorAt(i, col.setHex([0xc79b7c, 0xb08466, 0xd9ad8c, 0x9a7056][i % 4])); hat.setColorAt(i, col.setHex(c < .18 ? 0x1b1b1f : c < .7 ? 0xa3221c : c < .85 ? 0x1c1c1c : 0xe6e0d0)); p.hide = c < .18 ? 0 : c > .93 ? 1 : 0; });
+  body.frustumCulled = head.frustumCulled = hat.frustumCulled = false; scene.add(body, head, hat);
+  // faytonlar
+  const NC = carts.length, cab = new T.InstancedMesh(new T.BoxGeometry(2.6, 1.6, 1.5).translate(-.6, 1.25, 0), new T.MeshLambertMaterial({ color: 0x1f1c1a }), NC), horse = new T.InstancedMesh(new T.BoxGeometry(1.9, 1.15, .55).translate(1.9, 1.05, 0), new T.MeshLambertMaterial({ color: 0x4a3324 }), NC), wheel = new T.InstancedMesh(new T.CylinderGeometry(.55, .55, 1.7, 10).rotateX(Math.PI / 2).translate(-.9, .55, 0), new T.MeshLambertMaterial({ color: 0x2a2420 }), NC);
+  cab.frustumCulled = horse.frustumCulled = wheel.frustumCulled = false; scene.add(cab, horse, wheel);
+  // tramvaylar
+  const trams = [], tg = tramGeo(), tmat = new T.MeshLambertMaterial({ vertexColors: true });
+  for (const r of ROUTE.list) if (r.tram) { const n = Math.max(2, Math.round(r.L / 1400)); for (let i = 0; i < n; i++) { const m = new T.Mesh(tg, tmat); scene.add(m); trams.push({ r, m, u: r.L * (i + .5) / n, dir: i % 2 ? -1 : 1, wait: 0, stopI: -1 }); } }
+  const m4 = new T.Matrix4(), qq = new T.Quaternion(), e3 = new T.Euler(), v3 = new T.Vector3(), sc = new T.Vector3(1, 1, 1);
+  function update(dt, t, near) {
+    for (let i = 0; i < NP; i++) { const p = people[i]; if (p.v && near) { p.u += p.v * dt; if (p.u < 1 || p.u > p.r.L - 1) p.v = -p.v; }
+      const a = routeAt(p.r, p.u), x = a.x - a.dz * p.s * p.off, z = a.z + a.dx * p.s * p.off, y = routeY(p.r, x, z) + .16, bob = p.v ? Math.abs(Math.sin(t * 6 + p.k * 6)) * .05 : 0;
+      e3.set(0, Math.atan2(-a.dz, a.dx) + (p.v < 0 ? Math.PI : 0) + (p.v ? 0 : p.k * 6), 0); qq.setFromEuler(e3); m4.compose(v3.set(x, y + bob, z), qq, sc.set(1, .9 + p.k * .22, 1)); if (STREET.active && STREET.camP && (x - STREET.camP.x) ** 2 + (z - STREET.camP.z) ** 2 < 2.6) m4.scale(v3.set(0, 0, 0)); body.setMatrixAt(i, m4); head.setMatrixAt(i, m4); if (p.hide) m4.scale(v3.set(0, 0, 0)); hat.setMatrixAt(i, m4); }
+    body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = hat.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < NC; i++) { const c = carts[i]; if (near) { c.u += c.v * dt; if (c.u < 2 || c.u > c.r.L - 2) c.v = -c.v; } const a = routeAt(c.r, c.u), side = c.v > 0 ? -1 : 1, off = c.r.hw * .5, x = a.x - a.dz * side * off, z = a.z + a.dx * side * off;
+      e3.set(0, Math.atan2(-a.dz, a.dx) + (c.v < 0 ? Math.PI : 0), 0); qq.setFromEuler(e3); const nearC = STREET.active && STREET.camP && (x - STREET.camP.x) ** 2 + (z - STREET.camP.z) ** 2 < 30; m4.compose(v3.set(x, routeY(c.r, x, z) + .02, z), qq, nearC ? sc.set(0, 0, 0) : sc.set(1, 1, 1)); cab.setMatrixAt(i, m4); horse.setMatrixAt(i, m4); wheel.setMatrixAt(i, m4); }
+    cab.instanceMatrix.needsUpdate = horse.instanceMatrix.needsUpdate = wheel.instanceMatrix.needsUpdate = true;
+    for (const tr of trams) { if (tr.ride) continue; if (tr.wait > 0) tr.wait -= dt; else { tr.u += tr.dir * 5.2 * dt; if (tr.u > tr.r.L - 6) { tr.dir = -1; tr.wait = 12; } if (tr.u < 6) { tr.dir = 1; tr.wait = 12; } } placeTram(tr); }
+    if (STREET.lampMat) STREET.lampMat.emissiveIntensity = LIT_U.lit.value * 1.6;
+  }
+  function placeTram(tr) { const a = routeAt(tr.r, tr.u), [dx, dz] = routeDir(tr.r, tr.u, 4), y = routeY(tr.r, a.x, a.z) + .04; tr.m.position.set(a.x, y, a.z); tr.m.rotation.set(0, Math.atan2(-dz, dx) + (tr.dir < 0 ? Math.PI : 0), 0); }
+  STREET.trams = trams; STREET.placeTram = placeTram;
+  return { update, n: fb.p.length / 3 | 0, people: NP, signs: signs.length, trams: trams.length };
+}
+function tramGeo() { // 1914 dolayı tek vagonlu elektrikli tramvay: koyu kırmızı gövde, krem pencere bandı, makaslı troley
+  const b = new Builder(), f = frame(0, 0, 0, 0);
+  part(b, f, 'box', 9.4, 1.25, 2.3, 0, .55, 0, 0x7b2420); part(b, f, 'box', 8.2, 1.15, 2.2, 0, 1.8, 0, 0xe2d6b8);
+  for (let i = 0; i < 7; i++) part(b, f, 'box', .9, .9, 2.24, -3.3 + i * 1.1, 1.92, 0, 0x2a2c30);
+  for (const s of [-1, 1]) { part(b, f, 'box', .6, 1.15, 2.2, s * 4.4, 1.8, 0, 0x9a8a6a); part(b, f, 'box', .55, .9, 1.6, s * 4.4, 1.95, 0, 0x2a2c30); }
+  part(b, f, 'box', 9.6, .22, 2.45, 0, 2.95, 0, 0x5a1c18); part(b, f, 'box', 7.6, .25, 1.6, 0, 3.17, 0, 0x6a6058);
+  part(b, f, 'box', 6.5, .06, .06, -1.2, 5.6, 0, 0x222222, 0, 0); part(b, f, 'cyl', .05, 3.1, .05, 1.4, 3.3, 0, 0x222222, 0, 0, .95);
+  part(b, f, 'box', 7.5, .45, 2.0, 0, .1, 0, 0x1c1c1c);
+  return b.geometry();
+}
+
+/* ---- sokak seviyesinde gezinti ---- */
+function initStreetMode(app) {
+  const $ = id => document.getElementById(id); if (!ROUTE.list.length) { $('walkbtn').hidden = true; return null; }
+  const S = STREET; Object.assign(S, { active: false, r: null, u: 0, lat: 0, yaw: 0, pitch: -.04, mode: null, speed: 1, paused: false, look: null, keys: new Set() });
+  const menu = $('walkmenu'), list = $('walklist');
+  for (const kind of ['walk', 'tram']) { const h = document.createElement('h3'); h.textContent = kind === 'walk' ? 'Caddede yürü' : 'Tramvayla gez'; list.appendChild(h);
+    ROUTE.list.filter(r => (kind === 'walk' ? r.walk : r.tram)).forEach(r => { const b = document.createElement('button'); b.type = 'button'; b.className = 'wopt'; b.innerHTML = '<b>' + r.n + '</b><span>' + (kind === 'tram' ? r.line + ' · ' : '') + (r.L / 1000).toFixed(1).replace('.', ',') + ' km</span><em>' + r.d + '</em>'; b.onclick = () => enter(r, kind); list.appendChild(b); }); }
+  $('walkbtn').onclick = () => { menu.hidden = !menu.hidden; if (!menu.hidden) list.querySelector('button').focus(); };
+  $('walkclose').onclick = () => { menu.hidden = true; };
+  function enter(r, kind) {
+    menu.hidden = true; S.active = true; S.r = r; S.mode = kind; S.u = kind === 'tram' ? 20 : 8; S.lat = kind === 'tram' ? 0 : -r.hw + 1.1; S.pitch = -.03; S.paused = false; S.speed = 1;
+    const [dx, dz] = routeDir(r, S.u, 6); S.base = S.yaw = Math.atan2(-dz, dx); S.yawOff = 0;
+    if (kind === 'tram') { S.tram = S.trams.find(t => t.r === r) || null; if (S.tram) { S.tram.ride = true; S.tram.u = S.u; S.tram.dir = 1; S.tram.m.visible = false; } }
+    document.body.classList.add('street', kind === 'tram' ? 'on-tram' : 'on-walk'); $('sv-name').textContent = r.n; $('sv-sub').textContent = kind === 'tram' ? r.line : r.d;
+    $('sv-help').textContent = kind === 'tram' ? 'Sürükle: etrafa bak · Boşluk: dur / devam' : 'W/S ya da ↑↓: yürü · Shift: koş · A/D: yan adım · Sürükle: etrafa bak';
+    $('sv-pause').hidden = kind !== 'tram'; $('sv-speed').hidden = kind !== 'tram'; app.enterStreet(); update(0);
+  }
+  function exit() { if (!S.active) return; if (S.tram) { S.tram.ride = false; S.tram.m.visible = true; S.tram = null; } S.active = false; document.body.classList.remove('street', 'on-tram', 'on-walk'); app.exitStreet(S.r); }
+  $('sv-exit').onclick = exit; $('sv-pause').onclick = () => { S.paused = !S.paused; $('sv-pause').textContent = S.paused ? 'Devam' : 'Dur'; };
+  $('sv-speed').onclick = () => { S.speed = S.speed === 1 ? 2 : S.speed === 2 ? 4 : 1; $('sv-speed').textContent = S.speed + '×'; };
+  const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); S.keys.add(k); b.setPointerCapture(e.pointerId); }); const up = () => S.keys.delete(k); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up); };
+  hold('sv-fwd', 'f'); hold('sv-back', 'b');
+  const KM = { w: 'f', ArrowUp: 'f', s: 'b', ArrowDown: 'b', a: 'l', ArrowLeft: 'l', d: 'r', ArrowRight: 'r', q: 'tl', e: 'tr', Shift: 'run' };
+  addEventListener('keydown', e => { if (!S.active) return; if (e.key === 'Escape') { exit(); return; } if (e.key === ' ' && S.mode === 'tram') { $('sv-pause').click(); e.preventDefault(); return; } const k = KM[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) { S.keys.add(k); e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  addEventListener('keyup', e => { const k = KM[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) S.keys.delete(k); }, true);
+  S.pointer = { down(e) { S.look = { x: e.clientX, y: e.clientY }; }, move(e) { if (!S.look) return; S.yawOff -= (e.clientX - S.look.x) * .0042; S.pitch = clamp(S.pitch - (e.clientY - S.look.y) * .0036, -.9, .7); S.look.x = e.clientX; S.look.y = e.clientY; }, up() { S.look = null; },
+    wheel(e) { if (S.mode === 'walk') S.u = clamp(S.u - e.deltaY * .02, 1, S.r.L - 1); } };
+  // yakındaki fotoğraflar
+  const near = $('sv-near'); let lastNear = '';
+  function nearPhotos(x, z) { const out = []; for (const p of window.PHOTOS) { const [px, pz] = ll(p.lat, p.lon), d = Math.hypot(px - x, pz - z); if (d < 110) out.push([d, p]); } out.sort((a, b) => a[0] - b[0]); return out.slice(0, 4).map(o => o[1]); }
+  let stopShown = -1;
+  function update(dt) {
+    const S2 = S, r = S2.r; if (!S2.active) return;
+    if (S2.mode === 'walk') { const v = ((S2.keys.has('f') ? 1 : 0) - (S2.keys.has('b') ? 1 : 0)) * (S2.keys.has("run") ? 5 : 2.4); const fwdDir = Math.cos(S2.base - Math.atan2(-routeAt(r, S2.u).dz, routeAt(r, S2.u).dx)) >= 0 ? 1 : -1;
+      S2.u = clamp(S2.u + v * fwdDir * dt * (S2.keys.has('f') || S2.keys.has('b') ? 1 : 0) * 1, 1, r.L - 1); S2.lat = clamp(S2.lat + ((S2.keys.has("r") ? 1 : 0) - (S2.keys.has("l") ? 1 : 0)) * 1.4 * fwdDir * dt, -r.hw - 2, r.hw + 2); }
+    else if (S2.mode === 'tram' && !S2.paused) { let sp = 5.5 * S2.speed; const st = r.stops || []; for (const s of st) { const d = s.u - S2.u; if (d > 0 && d < 25) sp *= clamp(d / 25, .18, 1); }
+      if (S2.dwell > 0) { S2.dwell -= dt; sp = 0; } else { const nu = S2.u + sp * dt; for (let i = 0; i < st.length; i++) if (S2.u < st[i].u && nu >= st[i].u) { S2.dwell = 6 / S2.speed; stopShown = i; } S2.u = nu; }
+      if (S2.u > r.L - 8) { S2.u = r.L - 8; S2.paused = true; $('sv-pause').textContent = 'Devam'; S2.u = r.L - 8; S2.done = true; }
+      if (S2.done && !S2.paused) { S2.u = 20; S2.done = false; }
+      if (S2.tram) { S2.tram.u = S2.u; S2.tram.dir = 1; S2.placeTram(S2.tram); } }
+    if (S2.keys.has('tl')) S2.yawOff += dt * 1.2; if (S2.keys.has('tr')) S2.yawOff -= dt * 1.2;
+    if (S2.mode === 'tram') { const [ddx, ddz] = routeDir(r, S2.u, 12); const tgt = Math.atan2(-ddz, ddx); let d = tgt - S2.base; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; S2.base += d * Math.min(1, dt * 2.5); S2.yaw = S2.base + S2.yawOff; }
+    else { if (S2.keys.has('f') || S2.keys.has('b')) { const [ddx, ddz] = routeDir(r, S2.u, 8); let tgt = Math.atan2(-ddz, ddx); if (Math.cos(S2.base - tgt) < 0) tgt += Math.PI; let d = tgt - S2.base; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; S2.base += d * Math.min(1, dt * 2); } S2.yaw = S2.base + S2.yawOff; }
+    const a = routeAt(r, S2.u), nx = -a.dz, nz = a.dx, x = a.x + nx * S2.lat, z = a.z + nz * S2.lat, eye = S2.mode === 'tram' ? 2.75 : 1.62;
+    const gy = routeY(r, x, z) + (S2.mode === 'walk' && Math.abs(S2.lat) > r.hw ? .16 : 0);
+    if (S2.mode === 'tram') { // tramvayın önünde, ön sahanlıkta
+      const [dx, dz] = routeDir(r, S2.u, 4); app.cam.position.set(x + dx * 4.6, gy + eye, z + dz * 4.6); }
+    else app.cam.position.set(x, gy + eye, z);
+    const cp = Math.cos(S2.pitch); app.cam.lookAt(app.cam.position.x + Math.cos(S2.yaw) * cp, app.cam.position.y + Math.sin(S2.pitch), app.cam.position.z - Math.sin(S2.yaw) * cp);
+    app.cam.near = .25; app.cam.updateProjectionMatrix(); S2.camP = app.cam.position;
+    // ilerleme ve durak
+    if (S2.mode === 'tram') { const st = r.stops || []; let nxt = st.find(s => s.u > S2.u + 2); $('sv-sub').textContent = r.line + (nxt ? ' · Sıradaki durak: ' + nxt.n : ' · Son durak'); $('sv-prog').style.width = (S2.u / r.L * 100).toFixed(1) + '%'; }
+    else { $('sv-prog').style.width = (S2.u / r.L * 100).toFixed(1) + '%'; }
+    const np = nearPhotos(x, z), key = np.map(p => p.id).join(',');
+    if (key !== lastNear) { lastNear = key; near.innerHTML = ''; near.hidden = !np.length; for (const p of np) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nearb'; const th = p.v === 'yt' ? 'https://i.ytimg.com/vi/' + p.yt + '/mqdefault.jpg' : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(p.f) + '?width=160'; b.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="' + th + '"><span>' + (p.v ? '▶ ' : '') + p.t + '<i>' + p.y + '</i></span>'; b.onclick = () => window.__openPhoto && window.__openPhoto(p.id); near.appendChild(b); } }
+  }
+  return { update, exit, enter, S };
+}
+
 /* şehir dokusu: anıtlar, surlar, evler, ağaçlar */
 const C_ = { LEAD: 0x77868b, LEADD: 0x56646a, STONE: 0xd6cdb8, STONE2: 0xc4b9a2, MIN: 0xe6e0d0, TILE: 0xa8573b, BRICK: 0xa5644a, WALL: 0x9c907a, WHITE: 0xe9e3d4, SLATE: 0x4d545c, WOOD: 0x5a4636, IRON: 0x3b3d40, OCHRE: 0xc9a26a };
 const EXCL = new Map();
@@ -504,27 +827,48 @@ function wallTextures() {
 }
 const HOUSE = { wallMat: null };
 function buildHouses(scene, quality) {
-  const R = rng(1907), TILE_ = 230, list = [];
+  const R = rng(1907), list = [];
   const timber = [0x6b5442, 0x7c6652, 0x8a7764, 0x57483d, 0x97826b, 0x76604e, 0x8f7d6c, 0x66554a, 0xad926c, 0x8a5646, 0xc2b59f, 0x78838a, 0xa18c69, 0x5a4a3f];
   const stone = [0xd2c7b0, 0xc2b69f, 0xdad2c0, 0xab9f8a, 0xc9b69a, 0xcfc0a0, 0xb9b0a0, 0xd9c8a8];
   const roofs = [0xa2573d, 0x9a5c44, 0x8a4c3a, 0x93604c, 0xab6a4c, 0x7b4a3c, 0x9c5a40, 0x84584a, 0x70493d, 0xb06a48];
   const peraBox = (x, z) => { const lon = D.W + (x + Wm / 2) / D.KX, lat = D.S + (Hm / 2 - z) / D.KY; if (lon > 28.966 && lon < 28.996 && lat > 41.0205 && lat < 41.047) return .78; if (lon > 28.966 && lon < 28.981 && lat > 41.011 && lat < 41.019) return .6; if (lon > 29.018 && lon < 29.032 && lat > 40.983 && lat < 40.996) return .3; return .1; };
-  const px = 17, rowD = 15.5, street = 9.5, blockN = 7, unit = 2 * rowD + street;
-  for (let tz = -Hm / 2; tz < Hm / 2; tz += TILE_) for (let tx = -Wm / 2; tx < Wm / 2; tx += TILE_) {
-    const cxx = tx + TILE_ / 2, czz = tz + TILE_ / 2; if (densAt(cxx, czz) < .02 && densAt(tx, tz) < .02 && densAt(tx + TILE_, tz + TILE_) < .02) continue;
-    const pm = peraBox(cxx, czz), th = pm > .5 ? (hash2(Math.floor(tx / 900), Math.floor(tz / 900)) * .6 + .2) : hash2(tx * .013, tz * .017) * Math.PI, c = Math.cos(th), s = Math.sin(th), ext = TILE_ * .75;
-    for (let a = -ext; a < ext; a += px) { if (Math.floor((a + 1e4) / px) % blockN === 0) continue;
-      for (let v = -ext; v < ext; v += unit) for (let row = 0; row < 2; row++) {
-        const bq = v + row * rowD + rowD / 2 + (R() - .5) * 3, aq = a + (R() - .5) * 3, x = cxx + aq * c + bq * s, z = czz - aq * s + bq * c;
-        if (x < tx || x >= tx + TILE_ || z < tz || z >= tz + TILE_) continue;
-        const d = densAt(x, z); let p = d >= .2 ? Math.min(.97, d * 1.08) : d * .5; p *= quality;
-        if (R() > p) continue; if (sdAt(x, z) < 15 || greenAt(x, z) > .55 || isExcl(x, z)) continue;
-        const mas = R() < pm * (.5 + d * .6), y = hAt(x, z);
-        let w, dp, h, wc, rc, rh;
-        if (mas) { w = px * (.86 + R() * .1); dp = rowD * (.9 + R() * .08); h = (13 + R() * 11) * SC * (pm > .5 ? 1 : .8); wc = stone[R() * stone.length | 0]; rc = R() < .25 ? 0x7f8689 : roofs[R() * roofs.length | 0]; rh = (2 + R() * 2) * SC; }
-        else { w = px * (.62 + R() * .3); dp = rowD * (.62 + R() * .3); h = (6.5 + R() * 6) * SC * (.75 + d * .3); wc = timber[R() * timber.length | 0]; rc = roofs[R() * roofs.length | 0]; rh = (2.4 + R() * 2.2) * SC; }
-        list.push(x, y, z, th + (R() - .5) * (mas ? .06 : .3) + (R() < .2 ? Math.PI / 2 : 0), w, h, dp, wc, rc, rh);
-      } }
+  // dolu alan kaydı (ev ayak izleri çakışmasın)
+  const OC = 10, occ = new Map(), ok = (x, z, r) => { for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const l = occ.get((Math.floor(x / OC) + a) * 100003 + Math.floor(z / OC) + b); if (l) for (let i = 0; i < l.length; i += 3) { const dx = l[i] - x, dz = l[i + 1] - z, rr = l[i + 2] + r; if (dx * dx + dz * dz < rr * rr) return false; } } return true; };
+  const mark = (x, z, r) => { const k = Math.floor(x / OC) * 100003 + Math.floor(z / OC); let l = occ.get(k); if (!l) occ.set(k, l = []); l.push(x, z, r); };
+  const corridor = typeof routeDist === 'function' && ROUTE.list.length;
+  function tryHouse(x, z, rot, front, mas0, w, dp) {
+    const d = densAt(x, z); let p = d >= .2 ? Math.min(.98, d * 1.15) : d * .55; p *= quality; if (R() > p) return false;
+    if (sdAt(x, z) < 12 || greenAt(x, z) > .55 || isExcl(x, z)) return false;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    for (const [u, v] of [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5], [0, 0]]) { const px = x + c * u * w + s * v * dp, pz = z - s * u * w + c * v * dp; if (RD.list.length && roadClear(px, pz, null) < .3) return false; if (corridor && routeDist(px, pz) < 21) return false; }
+    const rad = Math.min(w, dp) * .5; if (!ok(x, z, rad)) return false; mark(x, z, rad);
+    const pm = peraBox(x, z), mas = mas0 !== undefined ? mas0 : R() < pm * (.5 + d * .6), y = hAt(x, z);
+    let h, wc, rc, rh;
+    if (mas) { h = (13 + R() * 11) * SC * (pm > .5 ? 1 : .8); wc = stone[R() * stone.length | 0]; rc = R() < .25 ? 0x7f8689 : roofs[R() * roofs.length | 0]; rh = (2 + R() * 2) * SC; }
+    else { h = (6.5 + R() * 6) * SC * (.75 + d * .3); wc = timber[R() * timber.length | 0]; rc = roofs[R() * roofs.length | 0]; rh = (2.4 + R() * 2.2) * SC; }
+    list.push(x, y, z, rot, w, h, dp, wc, rc, rh); return true;
+  }
+  if (RD.list.length) {
+    // 1) yol cepheleri: her yolun iki yanına, yola bakan bitişik nizam evler
+    for (const r of RD.list) { if (r.c === 'F' && R() < .5) continue; const setb = r.c === 'P' || r.c === 'S' ? 1.6 : .8;
+      for (let i = 0; i < r.pts.length - 1; i++) { const [ax, az] = r.pts[i], [bx, bz] = r.pts[i + 1], L = Math.hypot(bx - ax, bz - az); if (L < 8) continue;
+        const dx = (bx - ax) / L, dz = (bz - az) / L, rot = Math.atan2(-dz, dx);
+        for (const sd of [-1, 1]) { let u = R() * 3; const nx = -dz * sd, nz = dx * sd;
+          while (u < L - 4) { const pm = peraBox(ax, az), mas = R() < pm * .9, w = mas ? 11 + R() * 7 : 7 + R() * 5.5, dp = mas ? 14 + R() * 4 : 9 + R() * 4;
+            if (u + w > L + 2) break; const off = r.hw + setb + dp / 2, x = ax + dx * (u + w / 2) + nx * off, z = az + dz * (u + w / 2) + nz * off;
+            tryHouse(x, z, rot, true, mas, w * SC * .7, dp * SC * .7); u += w * SC * .7 + .4 + (R() < .1 ? 4 + R() * 6 : 0); } } } }
+    // 2) ada içleri: yollardan uzak boşluklara arka bahçeli evler
+    const st = 13;
+    for (let z = -Hm / 2; z < Hm / 2; z += st) for (let x = -Wm / 2; x < Wm / 2; x += st) { const xx = x + (R() - .5) * 6, zz = z + (R() - .5) * 6; if (densAt(xx, zz) < .25 || R() > .55) continue; if (roadClear(xx, zz, null) < 6) continue;
+      const rot = hash2(Math.floor(xx / 60), Math.floor(zz / 60)) * Math.PI; tryHouse(xx, zz, rot + (R() - .5) * .2, false, undefined, (8 + R() * 5) * SC * .7, (8 + R() * 4) * SC * .7); }
+  } else {
+    const TILE_ = 230, px = 17, rowD = 15.5, street = 9.5, blockN = 7, unit = 2 * rowD + street;
+    for (let tz = -Hm / 2; tz < Hm / 2; tz += TILE_) for (let tx = -Wm / 2; tx < Wm / 2; tx += TILE_) {
+      const cxx = tx + TILE_ / 2, czz = tz + TILE_ / 2; if (densAt(cxx, czz) < .02 && densAt(tx, tz) < .02 && densAt(tx + TILE_, tz + TILE_) < .02) continue;
+      const th = hash2(tx * .013, tz * .017) * Math.PI, c = Math.cos(th), s = Math.sin(th), ext = TILE_ * .75;
+      for (let a = -ext; a < ext; a += px) { if (Math.floor((a + 1e4) / px) % blockN === 0) continue;
+        for (let v = -ext; v < ext; v += unit) for (let row = 0; row < 2; row++) { const bq = v + row * rowD + rowD / 2, x = cxx + a * c + bq * s, z = czz - a * s + bq * c; if (x < tx || x >= tx + TILE_ || z < tz || z >= tz + TILE_) continue; tryHouse(x, z, th, false, undefined, px * .8, rowD * .8); } }
+    }
   }
   const N = list.length / 10, [tex, texLit] = wallTextures();
   const wallMat = new T.MeshLambertMaterial({ map: tex, emissiveMap: texLit, emissive: 0xffc27a, emissiveIntensity: 0 }), roofMat = new T.MeshLambertMaterial({});
@@ -551,7 +895,7 @@ function buildTrees(scene, quality) {
   for (let z = -Hm / 2 + 10; z < Hm / 2; z += st) for (let x = -Wm / 2 + 10; x < Wm / 2; x += st) {
     const xx = x + (R() - .5) * st, zz = z + (R() - .5) * st, g = greenAt(xx, zz), d = densAt(xx, zz);
     let p = 0; if (g > .5) p = Math.max(.5 * sstep(.25, .6, fbm(xx / 160, zz / 160) + .15), parkAt(xx, zz) * .42); else if (d > .15) p = .035 + (1 - d) * .05; else p = .02 * sstep(.45, .7, fbm(xx / 300 + 9, zz / 300));
-    if (R() > p * quality) continue; if (sdAt(xx, zz) < 10 || isExcl(xx, zz)) continue;
+    if (R() > p * quality) continue; if (sdAt(xx, zz) < 10 || isExcl(xx, zz)) continue; if (RD.list.length && roadClear(xx, zz, null) < 1.5) continue; if (ROUTE.list.length && routeDist(xx, zz) < 12) continue;
     const y = hAt(xx, zz); if (g > .5 && parkAt(xx, zz) < .3 && fbm(xx / 420 + 3, zz / 420 + 8) > .47 || (g <= .5 && R() < .25)) cyp.push(xx, y, zz, R()); else brd.push(xx, y, zz, R());
   }
   const mk = (geo, arr, cols, sx, sy) => { const n = arr.length / 4, m = new T.InstancedMesh(geo, new T.MeshLambertMaterial({}), n), m4 = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color();
@@ -729,11 +1073,16 @@ function start() {
     place();
   }
   function flyTo(x, z, dist) { goal.tx = x; goal.tz = z; goal.ty = Math.max(hAt(x, z), 0) + 30; goal.dist = dist; goal.az = view.az; goal.pol = clamp(view.pol, .9, 1.32); vel.x = vel.z = 0; zoomAcc = 0; tween = 1; interacted = true; tour = false; $('tour').setAttribute('aria-pressed', 'false'); document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
-  let photos = null;
+  let photos = null, today = null, street = null, corr = null;
+  let saved = null;
+  const APP = { cam, cvs, flyTo, dist: () => view.dist,
+    enterStreet() { stopAuto(); saved = Object.assign({}, view); vel.x = vel.z = 0; zoomAcc = 0; keys.clear(); held.clear(); if (photos) photos.close(); if (today) today.close(); scene.fog.near = 60; scene.fog.far = Math.max(1800, scene.fog.far * .25); cvs.focus({ preventScroll: true }); },
+    exitStreet(r) { const p = routeAt(r, STREET.u); applyTime(timeNow); view.tx = p.x; view.tz = p.z; view.ty = groundY(p.x, p.z) + 20; view.dist = 520; view.pol = 1.1; view.az = -STREET.yaw + Math.PI / 2; goal.tx = view.tx; goal.tz = view.tz; goal.ty = view.ty; goal.dist = 900; goal.pol = 1.05; goal.az = view.az; tween = 1; place(); } };
 
   const ptr = new Map(); let drag = null, two = null, hist = [];
   const setCur = c => { cvs.style.cursor = c; };
   cvs.addEventListener('pointerdown', e => {
+    if (STREET.active) { cvs.setPointerCapture(e.pointerId); STREET.pointer.down(e); return; }
     cvs.focus({ preventScroll: true }); cvs.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopAuto(); vel.x = vel.z = 0; zoomAcc = 0;
     if (ptr.size === 1) {
       const rot = e.button === 2 || e.button === 1 || e.ctrlKey || e.altKey || e.metaKey;
@@ -741,11 +1090,12 @@ function start() {
       else { const a = pick(e.clientX, e.clientY); drag = a ? { mode: 'grab', a } : { mode: 'screen' }; setCur('grabbing'); hist = [[performance.now(), view.tx, view.tz]]; }
     } else if (ptr.size === 2) { drag = null; const [p, q] = [...ptr.values()]; two = { d: Math.hypot(p.x - q.x, p.y - q.y), ang: Math.atan2(q.y - p.y, q.x - p.x), my: (p.y + q.y) / 2, mx: (p.x + q.x) / 2 }; }
   });
-  const endPtr = e => { if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
+  const endPtr = e => { if (STREET.active && STREET.pointer) STREET.pointer.up(e); if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
     if (drag && drag.mode === 'grab' && hist.length > 1) { const a = hist[0], b = hist[hist.length - 1], tt = (b[0] - a[0]) / 1000; if (tt > .01 && performance.now() - b[0] < 90) { vel.x = (b[1] - a[1]) / tt; vel.z = (b[2] - a[2]) / tt; const m = Math.hypot(vel.x, vel.z), mx = view.dist * 3; if (m > mx) { vel.x *= mx / m; vel.z *= mx / m; } } }
     if (ptr.size < 2) two = null; if (!ptr.size) { drag = null; setCur('grab'); } else if (ptr.size === 1) { const p = [...ptr.values()][0], a = pick(p.x, p.y); drag = a ? { mode: 'grab', a } : { mode: 'screen' }; hist = []; } };
   cvs.addEventListener('pointerup', endPtr); cvs.addEventListener('pointercancel', endPtr);
   cvs.addEventListener('pointermove', e => {
+    if (STREET.active) { STREET.pointer.move(e); return; }
     const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; lastInput = tNow;
     if (two && ptr.size >= 2) {
       const [a, b] = [...ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
@@ -763,14 +1113,14 @@ function start() {
     } else panScreen(-dx, -dy);
     tyFollow = true; place(); hist.push([performance.now(), view.tx, view.tz]); if (hist.length > 6) hist.shift();
   });
-  cvs.addEventListener('wheel', e => { e.preventDefault(); stopAuto(); vel.x = vel.z = 0;
+  cvs.addEventListener('wheel', e => { e.preventDefault(); if (STREET.active) { STREET.pointer.wheel(e); return; } stopAuto(); vel.x = vel.z = 0;
     let dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); if (e.ctrlKey) dy *= 2.5;
     zoomAcc = clamp(zoomAcc + clamp(dy, -300, 300) * .0017, -2.5, 2.5); zoomAnchor = pick(e.clientX, e.clientY) || zoomAnchor; }, { passive: false });
-  cvs.addEventListener('dblclick', e => { const p = pick(e.clientX, e.clientY); if (p) flyTo(p.x, p.z, Math.max(view.dist * .42, 260)); });
+  cvs.addEventListener('dblclick', e => { if (STREET.active) return; const p = pick(e.clientX, e.clientY); if (p) flyTo(p.x, p.z, Math.max(view.dist * .42, 260)); });
   cvs.addEventListener('contextmenu', e => e.preventDefault());
   setCur('grab');
   const KEYMAP = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', q: 'rotl', e: 'rotr', r: 'tiltup', f: 'tiltdn', '+': 'in', '=': 'in', '-': 'out', _: 'out' };
-  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  addEventListener('keydown', e => { if (STREET.active || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
     if (!$('photo') || $('photo').hidden || t === cvs || !/^Arrow/.test(e.key)) { const k = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) { if (!keys.has(k)) stopAuto(); keys.add(k); if (t === cvs || /^Arrow/.test(e.key)) e.preventDefault(); } } });
   addEventListener('keyup', e => { const k = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) keys.delete(k); });
   addEventListener('blur', () => { keys.clear(); held.clear(); });
@@ -794,11 +1144,14 @@ function start() {
   /* kurulum: adım adım, ekrana ilerleme yazarak */
   const steps = [], say = s => { $('loadmsg').textContent = s; };
   let ships, trains, water, sky, info = {};
+  steps.push(['Sokak ağı okunuyor', () => { decodeRoads(); prepRoutes(); }]);
   steps.push(['Arazi ve kıyı işleniyor', () => { buildTerrain(scene); water = buildWater(scene, U); sky = buildSky(scene, U); }]);
   steps.push(['Camiler, saraylar, surlar yerleştiriliyor', () => { info.lm = buildLandmarks(scene); }]);
+  steps.push(['Yollar ve sokaklar çiziliyor', () => { info.roads = RD.list.length ? buildRoadMesh(scene) : 0; }]);
+  steps.push(['Caddeler, dükkanlar ve tramvay hatları kuruluyor', () => { corr = buildCorridors(scene); }]);
   steps.push(['Mahalleler kuruluyor', () => { info.houses = buildHouses(scene, quality); }]);
   steps.push(['Bahçeler ve mezarlıklar ağaçlandırılıyor', () => { info.trees = buildTrees(scene, quality); }]);
-  steps.push(['Vapurlar ve kayıklar suya iniyor', () => { ships = buildShips(scene); trains = buildTrains(scene); smoke = new Smoke(scene, small ? 500 : 900); buildLabels(); applyTime(timeNow); if (window.PHOTOS && document.getElementById('pins')) photos = initPhotos({ cam, cvs, flyTo, dist: () => view.dist }); }]);
+  steps.push(['Vapurlar ve kayıklar suya iniyor', () => { ships = buildShips(scene); trains = buildTrains(scene); smoke = new Smoke(scene, small ? 500 : 900); buildLabels(); applyTime(timeNow); if (window.PHOTOS && document.getElementById('pins')) photos = initPhotos(APP); if (window.TODAY) today = initToday(APP); APP.closePhoto = () => photos && photos.close(); APP.closeToday = () => today && today.close(); window.__openPhoto = id => { const i = window.PHOTOS.findIndex(p => p.id === id); if (i >= 0 && photos) { if (STREET.active) street.exit(); photos.open(i, true); } }; street = initStreetMode(APP); }]);
   const tourOrder = ['panorama', 'kopru', 'pera', 'beyazit', 'sarayburnu', 'uskudar', 'haydarpasa', 'halic', 'surlar'];
   let labEls = [];
   function buildLabels() { const host = $('lab'); LABELS.sort((a, b) => b.pri - a.pri); for (const l of LABELS) { const d = document.createElement('div'); d.className = 'lb p' + l.pri; d.textContent = l.name; host.appendChild(d); labEls.push({ l, d, v: new T.Vector3(l.x, l.y, l.z), w: 0 }); } }
@@ -814,7 +1167,7 @@ function start() {
     const dt = Math.min(.05, (now - last) / 1000); last = now; tNow += dt; U.uTime.value = tNow;
     if (timeK < 1) { timeK = Math.min(1, timeK + dt / 2.2); const k = timeK * timeK * (3 - 2 * timeK); timeNow = mixT(timeFrom, timeTo, k); if (timeK >= 1) timeNow = timeTo; applyTime(timeNow); }
     if (tour) { tourT -= dt; if (tourT <= 0) { tourT = 11; setView(tourOrder[(tour = (tour === true ? 1 : tour + 1)) % tourOrder.length]); } view.az += dt * .02; goal.az += dt * .02; }
-    camUpdate(dt); sky.position.copy(cam.position);
+    if (STREET.active) street.update(dt); else camUpdate(dt); sky.position.copy(cam.position); if (corr && corr.update) corr.update(dt, tNow, STREET.active || view.dist < 2500);
     emitAcc += dt; const em = emitAcc > .22; if (em) emitAcc = 0;
     for (const f of ships.ferries) { if (f.wait > 0) { f.wait -= dt; } else { f.u += f.dir * f.v * dt; if (f.u >= f.L) { f.u = f.L; f.dir = -1; f.wait = 5; } if (f.u <= 0) { f.u = 0; f.dir = 1; f.wait = 5; } }
       const p = pathAt(f.pts, f.cum, f.u); let hd = p[2] + (f.dir < 0 ? Math.PI : 0), d = hd - f.hd; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; f.hd += d * Math.min(1, dt * 1.5);
@@ -824,10 +1177,10 @@ function start() {
       t.cars.forEach((c, i) => { const p = pathAt(t.pts, t.cum, clamp(t.u - t.dir * i * 24, 0, t.L)); c.position.set(p[0], Math.max(hAt(p[0], p[1]), 1) + .9, p[1]); c.rotation.y = p[2] + (t.dir < 0 ? Math.PI : 0); if (i === 0 && em && t.wait <= 0) smoke.emit(p[0], c.position.y + 12, p[1], 9, .8); }); }
     if (em) for (const c of CHIMNEYS) smoke.emit(c[0], c[1], c[2], 15, .2);
     smoke.mat.uniforms.px.value = renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360)); smoke.step(dt);
-    renderer.render(scene, cam); labelUpdate(); if (photos) photos.update();
+    renderer.render(scene, cam); if (!STREET.active) { labelUpdate(); if (photos) photos.update(); if (today) today.update(); }
     const n = $('needle'); if (n) n.style.transform = `rotate(${(view.az * 180 / Math.PI).toFixed(1)}deg)`;
   }
-  let si = 0; function next() { if (si < steps.length) { say(steps[si][0] + '…'); setTimeout(() => { steps[si][1](); si++; next(); }, 30); } else { resize(); setView('panorama', true); ready = true; $('load').classList.add('done'); setTimeout(() => $('load').hidden = true, 900); const st = $('stats'), nf = n => n.toLocaleString('tr-TR'); st.innerHTML = `<dt>Ev</dt><dd>${nf(info.houses)}</dd><dt>Mahalle camii</dt><dd>${nf(info.lm.nm)}</dd><dt>Ağaç</dt><dd>${nf(info.trees)}</dd><dt>Alan</dt><dd>13,4 × 9,6 km</dd>`; window.__ready = true; window.__info = info; window.__dbg = { view, setView, cam, scene, renderer, go: k => { timeTo = prep(TIMES[k]); timeNow = timeTo; timeK = 1; applyTime(timeTo); } }; } }
+  let si = 0; function next() { if (si < steps.length) { say(steps[si][0] + '…'); setTimeout(() => { steps[si][1](); si++; next(); }, 30); } else { resize(); setView('panorama', true); ready = true; $('load').classList.add('done'); setTimeout(() => $('load').hidden = true, 900); const st = $('stats'), nf = n => n.toLocaleString('tr-TR'); st.innerHTML = `<dt>Ev</dt><dd>${nf(info.houses)}</dd><dt>Yol</dt><dd>${nf(RD.list.length)} parça</dd><dt>Ayrıntılı cadde</dt><dd>${(ROUTE.list.reduce((a, r) => a + r.L, 0) / 1000).toFixed(1).replace('.', ',')} km</dd><dt>Mahalle camii</dt><dd>${nf(info.lm.nm)}</dd><dt>Ağaç</dt><dd>${nf(info.trees)}</dd><dt>Alan</dt><dd>13,4 × 9,6 km</dd>`; window.__ready = true; window.__info = info; window.__dbg = { view, setView, cam, scene, renderer, street: () => street, corr: () => corr, go: k => { timeTo = prep(TIMES[k]); timeNow = timeTo; timeK = 1; applyTime(timeTo); } }; } }
   requestAnimationFrame(tick); next();
 }
 /* fotoğraf ve video noktaları, hikaye paneli */
@@ -863,7 +1216,7 @@ function initPhotos(app) {
   const order = () => P.map((p, i) => i).filter(i => active.has(P[i].c));
   function stopVideo() { const v = $('ph-vid'); v.innerHTML = ''; v.hidden = true; }
   function open(i, fly) {
-    cur = i; const p = P[i], c = COL[p.c], vid = !!p.v;
+    cur = i; const p = P[i], c = COL[p.c], vid = !!p.v; if (app.closeToday) app.closeToday();
     $('ph-col').textContent = vid ? (p.v === 'yt' ? 'Video · YouTube' : 'Video · Wikimedia Commons') : c.n; $('ph-col').style.setProperty('--c', vid ? 'var(--paper)' : c.col);
     $('ph-title').textContent = p.t; $('ph-meta').textContent = p.y + ' · ' + p.a + (p.dur ? ' · ' + p.dur : '');
     $('ph-story').textContent = p.s; $('ph-approx').hidden = !p.approx; $('ph-lic').textContent = p.lic;
@@ -884,7 +1237,7 @@ function initPhotos(app) {
     if (fly) app.flyTo(pins[i].x, pins[i].z, p.c === 'zep' ? 5200 : 1150);
     try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
   }
-  function close() { stopVideo(); panel.hidden = true; cur = -1; document.body.classList.remove('has-photo'); pins.forEach(q => q.b.classList.remove('sel')); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function close() { if (panel.hidden) return; stopVideo(); panel.hidden = true; cur = -1; document.body.classList.remove('has-photo'); pins.forEach(q => q.b.classList.remove('sel')); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   function step(d) { const o = order(); if (!o.length) return; let k = o.indexOf(cur); k = k < 0 ? 0 : (k + d + o.length) % o.length; open(o[k], true); }
   $('ph-close').onclick = close; $('ph-prev').onclick = () => step(-1); $('ph-next').onclick = () => step(1); $('ph-fly').onclick = () => { if (cur >= 0) app.flyTo(pins[cur].x, pins[cur].z, P[cur].c === 'zep' ? 5200 : 700); };
   addEventListener('keydown', e => { if (panel.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && document.activeElement !== app.cvs) step(1); if (e.key === 'ArrowLeft' && document.activeElement !== app.cvs) step(-1); });
@@ -914,6 +1267,128 @@ function initPhotos(app) {
   }
   const h0 = location.hash.replace('#', ''), i0 = P.findIndex(p => p.id === h0); if (i0 >= 0) setTimeout(() => open(i0, true), 900);
   return { update, open, close, count: P.length };
+}
+
+/* "Bugün burada ne var?" katmanı: 1910'larla bugünü karşılaştıran noktalar.
+   Konumlar OpenStreetMap / Nominatim aramasıyla doğrulandı. */
+window.TODAY = [
+  { id: 't-cumhuriyet', n: 'Cumhuriyet Anıtı', y: '1928', at: [41.03700, 28.98512],
+    then: 'Taksim, adını aldığı su maksemiyle (1732) bir meydan bile sayılmazdı: maksem binası, önünde Topçu Kışlası ve geniş bir boşluk. Tramvay hattı buradan Şişli’ye uzanıyordu.',
+    now: 'İtalyan heykeltıraş Pietro Canonica’nın Cumhuriyet Anıtı 1928’de açıldı ve Taksim Meydanı’nın merkezi oldu. Maksem binası bugün de anıtın hemen batısında duruyor.' },
+  { id: 't-akm', n: 'Atatürk Kültür Merkezi', y: '1969 · yeniden 2021', at: [41.03654, 28.98825],
+    then: 'Meydanın doğu kenarı, Ayaspaşa’ya inen yamaçta bahçeli konaklar ve boş arsalardı.',
+    now: 'İlk bina 1969’da açıldı, 1970’teki yangından sonra 1978’de yeniden açıldı. Bugünkü bina Murat Tabanlıoğlu tasarımıyla 2021’de açıldı: opera, tiyatro ve konser salonları.' },
+  { id: 't-taksimcami', n: 'Taksim Camii', y: '2021', at: [41.03735, 28.98395],
+    then: 'Maksemin arkasında, Cumhuriyet Caddesi’nin ağzında küçük yapılar ve bahçeler vardı.',
+    now: 'Meydanın batı ucunda 2017’de temeli atılan cami 2021’de ibadete açıldı.' },
+  { id: 't-gezi', n: 'Gezi Parkı', y: '1940’lar', at: [41.03884, 28.98704],
+    then: 'Burada 1806’da yapılan Halil Paşa Topçu Kışlası duruyordu: avlulu, Hint-Moğol üsluplu cephesiyle büyük bir kışla. Avlusu bir süre futbol sahası olarak da kullanıldı.',
+    now: 'Kışla 1940’ta yıkıldı, yerine Henri Prost planıyla İnönü Gezisi düzenlendi. Bugün Gezi Parkı.' },
+  { id: 't-hilton', n: 'Hilton İstanbul Bosphorus', y: '1955', at: [41.04452, 28.98957],
+    then: 'Harbiye ile Dolmabahçe arasındaki yamaç; Taşkışla ve Maçka’ya uzanan bahçeler, mezarlıklar.',
+    now: 'Avrupa’daki ilk Hilton otellerinden biri olarak 1955’te açıldı; modernist yapı SOM ve Sedad Hakkı Eldem imzalıdır.' },
+  { id: 't-galataport', n: 'Galataport ve İstanbul Modern', y: '2021 · 2023', at: [41.02700, 28.98300],
+    then: 'Karaköy’den Tophane’ye uzanan rıhtım: Osmanlı Rıhtım Şirketi’nin 1890’larda yaptığı rıhtım, antrepolar ve yolcu salonları. Gemiler doğrudan rıhtıma yanaşıyordu.',
+    now: 'Rıhtım ve antrepolar Galataport kruvaziyer limanı ve çarşısına dönüştü (2021). İstanbul Modern Renzo Piano’nun tasarladığı yeni binasına 2023’te taşındı.' },
+  { id: 't-ataturkk', n: 'Atatürk Köprüsü', y: '1940', at: [41.02416, 28.96517],
+    then: 'Unkapanı ile Azapkapı arasında, 1912’de yeni Galata Köprüsü yapılınca buraya taşınan eski dubalı köprü vardı.',
+    now: 'Eski köprünün yerine 1940’ta Atatürk (Unkapanı) Köprüsü açıldı. Bugün Atatürk Bulvarı’nı Şişhane’ye bağlıyor.' },
+  { id: 't-metrok', n: 'Haliç Metro Köprüsü', y: '2014', at: [41.02240, 28.96870],
+    then: 'Haliç açık su: kayıklar, mavnalar, iki köprü arasında vapur iskeleleri.',
+    now: 'M2 metrosunu Şişhane’den Unkapanı’na geçiren askı kuleli köprü 2014’te açıldı; üzerinde Haliç istasyonu var.' },
+  { id: 't-galatak', n: 'Bugünkü Galata Köprüsü', y: '1994', at: [41.02001, 28.97329],
+    then: 'Alman MAN firmasının yaptığı dubalı köprü 1912’de açılmıştı; altında dükkanlar ve vapur iskeleleri vardı.',
+    now: '1912 köprüsü 1992 yangınında hasar gördü ve sökülüp Balat’a çekildi. Bugünkü açılır köprü 1994’ten beri hizmette; üstünde tramvay, altında balık lokantaları.' },
+  { id: 't-bogazk', n: '15 Temmuz Şehitler Köprüsü', y: '1973', at: [41.04530, 29.03420],
+    then: 'Ortaköy ile Beylerbeyi arasında Boğaz yalnızca kayık, pereme ve Şirket-i Hayriye vapurlarıyla geçiliyordu.',
+    now: 'Boğaz’ın ilk köprüsü 1973’te Cumhuriyet’in 50. yılında açıldı (önceki adıyla Boğaziçi Köprüsü).' },
+  { id: 't-marsirkeci', n: 'Marmaray Sirkeci', y: '2013', at: [41.01361, 28.97714],
+    then: 'Sirkeci Garı (1890) Avrupa demiryolunun son durağıydı; Asya’ya geçiş vapurlaydı.',
+    now: 'Boğaz’ın altından geçen Marmaray tüneliyle Sirkeci yer altı istasyonu 2013’te açıldı. Kazılarda Bizans dönemine ait çok sayıda buluntu çıktı.' },
+  { id: 't-maruskudar', n: 'Marmaray Üsküdar', y: '2013', at: [41.02580, 29.01500],
+    then: 'Üsküdar iskelesi ve Mihrimah Sultan Camii önündeki meydan; vapurlar Köprü’ye buradan kalkıyordu.',
+    now: 'Marmaray Üsküdar istasyonu ve M5 metro aktarması. İstasyon kazısında eski dönemlere ait kalıntılar gün ışığına çıktı.' },
+  { id: 't-yenikapi', n: 'Yenikapı dolgusu', y: '2000’ler–2010’lar', at: [41.00230, 28.95300], unc: 'Alanın sınırı temsilidir; 1922 kıyısı modelde gösterilen çizgidir.',
+    then: 'Kıyı Langa bostanlarının hemen önündeydi. Bostanların altında Bizans’ın Theodosius Limanı gömülüydü ve kimse bilmiyordu.',
+    now: '2004’te başlayan Marmaray ve metro kazılarında Theodosius Limanı ve 30’u aşkın batık gemi bulundu. Denize doğru yapılan dolgu bugün miting alanı ve sahil parkı.' },
+  { id: 't-khas', n: 'Kadir Has Üniversitesi', y: '2002', at: [41.02539, 28.95817],
+    then: 'Cibali Tütün Fabrikası (1884): Reji İdaresi’nin binlerce, çoğu kadın işçi çalıştırdığı Haliç kıyısındaki büyük fabrikası.',
+    now: 'Fabrika restore edilerek Kadir Has Üniversitesi’nin kampüsü oldu; binada Rezan Has Müzesi de var.' },
+  { id: 't-rmk', n: 'Rahmi M. Koç Müzesi', y: '1994', at: [41.04197, 28.94857],
+    then: 'Hasköy’de Lengerhane: Tersane-i Amire için gemi çapası ve zinciri döken atölyeler.',
+    now: 'Lengerhane binası ve karşısındaki eski Hasköy Tersanesi sanayi ve ulaşım müzesi oldu.' },
+  { id: 't-halickm', n: 'Haliç Kongre Merkezi', y: '2009', at: [41.05028, 28.94007], unc: 'Konum yaklaşık.',
+    then: 'Sütlüce kıyısında şehrin mezbahası ve çevresindeki depolar.',
+    now: 'Eski mezbaha alanı kongre ve kültür merkezine dönüştürüldü.' },
+  { id: 't-feshane', n: 'Feshane', y: '1990’lar', at: [41.04426, 28.93762],
+    then: 'Fes-hane-i Amire: ordu için fes ve yünlü kumaş üreten devlet fabrikası. Bacası Haliç’ten görünürdü.',
+    now: 'Fabrika binası 1990’larda restore edilip kültür ve etkinlik alanına dönüştürüldü.' },
+  { id: 't-bjk', n: 'Beşiktaş Stadyumu', y: '1947 · yeniden 2016', at: [41.03950, 28.99434],
+    then: 'Dolmabahçe Sarayı’nın arka tarafındaki saray arazisi ve bahçeler.',
+    now: 'İnönü Stadı 1947’de açıldı; yıkılıp yerine yapılan bugünkü stat 2016’da açıldı.' },
+  { id: 't-ciragan', n: 'Çırağan Sarayı', y: '1991', at: [41.04444, 29.01663],
+    then: '1910 yangınından sonra çatısız bir kabuk. Kısa süre önce meclis binası olarak kullanılıyordu.',
+    now: 'Yıllarca harabe kaldıktan sonra restore edildi ve 1991’den beri otel olarak kullanılıyor.' },
+  { id: 't-ayasofya', n: 'Ayasofya', y: '1934 · 2020', at: [41.00860, 28.98020],
+    then: 'Cami. Etrafı ahşap evler ve medreselerle sarılı; Sultanahmet meydanı bugünkünden dar.',
+    now: '1934’te müze oldu, 2020’de yeniden camiye çevrildi. Çevresindeki yapıların çoğu temizlendi, meydan genişledi.' },
+  { id: 't-haydarpasa', n: 'Haydarpaşa Garı', y: '2013’ten beri', at: [40.99655, 29.01926],
+    then: 'Bağdat Demiryolu’nun başlangıcı, 1909’da açılmış yepyeni bir gar.',
+    now: 'Ana hat seferleri 2013’te durdu. Bina restore ediliyor; önündeki kazılarda Bizans dönemi kalıntıları bulundu.' },
+  { id: 't-kizkulesi', n: 'Kız Kulesi', y: '2023', at: [41.02105, 29.00413],
+    then: 'Fener ve gümrük gözetleme yeri.',
+    now: 'Kapsamlı restorasyonun ardından 2023’te müze olarak açıldı.' },
+  { id: 't-iu', n: 'İstanbul Üniversitesi merkez binası', y: '1924’ten beri', at: [41.01165, 28.96305],
+    then: 'Harbiye Nezareti, yani Osmanlı Savaş Bakanlığı. Beyazıt Kulesi de nezaretin yangın kulesiydi.',
+    now: 'Bina 1924’ten beri Darülfünun’un, bugün İstanbul Üniversitesi’nin rektörlük binası.' },
+  { id: 't-galatakule', n: 'Galata Kulesi', y: '1967', at: [41.02564, 28.97421],
+    then: 'Külahsız, ahşap üst katlı bir yangın gözetleme kulesi. 1875 fırtınasında külahı uçmuştu.',
+    now: '1965–67 restorasyonunda bugünkü konik külahına kavuştu. Bugün müze ve seyir terası.' },
+  { id: 't-ibb', n: 'İstanbul Büyükşehir Belediyesi', y: '1960', at: [41.01370, 28.95300], unc: 'Konum yaklaşık.',
+    then: 'Saraçhane, Bozdoğan Kemeri’nin dibinde ahşap mahalleler. Atatürk Bulvarı henüz yoktu.',
+    now: 'Nevzat Erol’un tasarladığı modernist belediye sarayı 1953–60 arasında yapıldı. Yanından Atatürk Bulvarı geçiyor.' },
+  { id: 't-ataturkbulv', n: 'Atatürk Bulvarı', y: '1940’lar', at: [41.01750, 28.95300], unc: 'Bulvar çizgisi bugünkü güzergahtır; 1910’larda bu hatta ahşap mahalleler vardı.',
+    then: 'Unkapanı’ndan Aksaray’a giden düz bir yol yoktu; Bozdoğan Kemeri ahşap evlerin arasından geçiyordu.',
+    now: 'Henri Prost planıyla 1940’larda açılan bulvar Unkapanı’nı Aksaray’a bağlıyor; açılışı için mahalleler yıkıldı.' },
+  { id: 't-vatan', n: 'Vatan Caddesi', y: '1950’ler', at: [41.01750, 28.93700], unc: 'Konum temsilidir.',
+    then: 'Lykos (Bayrampaşa) Deresi’nin vadisi: bostanlar ve dağınık mahalleler.',
+    now: '1950’lerde dere üstü kapatılarak açılan geniş cadde; emniyet ve adliye binaları burada.' },
+  { id: 't-kennedy', n: 'Kennedy Caddesi', y: '1950’lerin sonu', at: [41.00380, 28.98300], unc: 'Modelde deniz görünen şerit sonradan doldurulmuştur.',
+    then: 'Deniz surları doğrudan Marmara’ya iniyordu; kıyıda kayıkhaneler ve küçük iskeleler.',
+    now: 'Surların önü doldurularak sahil yolu açıldı; deniz surları artık kıyıdan geride, yolun iç tarafında kalıyor.' },
+  { id: 't-tarlabasi', n: 'Tarlabaşı Bulvarı', y: '1986–88', at: [41.03600, 28.97900], unc: 'Konum temsilidir.',
+    then: 'Pera’nın arka yamacı: Rum, Ermeni ve Levanten ailelerin kagir sıra evleri.',
+    now: 'Bulvar açılırken yüzlerce tarihi bina yıkıldı; iki yanında kalan sıra evler bugün de yenileme tartışmalarının konusu.' },
+  { id: 't-fourseasons', n: 'Four Seasons Sultanahmet', y: '1996', at: [41.00650, 28.97890], unc: 'Konum yaklaşık.',
+    then: 'Sultanahmet’te yapımı 1910’ların sonunda tamamlanan Hapishane-i Umumi (cezaevi) binası.',
+    now: 'Eski cezaevi binası 1996’da otele dönüştürüldü.' },
+];
+
+function initToday(app) {
+  const $ = id => document.getElementById(id), L = window.TODAY || [], host = $('pins'), panel = $('tday'), btn = $('today'); if (!L.length || !btn) return null;
+  let on = false, cur = -1;
+  const pins = L.map((t, i) => { const [x, z] = ll(t.at[0], t.at[1]), y = Math.max(hAt(x, z), 0) + 55;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tpin'; b.textContent = t.n; b.title = t.n + ' · ' + t.y; b.style.display = 'none';
+    b.onclick = e => { e.stopPropagation(); open(i, true); }; host.appendChild(b); return { t, b, v: new T.Vector3(x, y, z), x, z }; });
+  function set(v) { on = v; btn.setAttribute('aria-pressed', on); if (!on) { close(); pins.forEach(p => { p.b.style.display = 'none'; p.vis = false; }); } }
+  btn.onclick = () => set(!on);
+  function open(i, fly) { cur = i; const t = L[i]; if (!on) set(true); app.closePhoto && app.closePhoto();
+    $('td-title').textContent = t.n; $('td-meta').textContent = t.y; $('td-then').textContent = t.then; $('td-now').textContent = t.now; const u = $('td-unc'); u.hidden = !t.unc; u.textContent = t.unc || '';
+    const nl = panel.querySelector('.nl'); nl.innerHTML = ''; const near = (window.PHOTOS || []).map(p => { const [px, pz] = ll(p.lat, p.lon); return [Math.hypot(px - pins[i].x, pz - pins[i].z), p]; }).filter(o => o[0] < 450 && o[1].c !== 'zep').sort((a, b) => a[0] - b[0]).slice(0, 6);
+    $('td-near').hidden = !near.length; for (const [, p] of near) { const b = document.createElement('button'); b.type = 'button'; const th = p.v === 'yt' ? 'https://i.ytimg.com/vi/' + p.yt + '/mqdefault.jpg' : 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(p.f) + '?width=200'; b.innerHTML = '<img alt="" loading="lazy" referrerpolicy="no-referrer" src="' + th + '">' + (p.v ? '▶ ' : '') + p.t + ' · ' + p.y; b.onclick = () => { close(); window.__openPhoto && window.__openPhoto(p.id); }; nl.appendChild(b); }
+    panel.hidden = false; panel.scrollTop = 0; document.body.classList.add('has-today'); pins.forEach((q, k) => q.b.classList.toggle('sel', k === i));
+    if (fly) app.flyTo(pins[i].x, pins[i].z, 900); try { history.replaceState(null, '', '#' + t.id); } catch (e) {} }
+  function close() { if (panel.hidden) return; panel.hidden = true; cur = -1; document.body.classList.remove('has-today'); pins.forEach(q => q.b.classList.remove('sel')); try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  $('td-close').onclick = close; $('td-prev').onclick = () => open((cur - 1 + L.length) % L.length, true); $('td-next').onclick = () => open((cur + 1) % L.length, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
+  const pv = new T.Vector3();
+  function update() { if (!on) return; const W = app.cvs.clientWidth, H = app.cvs.clientHeight, cam = app.cam, used = [];
+    const vis = pins.map(q => { pv.copy(q.v).project(cam); const d = cam.position.distanceTo(q.v); return { q, ok: pv.z < 1 && pv.z > -1 && Math.abs(pv.x) < 1.05 && Math.abs(pv.y) < 1.08, sx: (pv.x * .5 + .5) * W, sy: (-pv.y * .5 + .5) * H, d }; }).sort((a, b) => (b.q.b.classList.contains('sel') - a.q.b.classList.contains('sel')) || a.d - b.d);
+    for (const o of vis) { let show = o.ok; if (show) { const w = o.q.w || (o.q.w = o.q.b.offsetWidth || 120), r = [o.sx - 4, o.sy - 30, o.sx + w + 4, o.sy + 2]; for (const u of used) if (r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]) { show = o.q.b.classList.contains('sel'); break; } if (show) used.push(r); }
+      if (show !== o.q.vis) { o.q.b.style.display = show ? '' : 'none'; o.q.vis = show; }
+      if (show) { o.q.b.style.transform = `translate(${o.sx.toFixed(1)}px,${o.sy.toFixed(1)}px) translate(-10px,-100%)`; o.q.b.style.zIndex = String(200000 - Math.round(o.d / 4)); } } }
+  const h0 = location.hash.replace('#', ''), i0 = L.findIndex(t => t.id === h0); if (i0 >= 0) setTimeout(() => open(i0, true), 900);
+  return { update, open, close, set, isOn: () => on };
 }
 
 start();

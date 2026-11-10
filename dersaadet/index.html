@@ -22,6 +22,8 @@
   --paper:#efe6d2;          /* eski plan kağıdı: yazı */
   --paper-dim:#b9b09c;
   --rouge:#c8553d;          /* 1922 "Plan Rouge" kırmızısı: vurgu */
+  --now:#4fc1b0;            /* bugünün katmanı: deniz yeşili, dönem renklerinden ayrı */
+  --brass:#d6a64a;          /* sokak modu: pirinç fener rengi */
   --lead:#8fa1a8;           /* kurşun kubbe grisi: ikincil çizgi */
   --line:rgba(239,230,210,.18);
   --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
@@ -153,6 +155,74 @@ button[aria-pressed="false"].chip{opacity:.62}
   #cart p{display:none} .row .lbl{display:none} #hint{display:none} button{padding:10px 11px} #rose{width:44px;height:44px}
   #needle::before{top:5px;border-bottom-width:13px} #needle::after{bottom:4px;font-size:9px}
 }
+
+/* bugün katmanı */
+.tpin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:14px;border:1.5px solid var(--now);background:rgba(12,30,32,.88);color:var(--paper);font:600 11.5px/1 var(--ui);pointer-events:auto;cursor:pointer;
+  transform-origin:0 100%;box-shadow:0 2px 10px rgba(0,0,0,.5);backdrop-filter:none;white-space:nowrap;margin-top:-10px}
+.tpin::before{content:"";width:10px;height:10px;background:var(--now);transform:rotate(45deg);flex:none;border-radius:1px}
+.tpin::after{content:"";position:absolute;left:9px;top:100%;width:1.5px;height:10px;background:var(--now)}
+.tpin:hover,.tpin:focus-visible,.tpin.sel{background:var(--now);color:#081a1b;border-color:var(--now)}
+.tpin:hover::before,.tpin.sel::before{background:#081a1b}
+#pins.today-only .pin{opacity:.35}
+#today[aria-pressed="true"]{background:var(--now);border-color:var(--now);color:#081a1b}
+#today i{display:inline-block;width:9px;height:9px;background:var(--now);transform:rotate(45deg);margin-right:8px}
+#today[aria-pressed="true"] i{background:#081a1b}
+#tday{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--ink);border-left:1px solid var(--line);overflow-y:auto;overflow-x:hidden;z-index:4;
+  padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-bottom,0px));padding-left:20px;padding-right:max(20px,env(safe-area-inset-right,0px));box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+#tday .bar{display:flex;gap:6px;align-items:center;margin-bottom:14px}
+#tday .bar .sp{flex:1}
+#td-tag{display:inline-block;font:600 10.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--now);border-bottom:2px solid var(--now);padding-bottom:5px}
+#tday h2{font:700 25px/1.08 var(--display);margin:12px 0 6px;text-wrap:balance}
+#td-meta{font-size:13px;color:var(--paper-dim);margin:0 0 16px}
+.tt{display:grid;gap:12px}
+.tt section{border-left:3px solid var(--c);padding:2px 0 2px 12px}
+.tt h3{font:600 10.5px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin:0 0 7px}
+.tt p{font-size:14.5px;line-height:1.58;margin:0;max-width:60ch}
+#td-near{margin-top:18px}
+#td-near h3{font:600 10.5px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim);margin:0 0 8px}
+#td-near .nl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+#td-near button{padding:0;width:96px;flex:none;text-align:left;white-space:normal;background:none;border:0;font:500 11.5px/1.25 var(--ui);color:var(--paper)}
+#td-near img{width:96px;height:68px;object-fit:cover;display:block;border-radius:2px;margin-bottom:5px;filter:sepia(.2)}
+#td-unc{font-size:12.5px;color:var(--paper-dim);border-left:2px solid var(--lead);padding-left:10px;margin:14px 0 0}
+@media (min-width:900px){.has-today #dock{right:440px}.has-today #rose,.has-today #navctl{right:456px}}
+@media (max-width:899px){#tday{top:auto;left:0;width:100%;height:min(62%,540px);border-left:0;border-top:1px solid var(--line)}.has-today #dock,.has-today #navctl{display:none}}
+
+/* sokak modu */
+#walkbtn{border-color:var(--brass);color:var(--paper)}
+#walkbtn b{color:var(--brass);font-weight:600}
+#walkmenu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);overflow-y:auto;background:var(--ink);border:1px solid var(--line);z-index:6;padding:18px 20px 20px;box-shadow:0 30px 80px rgba(0,0,0,.6);border-radius:4px}
+#walkmenu .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#walkmenu h2{font:700 24px/1.1 var(--display);margin:0;text-wrap:balance}
+#walkmenu .lede{font-size:13px;line-height:1.5;color:var(--paper-dim);margin:6px 0 4px;max-width:58ch}
+#walklist h3{font:600 10.5px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:18px 0 8px}
+.wopt{display:grid;grid-template-columns:1fr auto;gap:3px 12px;width:100%;text-align:left;white-space:normal;padding:11px 12px;margin-bottom:6px;line-height:1.3}
+.wopt b{font:600 14.5px/1.2 var(--ui)} .wopt span{font-size:12px;color:var(--paper-dim);text-align:right} .wopt em{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--paper-dim)}
+.wopt:hover span,.wopt:hover em{color:var(--paper)}
+#sv{display:none}
+body.street #sv{display:block}
+body.street #pins,body.street #lab,body.street #dock,body.street #navctl,body.street #rose,body.street #cart,body.street #photo,body.street #tday{display:none}
+#sv .hud{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:3;max-width:min(440px,calc(100% - 140px));background:rgba(12,16,22,.72);backdrop-filter:blur(8px);border:1px solid var(--line);padding:11px 14px 12px;border-radius:3px}
+#sv-kind{font:600 10px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+#sv-name{font:700 21px/1.1 var(--display);margin:6px 0 3px;text-wrap:balance}
+#sv-sub{font-size:12.5px;color:var(--paper-dim);line-height:1.35}
+#sv .prog{height:2px;background:var(--line);margin-top:10px;position:relative}
+#sv-prog{position:absolute;left:0;top:0;bottom:0;background:var(--brass);width:0}
+#sv .ctl{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));z-index:3;display:flex;gap:6px}
+#sv-exit{border-color:var(--rouge)}
+#sv .bot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:0 calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none}
+#sv .pad{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+#sv .pad button{width:52px;height:46px;padding:0;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}
+body.on-tram #sv .pad{display:none}
+#sv-help{font-size:11.5px;color:var(--paper);background:rgba(12,16,22,.6);padding:6px 10px;border-radius:3px;pointer-events:none;align-self:flex-end}
+#sv-near{display:flex;gap:8px;pointer-events:auto;max-width:min(560px,60vw);overflow-x:auto;scrollbar-width:none}
+#sv-near .nearb{display:flex;gap:8px;align-items:center;padding:4px 10px 4px 4px;width:210px;text-align:left;white-space:normal;flex:none;line-height:1.25;font-size:12px}
+#sv-near img{width:56px;height:42px;object-fit:cover;flex:none;border-radius:2px;filter:sepia(.2)}
+#sv-near i{display:block;font-style:normal;color:var(--paper-dim);font-size:11px;margin-top:2px}
+#sv-cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:2;pointer-events:none}
+body.street #gl{cursor:grab}
+@media (max-width:600px){.wopt{grid-template-columns:1fr}.wopt span{text-align:left}}
+@media (max-width:700px){#sv .hud{max-width:calc(100% - 32px);top:calc(62px + env(safe-area-inset-top,0px))} #sv-help{display:none} #sv-near{max-width:calc(100vw - 110px)} #sv-near .nearb{width:170px}}
+@media (hover:hover) and (pointer:fine){body.on-walk #sv .pad{display:none}}
 </style>
 </head>
 <body>
@@ -184,6 +254,10 @@ button[aria-pressed="false"].chip{opacity:.62}
 
   <div id="dock">
     <div class="row"><span class="lbl">Fotoğraf</span><div class="scroll"><div class="grp" id="filters"></div></div></div>
+    <div class="row"><span class="lbl">Gez</span><div class="scroll"><div class="grp">
+      <button type="button" id="walkbtn" aria-haspopup="dialog"><b>Sokakta yürü</b> · Tramvaya bin</button>
+      <button type="button" id="today" aria-pressed="false"><i></i>Bugün burada ne var?</button>
+    </div></div></div>
     <div class="row"><span class="lbl">Bakış</span><div class="scroll"><div class="grp" id="views"></div></div></div>
     <div class="row">
       <span class="lbl">Işık</span>
@@ -201,6 +275,28 @@ button[aria-pressed="false"].chip{opacity:.62}
     </div>
   </div>
 
+
+
+  <div id="walkmenu" hidden role="dialog" aria-label="Sokak seviyesinde gezinti">
+    <div class="top"><h2>Sokak seviyesinde gez</h2><button type="button" id="walkclose">Kapat</button></div>
+    <p class="lede">Bu caddeler ayrıntılı kuruldu: kaldırım taşı, gaz fenerleri, dükkanlar, tabelalar, cumbalar, yayalar ve faytonlar. Tramvay hatları 1914'te elektriklenen İstanbul Tramvay Şirketi güzergahlarını izler.</p>
+    <div id="walklist"></div>
+  </div>
+  <div id="sv" aria-live="polite">
+    <div class="hud"><div id="sv-kind">Sokak seviyesi</div><div id="sv-name"></div><div id="sv-sub"></div><div class="prog"><span id="sv-prog"></span></div></div>
+    <div class="ctl"><button type="button" id="sv-pause">Dur</button><button type="button" id="sv-speed" title="Hız">1×</button><button type="button" id="sv-exit">Haritaya dön</button></div>
+    <span id="sv-cross"></span>
+    <div class="bot"><div class="pad"><button type="button" id="sv-fwd" aria-label="İleri yürü">↑</button><button type="button" id="sv-back" aria-label="Geri yürü">↓</button></div><span id="sv-help"></span><div id="sv-near" hidden></div></div>
+  </div>
+  <aside id="tday" hidden aria-label="Bugün burada ne var">
+    <div class="bar"><button type="button" id="td-prev">‹ Önceki</button><button type="button" id="td-next">Sonraki ›</button><span class="sp"></span><button type="button" id="td-close">Kapat</button></div>
+    <span id="td-tag">Bugün</span>
+    <h2 id="td-title"></h2>
+    <p id="td-meta"></p>
+    <div class="tt"><section style="--c:var(--brass)"><h3>O zaman · 1910'lar</h3><p id="td-then"></p></section><section style="--c:var(--now)"><h3>Bugün</h3><p id="td-now"></p></section></div>
+    <p id="td-unc" hidden></p>
+    <div id="td-near" hidden><h3>Yakındaki dönem fotoğrafları</h3><div class="nl"></div></div>
+  </aside>
 
   <aside id="photo" hidden aria-label="Fotoğraf ve hikayesi">
     <div class="bar"><button type="button" id="ph-prev" aria-label="Önceki fotoğraf">‹ Önceki</button><button type="button" id="ph-next" aria-label="Sonraki fotoğraf">Sonraki ›</button><span class="sp"></span><button type="button" id="ph-fly">Yakına in</button><button type="button" id="ph-close">Kapat</button></div>
@@ -241,18 +337,25 @@ button[aria-pressed="false"].chip{opacity:.62}
     <h3>Video noktaları</h3>
     <p>18 dönem filmi ▶ işaretli kare noktalarla gösterilir. Yedisi Wikimedia Commons'tan ve kamu malı ya da CC BY-SA lisanslı: Alexandre Promio'nun 1897 Lumière filmleri, 1916 Messter-Woche haber filmi, II. Abdülhamid'in alayı ve Albert Kahn arşivinin Kasım–Aralık 1922 İstanbul filmleri. On biri YouTube'dan gömülür: British Pathé ve CriticalPast arşiv kayıtları ile Avusturya Film Arşivi ve Fransız arşivlerinden derlenmiş yüklemeler. YouTube derlemelerinde renkler sonradan eklenmiştir; künyeleri yükleyicinin açıklamasına dayanır.</p>
 
+    <h3>Yollar ve sokak seviyesi</h3>
+    <p>Yol ağı OpenStreetMap’ten alındı (© OpenStreetMap katkıcıları, ODbL). Bugünkü ağdan dönem dokusuna uymayanlar ayıklandı: bulvarlar, sahil yolları, köprüler ve tüneller, 1922 kıyısının denize düşen dolgu kısımları ve planın boş gösterdiği alanlardaki yollar. Kalan sokakların büyük çoğunluğu eski mahalle dokusunun izini sürer, ama tek tek 1910’daki genişlik ve hizalarıyla aynı değildir. Evler bu sokakların cephelerine dizildi.</p>
+    <p>Yedi güzergah ayrıntılı kuruldu: Cadde-i Kebir, Divanyolu, Yüksek Kaldırım ve dört tramvay hattı. Tramvay güzergahları İstanbul Tramvay Şirketi’nin 1914’te elektriklenen hatlarını genel çizgileriyle izler; Aksaray–Topkapı hattı bugünkü Millet Caddesi üzerinden yaklaşık olarak çizildi. Cephe, dükkan, cumba, tabela, fener, yaya ve fayton ayrıntıları dönem fotoğraflarından esinlenen temsili öğelerdir; tabelalar Osmanlı Türkçesi, Fransızca, Rumca ve Ermenice yazılmıştır.</p>
+
+    <h3>Bugün katmanı</h3>
+    <p>“Bugün burada ne var?” düğmesi, 1910’lardan bu yana değişen 30 noktayı deniz yeşili etiketlerle gösterir. Konumlar OpenStreetMap / Nominatim aramasıyla doğrulandı; yalnızca güzergah ya da alan olan yerlerde (bulvarlar, dolgular) temsili bir nokta seçildi ve panelde belirtildi.</p>
+
     <h3>Döneme özgü ayrıntılar</h3>
     <ul>
       <li>Galata Kulesi külahsız, iki katlı üst yapısıyla (1875–1965 arası hali).</li>
       <li>1912'de açılan dubalı Galata Köprüsü; eski köprü Unkapanı'na taşınmış.</li>
       <li>Çırağan Sarayı 1910 yangınından sonra çatısız; Haydarpaşa Garı (1909) ve mendireği yerinde.</li>
-      <li>Boğaz köprüleri, Atatürk Bulvarı, sahil yolu ve dolgu alanları yok. Haliç'te Tersane-i Amire ve bağlı zırhlılar var.</li>
+      <li>Boğaz köprüleri, Atatürk Bulvarı, sahil yolu ve dolgu alanları yok (bugünkü yerlerini “Bugün” katmanında görebilirsiniz). Haliç'te Tersane-i Amire ve bağlı zırhlılar var.</li>
       <li>Beyazıt'ta bugün İstanbul Üniversitesi merkez binası olan Harbiye Nezareti ve kapısı.</li>
     </ul>
 
     <h3>Varsayımlar ve sınırlar</h3>
     <ul>
-      <li>Evler gerçek parsel değildir; plan yoğunluğuna göre üretildi. Ahşap ve kagir oranı semte göre tahmin edildi.</li>
+      <li>Evler gerçek parsel değildir; OpenStreetMap sokaklarının cephelerine ve plan yoğunluğuna göre üretildi. Ahşap ve kagir oranı semte göre tahmin edildi.</li>
       <li>Plan 1922 tarihlidir; 1908–1918 yangın alanları boş görünür, yani 1900'lerin ilk yıllarına göre doku bazı semtlerde seyrektir.</li>
       <li>Planın başlık bloğunun kapattığı kuzeydoğu köşesinde (Ortaköy–Beylerbeyi) ve çerçeve dışında yalnızca kıyı şeridi varsayıldı.</li>
       <li>Mahalle camilerinin bir kısmı 1920 sonrası yapılmış olabilir; tek tek ayıklanmadı.</li>
@@ -272,6 +375,7 @@ button[aria-pressed="false"].chip{opacity:.62}
 <script src="data.js"></script>
 <script src="photos.js"></script>
 <script src="photos_more.js"></script>
+<script src="roads.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
